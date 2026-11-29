@@ -34,7 +34,7 @@ def test_plano_zip_lookup_has_no_flat_electrical_total():
     assert fee.get("amount_requires_schedule") is True
     block = digest_ahj_block("Plano", "TX", "75074")
     assert block["ahj_fee_lines"]
-    assert not any("$75.00" in line for line in block["ahj_fee_lines"])
+    assert any("$75.00" in line and "reinspection" in line.lower() for line in block["ahj_fee_lines"])
     assert any("reinspection" in line.lower() for line in block["ahj_fee_lines"])
     assert any("250.50" in g.get("title", "") for g in block["ahj_gotchas"])
     assert len(block["ahj_inspection_sequence"]) >= 3
@@ -89,7 +89,8 @@ def test_enrich_plano_does_not_verify_a_flat_electrical_total():
     assert out["honesty"]["cost_verified"] is not True
     assert out["summary"].get("ahj_verified_fee_total_usd") in (None, 0)
     tasks = " ".join(i.get("task", "") for i in out["punch_list"]["punch_list"])
-    assert "75.00" not in tasks
+    assert "75.00" in tasks
+    assert "not the permit total" in tasks.lower()
     assert len(out["punch_list"]["inspection_sequence"]) >= 3
 
 
@@ -130,7 +131,7 @@ def test_digest_includes_citation_required_fees():
     assert digest["plano_electrical_permit_fee_sync_usd"] is None
     assert "250.50" in digest["plano_ord_250_50_requirement"]
     assert digest["ahj_fee_lines"]
-    assert not any("$75.00" in line for line in digest["ahj_fee_lines"])
+    assert any("$75.00" in line and "reinspection" in line.lower() for line in digest["ahj_fee_lines"])
 
 
 def test_digest_dallas_167_and_open_data():

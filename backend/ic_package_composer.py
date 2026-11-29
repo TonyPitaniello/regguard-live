@@ -709,9 +709,7 @@ def _contingency_driver_table(analysis: Dict[str, Any]) -> Dict[str, Any]:
 
 
 def _gotcha_cards(analysis: Dict[str, Any], n: int = 6) -> List[Dict[str, Any]]:
-    """Boardroom gotcha cards: ordinance -> risk -> confirm -> owner."""
-    if analysis.get("ic_buyer_brief"):
-        return []
+    """Boardroom gotcha cards: ordinance, the cited line, and the owner."""
     cards: List[Dict[str, Any]] = []
     # Prefer AHJ library gotchas with checklists when enrichment attached them
     candidates: List[Dict[str, Any]] = []
@@ -742,7 +740,7 @@ def _gotcha_cards(analysis: Dict[str, Any], n: int = 6) -> List[Dict[str, Any]]:
         confirm = _s(
             g.get("confirm_step")
             or g.get("action")
-            or (checklist[0] if checklist else "Confirm with AHJ / ordinance text before bid."),
+            or (checklist[0] if checklist else "A dollar prints only when the cited schedule states it."),
             240,
         )
         cards.append(
@@ -768,9 +766,7 @@ def _gotcha_cards(analysis: Dict[str, Any], n: int = 6) -> List[Dict[str, Any]]:
 
 
 def _contingency_block(analysis: Dict[str, Any]) -> Optional[Dict[str, Any]]:
-    band = analysis.get("contingency_band") if isinstance(analysis.get("contingency_band"), dict) else None
-    if not band or band.get("pct_low") is None or band.get("pct_high") is None:
-        return None
+    band = analysis.get("contingency_band") if isinstance(analysis.get("contingency_band"), dict) else {}
     low, mid, high = band.get("pct_low"), band.get("pct_mid"), band.get("pct_high")
     table = _contingency_driver_table(analysis)
     drivers = [f"{k['priority']}: {k['title']}" for k in _killers(analysis, 3)]
@@ -1461,7 +1457,10 @@ def compose_ic_package(
             8000,
         ),
         "sources": sources,
-        "disclaimers": []
+        "disclaimers": [
+            "No schedule states a contingency percent for this address.",
+            "A dollar prints only when the cited schedule states it.",
+        ]
         if data.get("ic_buyer_brief")
         else [
             "Planning aid only — citeable pre-bid diligence, not a quote or sealed bid.",

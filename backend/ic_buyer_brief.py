@@ -551,6 +551,16 @@ def _plano() -> Dict[str, Any]:
         ),
         _driver(
             "HIGH",
+            "Do not use a Frisco or Allen fee as a Plano fee",
+            (
+                "Ordinance 2025-11-4 is the Plano schedule. A sister-city fee is not this address. "
+                "Desk: Plano Building Inspections."
+            ),
+            PLANO_FEE_PDF,
+            "Plano Ordinance 2025-11-4 Exhibit A",
+        ),
+        _driver(
+            "HIGH",
             "Electronic submittal is only remodel, alteration, or interior finish",
             (
                 "The Building Inspections electronic submittal form states it can be used only for "

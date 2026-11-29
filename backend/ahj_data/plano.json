@@ -30,6 +30,17 @@
       "amount_requires_schedule": true
     },
     {
+      "id": "electrical_first_reinspection_2026",
+      "trade": "electrical",
+      "label": "First reinspection",
+      "amount_usd": 75.0,
+      "components": [],
+      "citation_url": "https://content.civicplus.com/api/assets/465fd3b7-2f75-4bb6-9044-6a62da9fd3ba",
+      "citation_note": "Ordinance 2025-11-4, effective January 2, 2026. $75 is the first reinspection, not the electrical permit total.",
+      "verified": true,
+      "amount_requires_schedule": false
+    },
+    {
       "id": "building_permit_schedule",
       "trade": "building",
       "label": "Building permit \u2014 confirm on Development Services fee schedule",

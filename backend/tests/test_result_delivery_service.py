@@ -65,7 +65,7 @@ class MockDatabasePool:
     def __init__(self, db=None):
         self.db = db or MockDatabase()
 
-    async def acquire(self):
+    def acquire(self):
         return self.db
 
 

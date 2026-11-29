@@ -597,9 +597,12 @@ def enrich_analysis_with_arbitrage(analysis: Dict[str, Any]) -> Dict[str, Any]:
     if isinstance(out.get("ahj_identity"), dict) and out["ahj_identity"].get("note"):
         identity_note = str(out["ahj_identity"]["note"])
     pack_insp = list(pack.get("inspection_sequence") or pack.get("documents") or [])[:10]
+    card_name = ahj.get("name") or cat_name or who.get("building_department") or "Local AHJ"
+    if isinstance(out.get("ahj_identity"), dict) and out["ahj_identity"].get("conflict") and cat_name:
+        card_name = cat_name
     out["ahj_card"] = {
         "title": "AHJ portal & contact",
-        "name": ahj.get("name") or cat_name or who.get("building_department") or "Local AHJ",
+        "name": card_name,
         "portal_url": cat_portal or ahj.get("portal_url") or discovered or str(prior_ahj.get("portal_url") or ""),
         "fees_url": cat_fees_url or ahj.get("fees_url") or discovered or str(prior_ahj.get("fees_url") or ""),
         "apply_url": cat_apply or ahj.get("apply_url") or "",

@@ -86,7 +86,9 @@ def test_compose_ic_package_hold_stamp():
     pkg = compose_ic_package(RICH, generated_for="buyer@example.com")
     assert pkg["schema"] == PACKAGE_SCHEMA
     assert pkg["executive_summary"]["stamp"]["display"] == "HOLD"
-    assert pkg["executive_summary"]["contingency"] is None
+    contingency = pkg["executive_summary"]["contingency"]
+    assert contingency["pct_low"] is None
+    assert contingency["label"] == "No schedule states a contingency percent for this address."
     assert pkg["cover"]["city"] == "Plano"
     assert len(pkg["sources"]) >= 1
 

@@ -30,7 +30,8 @@ def test_bare_beachhead_site_fills_the_diligence_brief():
     assert memo["stamp"]["display"] == "HOLD"
     band = memo["contingency"] or {}
     if band:
-        assert "not a quote" in (band.get("plain") or band.get("disclaimer") or "").lower() or "planning" in str(band).lower()
+        plain = (band.get("plain") or band.get("disclaimer") or band.get("label") or "").lower()
+        assert "no schedule states a contingency percent" in plain
     fees = pkg["site_findings"]["fees"]
     assert any("reinspection" in (f.get("name") or "").lower() for f in fees)
     assert any(f.get("amount") == "$75" for f in fees)
@@ -84,7 +85,9 @@ def test_evidence_binder_maps_claims_to_exhibits():
     # Decision memo present with stamp + contingency
     memo = pkg["decision_memo"]
     assert memo["stamp"]["display"] == "HOLD"
-    assert memo["contingency"] is None
+    assert memo["contingency"] is not None
+    assert memo["contingency"].get("pct_low") is None
+    assert "no schedule states a contingency percent" in (memo["contingency"].get("label") or "").lower()
     assert len(memo["top_drivers"]) >= 1
 
 

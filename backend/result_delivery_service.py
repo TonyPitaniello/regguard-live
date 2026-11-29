@@ -124,7 +124,7 @@ class ResultDeliveryService:
             """
 
             async with self.db_pool.acquire() as conn:
-                await conn.execute(query, UUID(user_id), delivery_method, hour_slot)
+                await conn.execute(query, user_id, delivery_method, hour_slot)
 
         except Exception as e:
             logger.error(f"Error incrementing rate limit: {str(e)}")

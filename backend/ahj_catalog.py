@@ -124,8 +124,7 @@ def ahj_identity_conflict(
         "resolved_ahj_id": zip_hit.get("ahj_id"),
         "zip": z5,
         "note": (
-            f"ZIP {z5} maps to {zip_hit.get('city')} AHJ citeable fees/gotchas. "
-            f"Typed city was {c}. Confirm which building department owns this site before bid."
+            f"ZIP {z5} maps to {zip_hit.get('city')}. The typed city was {c}."
         ),
     }
 
@@ -279,15 +278,28 @@ def enrich_analysis_with_ahj(
                     },
                 )
             else:
+                label_l = (fee.get("label") or "").lower()
+                note_l = (fee.get("citation_note") or "").lower()
+                stated_line = (
+                    "reinspection" in label_l
+                    or "re-inspection" in label_l
+                    or "not the electrical permit total" in note_l
+                    or "not a permit total" in note_l
+                )
+                amount = float(fee["amount_usd"])
                 items.insert(
                     0,
                     {
                         "priority": "HIGH",
-                        "task": f"Budget {fee.get('label')}: ${float(fee['amount_usd']):.2f}",
+                        "task": (
+                            f"Budget {fee.get('label')}: ${amount:.2f} — not the permit total"
+                            if stated_line
+                            else f"Budget {fee.get('label')}: ${amount:.2f}"
+                        ),
                         "responsible_party": "Project owner / permitting lead",
                         "timeline": "Week 1",
-                        "estimated_cost": float(fee["amount_usd"]),
-                        "cost_verified": True,
+                        "estimated_cost": None if stated_line else amount,
+                        "cost_verified": False if stated_line else True,
                         "source_url": fee.get("citation_url"),
                         "source_label": fee.get("label"),
                         "notes": fee.get("citation_note") or "",

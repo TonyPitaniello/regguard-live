@@ -293,7 +293,13 @@ def score_boardroom_package(package: Dict[str, Any]) -> Dict[str, Any]:
     checks.append(("Cover has site + AHJ", bool(cover.get("site") and cover.get("ahj_name")), 10))
     checks.append(("Stamp CLEAR/CAUTION/HOLD present", bool(stamp.get("display") or stamp.get("grade")), 10))
     checks.append(("Stamp plain-English explanation", bool(stamp.get("plain") or stamp.get("headline")), 5))
-    checks.append(("Contingency band present", bool(band and band.get("pct_low") is not None), 10))
+    checks.append(
+        (
+            "Contingency band present",
+            bool(band and (band.get("label") or band.get("plain"))),
+            10,
+        )
+    )
     checks.append(
         (
             "Contingency driver table (low/mid/high)",
