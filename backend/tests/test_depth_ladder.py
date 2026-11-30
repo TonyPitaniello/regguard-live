@@ -83,9 +83,9 @@ def test_ic_full_offer_another_site():
     assert a["upgrade_offer"]["cta_tier"] == "ic_annual"
     assert a["upgrade_offer"]["secondary_cta_tier"] == "ic_project"
     assert a["upgrade_offer"]["next_label"]
-    assert "10th" in (a["upgrade_offer"]["detail"] or "") or "10" in (
-        a["upgrade_offer"]["detail"] or ""
-    )
+    detail = a["upgrade_offer"]["detail"] or ""
+    assert "Ten checkouts at $1,500 equal the $15,000 year." in detail
+    assert "about ten capital addresses" in detail
 
 
 def test_pro_delta_lists_uniqueness():

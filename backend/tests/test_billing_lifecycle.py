@@ -54,7 +54,7 @@ def test_subscription_deleted_ends_that_seat_only(monkeypatch):
     assert rows["ord-1"]["status"] == "failed"
     assert str(rows["ord-1"]["stripe_subscription_id"]).startswith("ended:")
     assert rows["ord-ic"]["status"] == "completed"
-    assert has_pro_research_access("payer@example.com") is True  # IC bundle still paid
+    assert has_pro_research_access("payer@example.com") is False
     assert has_paid_access("payer@example.com") is True
 
 

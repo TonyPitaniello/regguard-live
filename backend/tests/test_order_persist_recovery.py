@@ -186,8 +186,12 @@ def test_fulfill_retries_persist_on_memory_hit(monkeypatch, tmp_path):
     monkeypatch.setattr("order_service._supabase_rest", fake_rest)
     from order_service import fulfill_checkout_session
 
-    out = asyncio.get_event_loop().run_until_complete(
-        fulfill_checkout_session({"id": "cs_test_retry", "metadata": {"tier": "contractor_pro"}})
-    )
+    loop = asyncio.new_event_loop()
+    try:
+        out = loop.run_until_complete(
+            fulfill_checkout_session({"id": "cs_test_retry", "metadata": {"tier": "contractor_pro"}})
+        )
+    finally:
+        loop.close()
     assert out["tier"] == "contractor_pro"
     assert tries["n"] >= 1

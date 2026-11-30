@@ -186,7 +186,7 @@ def test_chapin_artifacts_match_the_ladder():
             assert "1,406" not in forward
             assert "1,406" not in mailed
         else:
-            assert "1,406" in forward or "1406" in forward
+            assert "3,500" in forward or "3500" in forward
 
 
 def test_public_share_rewrites_pass_and_fail():

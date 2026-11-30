@@ -127,7 +127,7 @@ class TestStripeWebhook:
     @pytest.mark.payment
     async def test_webhook_checkout_completed_event(self, sample_stripe_webhook_event):
         """Test processing of checkout.session.completed event."""
-        with patch("auth.handle_checkout_session_completed") as mock_handler:
+        with patch("stripe_service.handle_checkout_session_completed") as mock_handler:
             mock_handler.return_value = {
                 "status": "success",
                 "trial_id": sample_stripe_webhook_event["data"]["object"]["metadata"]["trial_id"],
@@ -149,7 +149,7 @@ class TestStripeWebhook:
         """Test webhook handling is idempotent (duplicate events are safe)."""
         event_id = sample_stripe_webhook_event["id"]
         
-        with patch("auth.handle_checkout_session_completed") as mock_handler:
+        with patch("stripe_service.handle_checkout_session_completed") as mock_handler:
             mock_handler.return_value = {"status": "success", "event_id": event_id}
             
             result1 = mock_handler(sample_stripe_webhook_event["data"]["object"])

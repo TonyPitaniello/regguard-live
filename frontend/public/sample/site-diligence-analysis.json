@@ -25,8 +25,8 @@
   "regguard_stamp": {
     "schema": "regguard.stamp.v2",
     "grade": "FAIL",
-    "label": "REGGUARD STAMP: HOLD \u2014 high pre-bid risk",
-    "headline": "High pre-bid risk on this site. This is not a rejection of the job \u2014 it means resolve the drivers below before treating the bid as clear.",
+    "label": "REGGUARD STAMP: HOLD — high pre-bid risk",
+    "headline": "High pre-bid risk on this site. This is not a rejection of the job — it means resolve the drivers below before treating the bid as clear.",
     "drivers": [
       {
         "severity": "FAIL",
@@ -43,7 +43,7 @@
         "severity": "CAUTION",
         "label": "Fee schedule is not a fixed number",
         "detail": "The Fort Worth fee PDF is the source. A dollar prints only when that page states it.",
-        "source_url": "https://www.fortworthtexas.gov/files/assets/public/v/9/development-services/documents/resources-applications-forms-videos/f/development-fees-schedule.pdf"
+        "source_url": "https://www.fortworthtexas.gov/files/assets/public/v/11/development-services/documents/resources-applications-forms-videos/f/fee-schedule-oct-2026.pdf"
       }
     ],
     "fingerprint": "sample-chapin-fw",
@@ -62,12 +62,12 @@
   "ahj_card": {
     "name": "Fort Worth, TX AHJ",
     "portal_url": "https://www.fortworthtexas.gov/departments/development-services",
-    "fees_url": "https://www.fortworthtexas.gov/files/assets/public/v/9/development-services/documents/resources-applications-forms-videos/f/development-fees-schedule.pdf",
+    "fees_url": "https://www.fortworthtexas.gov/files/assets/public/v/11/development-services/documents/resources-applications-forms-videos/f/fee-schedule-oct-2026.pdf",
     "apply_url": "https://aca-prod.accela.com/CFW",
     "last_verified": "2026-09-09"
   },
   "dc_positioning": {
-    "headline": "Large-load / ERCOT path \u2014 Fort Worth Development Services + utility clocks"
+    "headline": "Large-load / ERCOT path — Fort Worth Development Services + utility clocks"
   },
   "parallel_clocks": {
     "clocks": [
@@ -82,15 +82,15 @@
         "name": "Utility interconnection / large-load",
         "label": "Utility interconnection / large-load",
         "owner": "Serving utility / TDSP (confirm)",
-        "status": "Study path is NOT run by RegGuard \u2014 flag parallel schedule risk",
-        "detail": "Study path is NOT run by RegGuard \u2014 flag parallel schedule risk"
+        "status": "Study path is NOT run by RegGuard — flag parallel schedule risk",
+        "detail": "Study path is NOT run by RegGuard — flag parallel schedule risk"
       },
       {
         "name": "Water / NPDES",
         "label": "Water / NPDES",
         "owner": "TCEQ / utility",
-        "status": "Independent environmental clock \u2014 do not collapse into AHJ date",
-        "detail": "Independent environmental clock \u2014 do not collapse into AHJ date"
+        "status": "Independent environmental clock — do not collapse into AHJ date",
+        "detail": "Independent environmental clock — do not collapse into AHJ date"
       }
     ]
   },
@@ -121,9 +121,9 @@
     },
     {
       "priority": "CRITICAL",
-      "title": "Fee schedule is not a fixed number \u2014 recheck before bid",
+      "title": "Fee schedule is not a fixed number — recheck before bid",
       "detail": "Fort Worth fee pages are planning aids. A dollar prints only when the cited schedule states it. No schedule states a contingency percent for this address.",
-      "source_url": "https://www.fortworthtexas.gov/files/assets/public/v/9/development-services/documents/resources-applications-forms-videos/f/development-fees-schedule.pdf",
+      "source_url": "https://www.fortworthtexas.gov/files/assets/public/v/11/development-services/documents/resources-applications-forms-videos/f/fee-schedule-oct-2026.pdf",
       "verified": true,
       "citation_tier": "verified",
       "planning_exposure": {
@@ -150,69 +150,93 @@
     "timeline": "Pre-bid",
     "fees": [
       {
-        "label": "New commercial construction \u2014 plan review deposit + application + technology fee (intake)",
+        "label": "Plan review deposit — circulation required",
         "trade": "BUILDING",
-        "amount_usd": 289,
-        "detail": "Plan review deposit $246 + application $28 + technology $15",
-        "source_url": "https://www.fortworthtexas.gov/files/assets/public/v/8/development-services/documents/resources-applications-forms-videos/p/new-construction-packet-fillable-0522.pdf",
-        "source_label": "Fort Worth new construction packet",
+        "amount_usd": 291,
+        "detail": "Table 1-B, ordinance effective Oct 1, 2026. A deposit. Not a permit total.",
+        "source_url": "https://www.fortworthtexas.gov/files/assets/public/v/11/development-services/documents/resources-applications-forms-videos/f/fee-schedule-oct-2026.pdf",
+        "source_label": "Fort Worth fee schedule, effective Oct 1, 2026",
         "verified": true,
         "owner": "Estimator / Permit runner"
       },
       {
-        "label": "Building permit balance \u2014 valuation-based (confirm Master Fee Schedule)",
+        "label": "Plan review deposit — no circulation",
+        "trade": "BUILDING",
+        "amount_usd": 113,
+        "detail": "Table 1-B, ordinance effective Oct 1, 2026. A deposit. Not a permit total.",
+        "source_url": "https://www.fortworthtexas.gov/files/assets/public/v/11/development-services/documents/resources-applications-forms-videos/f/fee-schedule-oct-2026.pdf",
+        "source_label": "Fort Worth fee schedule, effective Oct 1, 2026",
+        "verified": true,
+        "owner": "Estimator / Permit runner"
+      },
+      {
+        "label": "Application",
+        "trade": "BUILDING",
+        "amount_usd": 33.08,
+        "detail": "Table 1-B, ordinance effective Oct 1, 2026. Not the sum of the deposit lines.",
+        "source_url": "https://www.fortworthtexas.gov/files/assets/public/v/11/development-services/documents/resources-applications-forms-videos/f/fee-schedule-oct-2026.pdf",
+        "source_label": "Fort Worth fee schedule, effective Oct 1, 2026",
+        "verified": true,
+        "owner": "Estimator / Permit runner"
+      },
+      {
+        "label": "Technology fee",
+        "trade": "BUILDING",
+        "amount_usd": 16.87,
+        "detail": "Table 1-B, ordinance effective Oct 1, 2026. Not the sum of the deposit lines.",
+        "source_url": "https://www.fortworthtexas.gov/files/assets/public/v/11/development-services/documents/resources-applications-forms-videos/f/fee-schedule-oct-2026.pdf",
+        "source_label": "Fort Worth fee schedule, effective Oct 1, 2026",
+        "verified": true,
+        "owner": "Estimator / Permit runner"
+      },
+      {
+        "label": "Building permit balance — valuation-based (confirm current Master Fee Schedule)",
         "trade": "BUILDING",
         "amount_usd": null,
-        "detail": "Confirm on live Fort Worth fee schedule",
-        "source_url": "https://www.fortworthtexas.gov/files/assets/public/v/9/development-services/documents/resources-applications-forms-videos/f/development-fees-schedule.pdf",
-        "source_label": "Fort Worth Master Fee Schedule",
+        "detail": "Final building/trade permit dollars vary by valuation and use — pull live Fort Worth fee schedule before bid.",
+        "source_url": "https://www.fortworthtexas.gov/departments/development-services",
+        "source_label": "Fort Worth fee schedule",
         "verified": true,
-        "amount_requires_schedule": true,
-        "owner": "Estimator / Permit runner"
+        "owner": "Estimator / Permit runner",
+        "amount_requires_schedule": true
       },
       {
-        "label": "Electrical / trade permit \u2014 confirm Fort Worth schedule",
+        "label": "Electrical / trade permit — confirm Fort Worth schedule",
         "trade": "ELECTRICAL",
         "amount_usd": null,
-        "detail": "Amount requires live Fort Worth fee schedule",
-        "source_url": "https://www.fortworthtexas.gov/files/assets/public/v/9/development-services/documents/resources-applications-forms-videos/f/development-fees-schedule.pdf",
-        "verified": true,
-        "amount_requires_schedule": true,
-        "owner": "Electrical estimator"
-      },
-      {
-        "label": "Stormwater drainage study review (base)",
-        "trade": "CIVIL",
-        "amount_usd": 1406.25,
-        "detail": "Plus per acre over 1 acre \u2014 reconfirm effective date",
-        "source_url": "https://www.fortworthtexas.gov/files/assets/public/v/1/development-services/all-deactivated-pdfs/development-fee-schedule-preview.pdf",
-        "verified": true,
-        "owner": "Civil / Estimator"
-      },
-      {
-        "label": "Technology fee (intake) \u2014 bundled in new-construction packet above",
-        "trade": "BUILDING",
-        "amount_usd": 15,
-        "detail": "Shown separately for estimator desk clarity",
-        "source_url": "https://www.fortworthtexas.gov/files/assets/public/v/8/development-services/documents/resources-applications-forms-videos/p/new-construction-packet-fillable-0522.pdf",
-        "verified": true,
-        "owner": "Permit runner"
-      },
-      {
-        "label": "Impact / tap fees \u2014 confirm utility provider schedule (not city building permit)",
-        "trade": "CIVIL",
-        "amount_usd": null,
-        "amount_requires_schedule": true,
-        "detail": "Parallel utility clock \u2014 do not mix with building permit valuation",
+        "detail": "Amount requires live Fort Worth fee schedule.",
         "source_url": "https://www.fortworthtexas.gov/departments/development-services",
+        "source_label": "Fort Worth fee schedule",
         "verified": true,
-        "owner": "Civil / Utility coordinator"
+        "owner": "Estimator / Permit runner",
+        "amount_requires_schedule": true
+      },
+      {
+        "label": "Plumbing permit — confirm Fort Worth schedule",
+        "trade": "PLUMBING",
+        "amount_usd": null,
+        "detail": "Amount requires live Fort Worth fee schedule.",
+        "source_url": "https://www.fortworthtexas.gov/departments/development-services",
+        "source_label": "Fort Worth fee schedule",
+        "verified": true,
+        "owner": "Estimator / Permit runner",
+        "amount_requires_schedule": true
+      },
+      {
+        "label": "Drainage study review — ≤ 25 acres",
+        "trade": "CIVIL",
+        "amount_usd": 3500,
+        "detail": "Table TPW, ordinance effective Oct 1, 2026. $3,500 + $25 per acre. Max $30,000. Not a grading or flood-study total.",
+        "source_url": "https://www.fortworthtexas.gov/files/assets/public/v/11/development-services/documents/resources-applications-forms-videos/f/fee-schedule-oct-2026.pdf",
+        "source_label": "Fort Worth fee schedule, effective Oct 1, 2026",
+        "verified": true,
+        "owner": "Estimator / Permit runner"
       }
     ],
     "title": "Fee & Timeline Extract",
     "planning_aid": true,
     "paid_local_confirm": true,
-    "disclaimer": "Planning aid \u2014 confirm dollars on the official Fort Worth schedule before bid."
+    "disclaimer": "Planning aid — confirm dollars on the official Fort Worth schedule before bid."
   },
   "gotcha_watchlist": {
     "items": [
@@ -229,7 +253,7 @@
       },
       {
         "priority": "HIGH",
-        "title": "Fort Worth rough \u2192 service \u2192 final sequence",
+        "title": "Fort Worth rough → service → final sequence",
         "detail": "Schedule rough MEP before cover; hold final until AHJ checklist closed",
         "source_url": "https://www.fortworthtexas.gov/departments/development-services",
         "owner": "GC / Permit runner",
@@ -237,7 +261,7 @@
       },
       {
         "priority": "MEDIUM",
-        "title": "Zoning / use confirmation is Confirm \u2014 not auto-cited",
+        "title": "Zoning / use confirmation is Confirm — not auto-cited",
         "detail": "Reg Guard flags land-use / setbacks on the Pro desk; confirm industrial or DC use with Fort Worth planning before LOI.",
         "source_url": "https://www.fortworthtexas.gov/departments/development-services",
         "owner": "PM / Zoning",
@@ -246,7 +270,7 @@
     ]
   },
   "punch_list": {
-    "timeline_summary": "AHJ intake weeks run parallel to utility interconnect \u2014 do not collapse clocks",
+    "timeline_summary": "AHJ intake weeks run parallel to utility interconnect — do not collapse clocks",
     "punch_list": [
       {
         "priority": "CRITICAL",
@@ -256,14 +280,14 @@
         "timeline": "Week 1",
         "trade": "GENERAL",
         "estimated_cost": 0,
-        "source_url": "https://www.fortworthtexas.gov/files/assets/public/v/9/development-services/documents/resources-applications-forms-videos/f/development-fees-schedule.pdf",
+        "source_url": "https://www.fortworthtexas.gov/files/assets/public/v/11/development-services/documents/resources-applications-forms-videos/f/fee-schedule-oct-2026.pdf",
         "verified": true,
         "source_label": "Fort Worth fee schedule PDF"
       },
       {
         "priority": "CRITICAL",
         "task": "Flag ERCOT/TDSP large-load interconnect as a parallel clock (not city permit)",
-        "owner": "Owner\u2019s rep / IC",
+        "owner": "Owner’s rep / IC",
         "due_window": "Week 1",
         "timeline": "Week 1",
         "trade": "ELECTRICAL",
@@ -282,24 +306,24 @@
       },
       {
         "priority": "HIGH",
-        "task": "Price stormwater drainage study review ($1,406.25 base) + acreage adder",
-        "owner": "Civil estimator",
-        "due_window": "Week 2",
-        "timeline": "Week 2",
-        "trade": "CIVIL",
-        "estimated_cost": 1406.25,
-        "source_url": "https://www.fortworthtexas.gov/files/assets/public/v/1/development-services/all-deactivated-pdfs/development-fee-schedule-preview.pdf",
-        "verified": true
-      },
-      {
-        "priority": "HIGH",
-        "task": "Document plan-review deposit path from new-construction packet ($289 intake)",
+        "task": "Plan review deposit is $291 when circulation is required.",
         "owner": "Permit runner",
         "due_window": "Week 1",
         "timeline": "Week 1",
         "trade": "BUILDING",
-        "estimated_cost": 289,
-        "source_url": "https://www.fortworthtexas.gov/files/assets/public/v/8/development-services/documents/resources-applications-forms-videos/p/new-construction-packet-fillable-0522.pdf",
+        "estimated_cost": 291.0,
+        "source_url": "https://www.fortworthtexas.gov/files/assets/public/v/11/development-services/documents/resources-applications-forms-videos/f/fee-schedule-oct-2026.pdf",
+        "verified": true
+      },
+      {
+        "priority": "HIGH",
+        "task": "Price drainage study review ($3,500 + $25/acre for ≤25 acres; max $30,000)",
+        "owner": "Civil estimator",
+        "due_window": "Week 2",
+        "timeline": "Week 2",
+        "trade": "CIVIL",
+        "estimated_cost": 3500.0,
+        "source_url": "https://www.fortworthtexas.gov/files/assets/public/v/11/development-services/documents/resources-applications-forms-videos/f/fee-schedule-oct-2026.pdf",
         "verified": true
       },
       {
@@ -335,20 +359,20 @@
   },
   "pro_source_urls": [
     "https://www.fortworthtexas.gov/departments/development-services",
-    "https://www.fortworthtexas.gov/files/assets/public/v/9/development-services/documents/resources-applications-forms-videos/f/development-fees-schedule.pdf",
+    "https://www.fortworthtexas.gov/files/assets/public/v/11/development-services/documents/resources-applications-forms-videos/f/fee-schedule-oct-2026.pdf",
     "https://aca-prod.accela.com/CFW",
     "https://www.fortworthtexas.gov/files/assets/public/v/8/development-services/documents/resources-applications-forms-videos/p/new-construction-packet-fillable-0522.pdf"
   ],
   "pro_summary_markdown": "- Confirm Fort Worth Master Fee Schedule before bid\n- Treat ERCOT/TDSP interconnect as a parallel clock\n- Use Accela CFW for application type\n",
   "sample_meta": {
     "labeled_sample": true,
-    "site_story": "Fort Worth large-load / data-center-adjacent parcel already screened with Reg Guard IC Diligence patterns. SAMPLE for buyers \u2014 re-run a live address for current cites."
+    "site_story": "Fort Worth large-load / data-center-adjacent parcel already screened with Reg Guard IC Diligence patterns. SAMPLE for buyers — re-run a live address for current cites."
   },
   "summary": {
-    "estimated_timeline": "AHJ intake 4\u20138 weeks \u00b7 utility interconnect parallel (confirm)",
+    "estimated_timeline": "AHJ intake 4–8 weeks · utility interconnect parallel (confirm)",
     "estimated_total_cost": 1695,
     "high_risk_count": 0,
-    "notes": "SAMPLE \u2014 citeable Fort Worth fees + GIS screening. Planning aid only."
+    "notes": "SAMPLE — citeable Fort Worth fees + GIS screening. Planning aid only."
   },
   "honesty": {
     "risk_verified": true,
@@ -395,7 +419,7 @@
       {
         "category": "endangered_species",
         "risk_level": "PRELIMINARY",
-        "description": "IPaC screening is planning-only for this SAMPLE \u2014 run official IPaC for bid-file species diligence.",
+        "description": "IPaC screening is planning-only for this SAMPLE — run official IPaC for bid-file species diligence.",
         "verified": false,
         "source_url": "https://ipac.ecosphere.fws.gov/",
         "source_label": "USFWS IPaC",
@@ -409,7 +433,7 @@
       {
         "category": "noise_ordinance",
         "risk_level": "UNKNOWN",
-        "description": "Municipal noise / decibel limits not parcel-verified in this SAMPLE \u2014 confirm Fort Worth noise ordinance for generator / construction hours.",
+        "description": "Municipal noise / decibel limits not parcel-verified in this SAMPLE — confirm Fort Worth noise ordinance for generator / construction hours.",
         "verified": false,
         "source_url": "https://www.fortworthtexas.gov/",
         "source_label": "City of Fort Worth",
@@ -429,20 +453,20 @@
   },
   "vertical_playbook": {
     "label": "Data-center / large-load playbook",
-    "beachhead_hint": "Fort Worth beachhead \u2014 cite Accela + fee schedule; confirm zoning / use with planning.",
+    "beachhead_hint": "Fort Worth beachhead — cite Accela + fee schedule; confirm zoning / use with planning.",
     "stats": {
       "completeness_pct": 62,
       "cited": 5,
       "confirm": 3
     },
-    "disclaimer": "Checklist coverage with sources \u2014 not a guarantee. Confirm zoning, fees, and utility paths before bid.",
+    "disclaimer": "Checklist coverage with sources — not a guarantee. Confirm zoning, fees, and utility paths before bid.",
     "items": [
       {
         "id": "zoning_confirm",
         "priority": "HIGH",
         "task": "Confirm industrial / data-center use and setbacks with Fort Worth planning",
         "status": "confirm",
-        "detail": "Zoning & land use are on the Pro desk as Confirm \u2014 open Development Services / planning portal before LOI."
+        "detail": "Zoning & land use are on the Pro desk as Confirm — open Development Services / planning portal before LOI."
       },
       {
         "id": "ahj_portal",
@@ -468,7 +492,7 @@
       {
         "id": "flood_nwi",
         "priority": "HIGH",
-        "task": "Parcel GIS \u2014 FEMA flood + NWI wetlands at pin",
+        "task": "Parcel GIS — FEMA flood + NWI wetlands at pin",
         "status": "cited",
         "detail": "Verified LOW overall from flood + wetlands at sample pin."
       },
@@ -484,14 +508,14 @@
         "priority": "MEDIUM",
         "task": "Official IPaC species list for counsel package",
         "status": "confirm",
-        "detail": "PRELIMINARY in SAMPLE \u2014 Confirm via IPaC for bid file."
+        "detail": "PRELIMINARY in SAMPLE — Confirm via IPaC for bid file."
       },
       {
         "id": "stormwater",
         "priority": "HIGH",
         "task": "Price stormwater drainage study review",
         "status": "cited",
-        "detail": "$1,406.25 base cited on fee card \u2014 confirm acreage adder."
+        "detail": "$3,500 + $25/acre for ≤25 acres on the Oct 1, 2026 schedule — confirm acreage adder."
       }
     ]
   },
@@ -509,6 +533,6 @@
     "scout_sources": 5,
     "verified_punch_lines": 6,
     "scout_mode": "light",
-    "honesty": "More sources and formats \u2014 not a guarantee fees match the live schedule."
+    "honesty": "More sources and formats — not a guarantee fees match the live schedule."
   }
 }

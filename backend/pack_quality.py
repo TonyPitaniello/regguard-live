@@ -57,6 +57,11 @@ def validate_pack_for_promote(
         cite = str(fee.get("source_url") or fee.get("citation_url") or portal or "").strip()
         if fee.get("amount_usd") is not None and not cite.lower().startswith("http"):
             errors.append(f"fees[{i}] has amount but no citation URL")
+        if fee.get("amount_usd") is not None and (
+            "all-deactivated-pdfs" in cite.lower()
+            or "development-fees-schedule.pdf" in cite.lower()
+        ):
+            errors.append(f"fees[{i}] amount cites a deactivated or retired schedule URL")
 
     for i, g in enumerate(gotchas):
         title = str(g.get("title") or "").strip()
@@ -97,6 +102,11 @@ def validate_promoted_record(rec: Dict[str, Any]) -> Tuple[bool, List[str]]:
         cite = str(fee.get("citation_url") or "").strip()
         if fee.get("amount_usd") is not None and not cite.lower().startswith("http"):
             errors.append(f"fees[{i}] amount needs citation_url")
+        if fee.get("amount_usd") is not None and (
+            "all-deactivated-pdfs" in cite.lower()
+            or "development-fees-schedule.pdf" in cite.lower()
+        ):
+            errors.append(f"fees[{i}] amount cites a deactivated or retired schedule URL")
     for i, g in enumerate(gotchas):
         if not isinstance(g, dict):
             errors.append(f"gotchas[{i}] not an object")

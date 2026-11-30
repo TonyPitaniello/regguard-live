@@ -174,8 +174,8 @@ def test_six_billing_states_through_the_webhook(monkeypatch):
     )
     assert revived["status"] == "unchanged"
     assert _rows()["contractor_pro"]["status"] == "failed"
-    # IC is still a paid research seat. Canceling Pro must not close it.
-    assert has_pro_research_access(EMAIL) is True
+    # The IC order stays paid. It does not include Contractor Pro lookups.
+    assert has_pro_research_access(EMAIL) is False
     assert has_paid_access(EMAIL) is True
 
     # 6) Partial refund keeps the charge. Full refund of Pro's old charge does not

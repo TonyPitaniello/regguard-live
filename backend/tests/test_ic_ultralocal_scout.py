@@ -201,7 +201,7 @@ def test_public_share_drops_those_lines_and_softens_a_buffer_high():
     tasks = [p["task"] for p in out["punch_list"]["punch_list"]]
     assert tasks == ["Confirm fees with Houston Permitting Center"]
     assert out["environmental_screening"]["risk_level"] == "MEDIUM"
-    assert out["stamp_grade"] == "PASS"
+    assert out["stamp_grade"] == "CLEAR"
 
 
 def test_houston_permitting_center_stays():

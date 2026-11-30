@@ -42,6 +42,31 @@ def test_validate_pack_for_promote_ok():
     assert ok, errors
 
 
+def test_validate_pack_rejects_deactivated_fee_cite():
+    from pack_quality import validate_pack_for_promote
+
+    pack = {
+        "city": "Fort Worth",
+        "state": "TX",
+        "ahj": {"portal_url": "https://example.com/portal"},
+        "fees": [
+            {
+                "label": "Drainage study review",
+                "amount_usd": 1406.25,
+                "source_url": (
+                    "https://www.fortworthtexas.gov/files/assets/public/v/1/"
+                    "development-services/all-deactivated-pdfs/"
+                    "development-fee-schedule-preview.pdf"
+                ),
+            }
+        ],
+        "gotchas": [{"title": "Confirm schedule", "source_url": "https://example.com/portal"}],
+    }
+    ok, errors = validate_pack_for_promote(pack)
+    assert not ok
+    assert any("deactivated" in e for e in errors)
+
+
 def test_promote_rejects_thin_pack(pack_root):
     from local_pack_store import promote_zip_pack, save_zip_pack
 

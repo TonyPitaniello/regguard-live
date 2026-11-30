@@ -15,20 +15,24 @@ from copy import deepcopy
 from datetime import datetime, timedelta, timezone
 from typing import Any, Dict
 
-# Real Fort Worth Development Services cites (from ahj_data/fort_worth.json)
-FW_PORTAL = "https://www.fortworthtexas.gov/departments/development-services"
-FW_FEES = (
-    "https://www.fortworthtexas.gov/files/assets/public/v/9/development-services/"
-    "documents/resources-applications-forms-videos/f/development-fees-schedule.pdf"
+# Real Fort Worth Development Services cites — dollars from ahj_data/fort_worth.json
+from ahj_fee_truth import (
+    fort_worth_apply,
+    fort_worth_fees_url,
+    fort_worth_portal,
+    punch_items_for_sample,
+    sample_fee_card_fees,
 )
-FW_APPLY = "https://aca-prod.accela.com/CFW"
+
+FW_PORTAL = fort_worth_portal()
+FW_FEES = fort_worth_fees_url()
+FW_FEE_SCHEDULE_OCT_2026 = FW_FEES
+FW_APPLY = fort_worth_apply() or "https://aca-prod.accela.com/CFW"
+FW_STORMWATER = FW_FEES
+# Process cite only (no fee dollars). Kept for Accela packet path context.
 FW_NEW_CONSTRUCTION_PACKET = (
     "https://www.fortworthtexas.gov/files/assets/public/v/8/development-services/"
     "documents/resources-applications-forms-videos/p/new-construction-packet-fillable-0522.pdf"
-)
-FW_STORMWATER = (
-    "https://www.fortworthtexas.gov/files/assets/public/v/1/development-services/"
-    "all-deactivated-pdfs/development-fee-schedule-preview.pdf"
 )
 
 SAMPLE_SHARE = "https://app.regguardagent.com/sample/dc-chapin"
@@ -39,7 +43,7 @@ def build_sample_dc_analysis(*, generated_for: str = "SAMPLE buyer") -> Dict[str
     """Rich IC-depth analysis for sample tier deliverables."""
     now = datetime.now(timezone.utc)
     valid = now + timedelta(days=7)
-    return {
+    out = {
         "project_info": {
             "address": "9999 Chapin School Road",
             "city": "Fort Worth",
@@ -188,48 +192,7 @@ def build_sample_dc_analysis(*, generated_for: str = "SAMPLE buyer") -> Dict[str
         ],
         "fee_card": {
             "timeline": "Pre-bid",
-            "fees": [
-                {
-                    "label": "New commercial construction — plan review deposit + application + technology fee (intake)",
-                    "trade": "BUILDING",
-                    "amount_usd": 289,
-                    "detail": "Plan review deposit $246 + application $28 + technology $15",
-                    "source_url": FW_NEW_CONSTRUCTION_PACKET,
-                    "source_label": "Fort Worth new construction packet",
-                    "verified": True,
-                    "owner": "Estimator / Permit runner",
-                },
-                {
-                    "label": "Building permit balance — valuation-based (confirm Master Fee Schedule)",
-                    "trade": "BUILDING",
-                    "amount_usd": None,
-                    "detail": "Confirm on live Fort Worth fee schedule",
-                    "source_url": FW_FEES,
-                    "source_label": "Fort Worth Master Fee Schedule",
-                    "verified": True,
-                    "amount_requires_schedule": True,
-                    "owner": "Estimator / Permit runner",
-                },
-                {
-                    "label": "Electrical / trade permit — confirm Fort Worth schedule",
-                    "trade": "ELECTRICAL",
-                    "amount_usd": None,
-                    "detail": "Amount requires live Fort Worth fee schedule",
-                    "source_url": FW_FEES,
-                    "verified": True,
-                    "amount_requires_schedule": True,
-                    "owner": "Electrical estimator",
-                },
-                {
-                    "label": "Stormwater drainage study review (base)",
-                    "trade": "CIVIL",
-                    "amount_usd": 1406.25,
-                    "detail": "Plus per acre over 1 acre — reconfirm effective date",
-                    "source_url": FW_STORMWATER,
-                    "verified": True,
-                    "owner": "Civil / Estimator",
-                },
-            ],
+            "fees": sample_fee_card_fees(),
         },
         "gotcha_watchlist": {
             "items": [
@@ -288,28 +251,6 @@ def build_sample_dc_analysis(*, generated_for: str = "SAMPLE buyer") -> Dict[str
                     "verified": True,
                 },
                 {
-                    "priority": "HIGH",
-                    "task": "Price stormwater drainage study review ($1,406.25 base) + acreage adder",
-                    "owner": "Civil estimator",
-                    "due_window": "Week 2",
-                    "timeline": "Week 2",
-                    "trade": "CIVIL",
-                    "estimated_cost": 1406.25,
-                    "source_url": FW_STORMWATER,
-                    "verified": True,
-                },
-                {
-                    "priority": "HIGH",
-                    "task": "Document plan-review deposit path from new-construction packet ($289 intake)",
-                    "owner": "Permit runner",
-                    "due_window": "Week 1",
-                    "timeline": "Week 1",
-                    "trade": "BUILDING",
-                    "estimated_cost": 289,
-                    "source_url": FW_NEW_CONSTRUCTION_PACKET,
-                    "verified": True,
-                },
-                {
                     "priority": "MEDIUM",
                     "task": "Book rough MEP inspection window after permit issuance",
                     "owner": "GC / Permit runner",
@@ -354,6 +295,15 @@ def build_sample_dc_analysis(*, generated_for: str = "SAMPLE buyer") -> Dict[str
             ),
         },
     }
+    punch = dict(out.get("punch_list") or {})
+    items = list(punch.get("punch_list") or [])
+    # Keep process rows; stated dollars come only from ahj_data/fort_worth.json.
+    insert_at = min(3, len(items))
+    punch["punch_list"] = items[:insert_at] + punch_items_for_sample() + items[insert_at:]
+    out["punch_list"] = punch
+    out["fee_card"] = {"timeline": "Pre-bid", "fees": sample_fee_card_fees()}
+    out["pro_source_urls"] = [FW_PORTAL, FW_FEES, FW_APPLY]
+    return out
 
 
 def analysis_for_tier(tier: str) -> Dict[str, Any]:

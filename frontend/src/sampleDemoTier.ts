@@ -32,8 +32,8 @@ const EXTRA_PUNCH = [
     estimated_cost: 0,
     verified: true,
     source_url:
-      'https://www.fortworthtexas.gov/files/assets/public/v/9/development-services/documents/resources-applications-forms-videos/f/development-fees-schedule.pdf',
-    source_label: 'Fort Worth fee schedule',
+      'https://www.fortworthtexas.gov/files/assets/public/v/11/development-services/documents/resources-applications-forms-videos/f/fee-schedule-oct-2026.pdf',
+    source_label: 'Fort Worth fee schedule, effective Oct 1, 2026',
   },
   {
     priority: 'MEDIUM',

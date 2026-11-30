@@ -34,17 +34,46 @@
   ],
   "fees": [
     {
-      "id": "commercial_new_application_deposit",
+      "id": "circulation_deposit",
       "trade": "building",
-      "label": "New commercial construction — plan review deposit + application + technology fee (intake)",
-      "amount_usd": 289,
-      "components": [
-        {"name": "Plan review deposit", "amount_usd": 246},
-        {"name": "Application fee", "amount_usd": 28},
-        {"name": "Technology fee", "amount_usd": 15}
-      ],
-      "citation_url": "https://www.fortworthtexas.gov/files/assets/public/v/8/development-services/documents/resources-applications-forms-videos/p/new-construction-packet-fillable-0522.pdf",
-      "citation_note": "City packet: remaining permitting fees calculated after plan review by use and square footage / valuation.",
+      "label": "Plan review deposit — circulation required",
+      "amount_usd": 291,
+      "components": [],
+      "citation_url": "https://www.fortworthtexas.gov/files/assets/public/v/11/development-services/documents/resources-applications-forms-videos/f/fee-schedule-oct-2026.pdf",
+      "citation_note": "Table 1-B, ordinance effective Oct 1, 2026. A deposit. Not a permit total.",
+      "verified": true,
+      "amount_requires_schedule": false
+    },
+    {
+      "id": "no_circulation_deposit",
+      "trade": "building",
+      "label": "Plan review deposit — no circulation",
+      "amount_usd": 113,
+      "components": [],
+      "citation_url": "https://www.fortworthtexas.gov/files/assets/public/v/11/development-services/documents/resources-applications-forms-videos/f/fee-schedule-oct-2026.pdf",
+      "citation_note": "Table 1-B, ordinance effective Oct 1, 2026. A deposit. Not a permit total.",
+      "verified": true,
+      "amount_requires_schedule": false
+    },
+    {
+      "id": "application_fee",
+      "trade": "building",
+      "label": "Application",
+      "amount_usd": 33.08,
+      "components": [],
+      "citation_url": "https://www.fortworthtexas.gov/files/assets/public/v/11/development-services/documents/resources-applications-forms-videos/f/fee-schedule-oct-2026.pdf",
+      "citation_note": "Table 1-B, ordinance effective Oct 1, 2026. Not the sum of the deposit lines.",
+      "verified": true,
+      "amount_requires_schedule": false
+    },
+    {
+      "id": "technology_fee",
+      "trade": "building",
+      "label": "Technology fee",
+      "amount_usd": 16.87,
+      "components": [],
+      "citation_url": "https://www.fortworthtexas.gov/files/assets/public/v/11/development-services/documents/resources-applications-forms-videos/f/fee-schedule-oct-2026.pdf",
+      "citation_note": "Table 1-B, ordinance effective Oct 1, 2026. Not the sum of the deposit lines.",
       "verified": true,
       "amount_requires_schedule": false
     },
@@ -82,13 +111,18 @@
       "amount_requires_schedule": true
     },
     {
-      "id": "stormwater_drainage_study_review",
+      "id": "drainage_study_review_le_25_acres",
       "trade": "civil",
-      "label": "Stormwater drainage study review (base)",
-      "amount_usd": 1406.25,
-      "components": [{"name": "Plus per acre over 1 acre", "amount_usd": 11.25}],
-      "citation_url": "https://www.fortworthtexas.gov/files/assets/public/v/1/development-services/all-deactivated-pdfs/development-fee-schedule-preview.pdf",
-      "citation_note": "From Fort Worth fee ordinance exhibit — reconfirm effective date before bid.",
+      "label": "Drainage study review — ≤ 25 acres",
+      "amount_usd": 3500,
+      "components": [
+        {
+          "name": "Plus per acre",
+          "amount_usd": 25
+        }
+      ],
+      "citation_url": "https://www.fortworthtexas.gov/files/assets/public/v/11/development-services/documents/resources-applications-forms-videos/f/fee-schedule-oct-2026.pdf",
+      "citation_note": "Table TPW, ordinance effective Oct 1, 2026. $3,500 + $25 per acre. Max $30,000. Not a grading or flood-study total.",
       "verified": true,
       "amount_requires_schedule": false
     }
@@ -96,7 +130,7 @@
   "gotchas": [
     {
       "id": "fw_fee_schedule_recheck",
-      "title": "Fee schedule is not a fixed number \u2014 recheck before bid",
+      "title": "Fee schedule is not a fixed number — recheck before bid",
       "checklist": [
         "Pull current Fort Worth Development Services fee schedule",
         "Do not invent dollar amounts from memory"
@@ -104,7 +138,7 @@
       "anti_patterns": [
         "Copying Dallas min trade fee into a Fort Worth bid"
       ],
-      "citation_url": "https://www.fortworthtexas.gov/departments/development-services",
+      "citation_url": "https://www.fortworthtexas.gov/files/assets/public/v/11/development-services/documents/resources-applications-forms-videos/f/fee-schedule-oct-2026.pdf",
       "severity": "CRITICAL"
     },
     {
@@ -147,7 +181,7 @@
     },
     {
       "id": "fw_inspection_sequence",
-      "title": "Fort Worth rough \u2192 service \u2192 final sequence",
+      "title": "Fort Worth rough → service → final sequence",
       "checklist": [
         "Schedule rough MEP before cover",
         "Confirm service/meter inspection when applicable",
@@ -166,10 +200,10 @@
     "Final building / electrical inspection"
   ],
   "portal_url": "https://www.fortworthtexas.gov/departments/development-services",
-  "fees_url": "https://www.fortworthtexas.gov/files/assets/public/v/9/development-services/documents/resources-applications-forms-videos/f/development-fees-schedule.pdf",
+  "fees_url": "https://www.fortworthtexas.gov/files/assets/public/v/11/development-services/documents/resources-applications-forms-videos/f/fee-schedule-oct-2026.pdf",
   "apply_url": "https://aca-prod.accela.com/CFW",
   "inspections_url": "https://www.fortworthtexas.gov/departments/development-services",
-  "last_verified": "2026-09-09",
+  "last_verified": "2026-11-30",
   "scout_query_extras": {
     "permits": [
       "Fort Worth TX development services permits"
