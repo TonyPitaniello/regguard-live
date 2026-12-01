@@ -3,7 +3,7 @@
  */
 
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { CheckCircle } from 'lucide-react';
 import FreeTrialForm from '../components/FreeTrialForm';
 import { SampleReportBlock } from '../components/SampleReportBlock';
@@ -16,6 +16,8 @@ import { HABIT_TIERS } from '../habitDeliverableLadder';
 
 export function PlatformDashboard() {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const paidReturn = searchParams.get('unlock') === '1';
   const [forwards, setForwards] = useState<number | null>(null);
 
   useEffect(() => {
@@ -93,10 +95,12 @@ export function PlatformDashboard() {
             {BRAND_LOCKUP}
           </p>
           <h2 className="text-xl sm:text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 to-green-400 mb-2 sm:mb-3">
-            {PRODUCT_COPY.heroHeadline}
+            {paidReturn ? 'Type the site address' : PRODUCT_COPY.heroHeadline}
           </h2>
           <p className="sm:hidden text-sm text-gray-300">
-            DFW–Austin pre-bid diligence. HOLD, CAUTION, or CLEAR. No card.
+            {paidReturn
+              ? 'Your plan is active. Use the same email as checkout, then run this address.'
+              : 'DFW–Austin pre-bid diligence. HOLD, CAUTION, or CLEAR. No card.'}
           </p>
           <p className="hidden sm:block text-gray-300 text-base sm:text-lg leading-relaxed max-w-xl mx-auto">
             {PRODUCT_COPY.heroSubhead}

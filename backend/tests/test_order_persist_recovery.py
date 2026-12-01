@@ -79,6 +79,7 @@ def test_app_tier_from_db_row_recovers_partner_amount():
     from order_service import _app_tier_from_db_row
 
     assert _app_tier_from_db_row("contractor_pro", 7900) == "partner"
+    assert _app_tier_from_db_row("contractor_pro", 8421) == "partner"
     assert _app_tier_from_db_row("contractor_pro", 14900) == "contractor_pro"
     assert _app_tier_from_db_row("ic_consultant", 150000) == "ic_project"
     assert _app_tier_from_db_row("ic_consultant", 1500000) == "ic_annual"

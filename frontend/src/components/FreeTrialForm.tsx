@@ -23,9 +23,12 @@ import {
   clearPendingIcReport,
   getOrCreateIcRunId,
   hasValidPendingIcReport,
+  isExactIcTier,
   persistCheckoutSite,
   persistLastResearchForm,
+  readCheckoutTier,
   readLastResearchForm,
+  rememberCheckoutTier,
   setPendingIcReport,
 } from '../icSiteBind';
 import { trackStampEvent } from '../lib/trackStampEvent';
@@ -38,10 +41,20 @@ import {
 } from '../resultsAccessLadder';
 
 function paidRerunHint(): string {
+  const checkout = readCheckoutTier();
+  if (checkout === 'partner') {
+    return 'Estimator / Permit Runner is active on this email. Enter the site address and run it with this email to unlock the full Bid Risk Receipt: the punch with an owner, a due window, and Source. Fee dollars stay on Contractor Pro.';
+  }
+  if (checkout === 'contractor_pro') {
+    return 'Contractor Pro is active on this email. Enter the site address and run it with this email for the city pack, fee CSV, and bid packet. This is not the IC counsel ZIP.';
+  }
+  if (isExactIcTier(checkout)) {
+    return 'Payment detected. Re-run this site with the same email. The IC Diligence Bundle writes the counsel ZIP for this address.';
+  }
   try {
     const raw = sessionStorage.getItem('regguardEntitlementTiers') || '[]';
     const tiers = (JSON.parse(raw) as string[]).map((t) => String(t).toLowerCase());
-    if (tiers.some((t) => t.includes('ic'))) {
+    if (tiers.some((t) => isExactIcTier(t))) {
       return 'Payment detected. Re-run this site with the same email. The IC Diligence Bundle writes the counsel ZIP for this address.';
     }
     if (tiers.includes('contractor_pro')) {
@@ -232,6 +245,16 @@ export default function FreeTrialForm({
   });
   const [icReportPending, setIcReportPending] = useState(false);
   const [unlockBanner, setUnlockBanner] = useState(false);
+
+  useEffect(() => {
+    if (!unlockBanner) return;
+    const id = window.setTimeout(() => {
+      document.getElementById('free-trial-form')?.scrollIntoView({ block: 'start' });
+      const street = document.getElementById('rg-jobsite-street') as HTMLInputElement | null;
+      if (street && !street.readOnly && !street.disabled) street.focus();
+    }, 400);
+    return () => window.clearTimeout(id);
+  }, [unlockBanner]);
   const [quotaExceeded, setQuotaExceeded] = useState(false);
   const autoUnlockTried = useRef(false);
   const formDataRef = useRef(formData);
@@ -1091,7 +1114,12 @@ export default function FreeTrialForm({
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const unlockFromCheckout = params.get('unlock') === '1';
-    const runIc = params.get('run_ic') === '1';
+    const checkoutTier = (params.get('tier') || '').toLowerCase();
+    if (checkoutTier === 'partner' || checkoutTier === 'contractor_pro' || isExactIcTier(checkoutTier)) {
+      rememberCheckoutTier(checkoutTier);
+    }
+    const habitCheckout = checkoutTier === 'partner' || checkoutTier === 'contractor_pro';
+    const runIc = params.get('run_ic') === '1' && !habitCheckout;
     const resume = params.get('resume') === '1';
     const explicitRestore = unlockFromCheckout || runIc;
     const nav = performance.getEntriesByType?.('navigation')?.[0] as
@@ -1253,9 +1281,20 @@ export default function FreeTrialForm({
         /* ignore */
       }
       const primary = String(entData.primary_tier || '').toLowerCase();
-      const tier =
-        tiers.find((t) => ['ic_project', 'ic_consultant', 'ic_annual'].includes(t)) || primary;
+      const explicit = readCheckoutTier();
+      const habit = explicit === 'partner' || explicit === 'contractor_pro';
+      const tier = habit
+        ? explicit
+        : tiers.find((t) => isExactIcTier(t)) || primary;
       if (tier) sessionStorage.setItem('regguardTier', tier);
+      if (habit) {
+        setPendingIcReport(false);
+        try {
+          sessionStorage.removeItem('icForceOnce');
+        } catch {
+          /* ignore */
+        }
+      }
       const icSite = (entData.ic_site || {}) as { allowed?: boolean };
       // Only mark pending when THIS site can consume an IC credit (not any prior purchase)
       setIcReportPending(Boolean(icSite.allowed) || Boolean(entData.ic_report_pending));
@@ -1376,8 +1415,11 @@ export default function FreeTrialForm({
         <div className="mb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 p-4 rounded-xl border border-emerald-500/40 bg-emerald-500/10">
           <p className="text-emerald-100 text-sm">
             {typeof window !== 'undefined' &&
+            readCheckoutTier() !== 'partner' &&
+            readCheckoutTier() !== 'contractor_pro' &&
             (hasValidPendingIcReport() ||
-              new URLSearchParams(window.location.search).get('run_ic') === '1')
+              new URLSearchParams(window.location.search).get('run_ic') === '1' ||
+              isExactIcTier(readCheckoutTier()))
               ? `Payment detected — ready to generate IC Diligence Bundle for ${
                   formData.address
                     ? `${formData.address}, ${formData.city}, ${formData.state} ${formData.zip}`
@@ -1390,13 +1432,20 @@ export default function FreeTrialForm({
               type="button"
               onClick={() => {
                 try {
+                  const bought = readCheckoutTier();
+                  const habit = bought === 'partner' || bought === 'contractor_pro';
                   if (
-                    sessionStorage.getItem('regguardTier')?.toLowerCase().includes('ic') ||
-                    hasValidPendingIcReport() ||
-                    new URLSearchParams(window.location.search).get('run_ic') === '1'
+                    !habit &&
+                    (isExactIcTier(sessionStorage.getItem('regguardTier')) ||
+                      isExactIcTier(bought) ||
+                      hasValidPendingIcReport() ||
+                      new URLSearchParams(window.location.search).get('run_ic') === '1')
                   ) {
                     setPendingIcReport(true);
                     sessionStorage.setItem('icForceOnce', '1');
+                  } else if (habit) {
+                    setPendingIcReport(false);
+                    sessionStorage.removeItem('icForceOnce');
                   }
                 } catch {
                   /* ignore */
@@ -1407,11 +1456,16 @@ export default function FreeTrialForm({
               className="px-4 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold whitespace-nowrap disabled:opacity-60"
             >
               {loading
-                ? 'Generating IC report…'
-                : hasValidPendingIcReport() ||
-                    new URLSearchParams(window.location.search).get('run_ic') === '1'
-                  ? 'Generate IC Report now'
-                  : 'Unlock deeper results'}
+                ? readCheckoutTier() === 'partner' || readCheckoutTier() === 'contractor_pro'
+                  ? 'Running this address…'
+                  : 'Generating IC report…'
+                : readCheckoutTier() === 'partner' || readCheckoutTier() === 'contractor_pro'
+                  ? 'Run this address'
+                  : hasValidPendingIcReport() ||
+                      new URLSearchParams(window.location.search).get('run_ic') === '1' ||
+                      isExactIcTier(readCheckoutTier())
+                    ? 'Generate IC Report now'
+                    : 'Run this address'}
             </button>
             <button
               type="button"

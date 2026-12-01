@@ -372,6 +372,14 @@ def _load_orders_archive() -> None:
         logger.warning("Order archive load failed: %s", e)
 
 
+def _partner_price_cents(amount: int) -> bool:
+    """$79 plan, or that price plus exclusive sales tax (live smoke buy was 8421)."""
+    base = _TIER_AMOUNTS["partner"]
+    if amount == base:
+        return True
+    return base < amount <= int(base * 1.15)
+
+
 def _app_tier_from_db_row(tier: Any, amount: Any) -> str:
     """Map a database tier (+ amount) back to the app tier name."""
     t = str(tier or "contractor_pro").strip().lower()
@@ -379,7 +387,8 @@ def _app_tier_from_db_row(tier: Any, amount: Any) -> str:
     if t == "ic_consultant":
         return "ic_annual" if amt >= 1_000_000 else "ic_project"
     # Compatibility: older DBs rejected `partner` — those rows landed as contractor_pro @ $79.
-    if t == "contractor_pro" and amt == _TIER_AMOUNTS["partner"]:
+    # Tax-inclusive totals (7900 + tax) must not stay labeled Contractor Pro.
+    if t == "contractor_pro" and _partner_price_cents(amt):
         return "partner"
     return t or "contractor_pro"
 
@@ -1117,6 +1126,11 @@ def build_order_from_checkout_session(session: Dict[str, Any]) -> Dict[str, Any]
     if not isinstance(metadata, dict):
         metadata = {}
     tier = normalize_tier(metadata.get("tier") or "")
+    subtotal = session.get("amount_subtotal")
+    total = session.get("amount_total")
+    plan_cents = subtotal if isinstance(subtotal, int) else total if isinstance(total, int) else None
+    if not tier and isinstance(plan_cents, int) and _partner_price_cents(plan_cents):
+        tier = "partner"
     details = session.get("customer_details") if isinstance(session.get("customer_details"), dict) else {}
     email = (
         metadata.get("email")
@@ -1128,9 +1142,12 @@ def build_order_from_checkout_session(session: Dict[str, Any]) -> Dict[str, Any]
         email = metadata["user_id"]
     email = (email or "").strip().lower()
 
-    amount = session.get("amount_total")
-    if amount is None:
-        amount = _TIER_AMOUNTS.get(tier, 0)
+    if isinstance(subtotal, int):
+        amount = subtotal
+    elif tier == "partner" and isinstance(total, int) and _partner_price_cents(total):
+        amount = _TIER_AMOUNTS["partner"]
+    else:
+        amount = total if total is not None else _TIER_AMOUNTS.get(tier, 0)
 
     order: Dict[str, Any] = {
         "order_id": str(uuid.uuid4()),

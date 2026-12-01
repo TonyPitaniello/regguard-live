@@ -11,8 +11,9 @@ import { backendUrl } from '../env';
 import { viewInAppBlob } from '../openAndDownload';
 import {
   clearLastResearchForm,
-  hasValidPendingIcReport,
+  isExactIcTier,
   persistLastResearchForm,
+  rememberCheckoutTier,
   setPendingIcReport,
   siteFromConfirmPayload,
   type BoundSite,
@@ -100,8 +101,20 @@ function tierLabel(tier: string): string {
 }
 
 function isIcTier(tier: string): boolean {
-  const t = (tier || '').toLowerCase();
-  return t === 'ic_project' || t === 'ic_consultant' || t === 'ic_annual';
+  return isExactIcTier(tier);
+}
+
+function openPaidLookup(email: string, tier: string) {
+  rememberCheckoutTier(tier);
+  try {
+    sessionStorage.setItem('pendingDeepUnlock', '1');
+    if (email) sessionStorage.setItem('userEmail', email);
+  } catch {
+    /* ignore */
+  }
+  const q = new URLSearchParams({ unlock: '1', tier });
+  if (email) q.set('email', email);
+  window.location.assign(`/?${q.toString()}`);
 }
 
 function pdfIsPreparing(pdf: PDF): boolean {
@@ -174,6 +187,7 @@ export default function OrdersPage() {
     () => (typeof window !== 'undefined' ? sessionStorage.getItem('userEmail') || '' : '')
   );
   const [confirmed, setConfirmed] = useState(false);
+  const [purchasedTier, setPurchasedTier] = useState('');
   const [savedSite, setSavedSite] = useState<BoundSite | null>(null);
   const [icRedirectCountdown, setIcRedirectCountdown] = useState<number | null>(null);
   const [billingBusy, setBillingBusy] = useState(false);
@@ -249,6 +263,7 @@ export default function OrdersPage() {
       let confirmedSite: BoundSite | null = null;
 
       const params = new URLSearchParams(window.location.search);
+      let purchased = '';
       let sessionId = (params.get('session_id') || '').trim();
       let emailFromUrl = (params.get('email') || '').trim().toLowerCase();
 
@@ -295,8 +310,10 @@ export default function OrdersPage() {
             }
           }
           if (confirmData.order?.tier) {
-            sessionStorage.setItem('regguardPaid', '1');
-            sessionStorage.setItem('regguardTier', String(confirmData.order.tier));
+            const bought = String(confirmData.order.tier).toLowerCase();
+            purchased = bought;
+            rememberCheckoutTier(bought);
+            setPurchasedTier(bought);
           } else {
             sessionStorage.setItem('regguardPaid', '1');
           }
@@ -317,6 +334,8 @@ export default function OrdersPage() {
             setSavedSite(restored);
             if (isIcTier(String(confirmData.order?.tier || ''))) {
               setPendingIcReport(true);
+            } else {
+              setPendingIcReport(false);
             }
           }
 
@@ -366,7 +385,8 @@ export default function OrdersPage() {
 
       const preparing = nextOrders.find((o) => isIcTier(o.tier) && orderPdfsPreparing(o));
       const ownOrder = preparing || nextOrders.find((o) => isIcTier(o.tier));
-      const fromOrder = ownOrder ? siteFromConfirmPayload(null, ownOrder) : null;
+      const fromOrder =
+        isIcTier(purchased) && ownOrder ? siteFromConfirmPayload(null, ownOrder) : null;
       const siteNow = confirmedSite || fromOrder;
       if (siteNow) {
         persistLastResearchForm({
@@ -382,15 +402,11 @@ export default function OrdersPage() {
         setSavedSite(null);
       }
 
-      const hasIc = nextOrders.some((o) => isIcTier(o.tier));
-      const wantsIc =
-        hasValidPendingIcReport() ||
-        nextOrders.some((o) => orderPdfsPreparing(o));
-      // Premortem F6: show access code + 3s countdown before auto-redirect
+      const boughtTier = purchased.toLowerCase();
+      // Premortem F6: auto-start only when THIS checkout is an IC bundle with a site.
       if (
         sessionId &&
-        hasIc &&
-        wantsIc &&
+        isIcTier(boughtTier) &&
         siteNow &&
         email &&
         !autoIcRedirectTried.current
@@ -547,49 +563,80 @@ export default function OrdersPage() {
             <div className="flex gap-3">
               <CheckCircle className="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" />
               <div className="text-emerald-100">
-                <p>Payment confirmed — your order is below.</p>
-                {icRedirectCountdown !== null && savedSite && (
-                  <p className="mt-2 text-sm font-semibold text-emerald-50">
-                    Generating IC report for {savedSite.label} in {icRedirectCountdown}s…
-                    {' '}
-                    <button
-                      type="button"
-                      className="underline text-emerald-200"
-                      onClick={() => setIcRedirectCountdown(null)}
-                    >
-                      Cancel auto-start
-                    </button>
-                  </p>
+                {purchasedTier === 'partner' ? (
+                  <>
+                    <p className="font-bold">Estimator / Permit Runner is active on this email.</p>
+                    <p className="mt-2 text-sm text-emerald-200/90">
+                      Enter a site address with this email to unlock the full Bid Risk Receipt: the punch with an owner, a due window, and Source. Fee dollars stay on Contractor Pro.
+                    </p>
+                  </>
+                ) : purchasedTier === 'contractor_pro' ? (
+                  <>
+                    <p className="font-bold">Contractor Pro is active on this email.</p>
+                    <p className="mt-2 text-sm text-emerald-200/90">
+                      Enter a site address with this email for the city pack, fee CSV, and bid packet. This is not the IC counsel ZIP.
+                    </p>
+                  </>
+                ) : isIcTier(purchasedTier) ? (
+                  <>
+                    <p>Payment confirmed — your IC Diligence Bundle is below.</p>
+                    {icRedirectCountdown !== null && savedSite && (
+                      <p className="mt-2 text-sm font-semibold text-emerald-50">
+                        Generating IC report for {savedSite.label} in {icRedirectCountdown}s…
+                        {' '}
+                        <button
+                          type="button"
+                          className="underline text-emerald-200"
+                          onClick={() => setIcRedirectCountdown(null)}
+                        >
+                          Cancel auto-start
+                        </button>
+                      </p>
+                    )}
+                    <p className="mt-2 text-sm text-emerald-200/90">
+                      {savedSite
+                        ? 'One tap generates the IC Diligence Bundle for the address on this order.'
+                        : 'Enter the site address for this purchase. The counsel ZIP is written for that address.'}
+                    </p>
+                    {orders
+                      .filter((o) => isIcTier(o.tier) && o.download_token)
+                      .slice(0, 1)
+                      .map((o) => (
+                        <div
+                          key={o.order_id}
+                          className="mt-3 rounded-lg border border-emerald-400/40 bg-slate-950/40 p-3"
+                        >
+                          <p className="text-xs font-bold uppercase tracking-wide text-emerald-300">
+                            IC access code
+                          </p>
+                          <p className="mt-1 font-mono text-lg text-white break-all select-all">
+                            {o.download_token}
+                          </p>
+                          <p className="mt-1 text-xs text-emerald-200/80">
+                            Save this code. Check spam for the confirmation email with the same code.
+                          </p>
+                        </div>
+                      ))}
+                  </>
+                ) : (
+                  <>
+                    <p>Payment confirmed — your order is below.</p>
+                    <p className="mt-2 text-sm text-emerald-200/90">
+                      Next: run a site lookup with the same email you used at checkout.
+                    </p>
+                  </>
                 )}
-                <p className="mt-2 text-sm text-emerald-200/90">
-                  {orders.some((o) => isIcTier(o.tier))
-                    ? savedSite
-                      ? 'One tap generates the IC Diligence Bundle for the address on this order.'
-                      : 'The counsel ZIP uses the address stored on the order.'
-                    : 'Next: unlock deeper research on your site (same email).'}
-                </p>
-                {orders
-                  .filter((o) => isIcTier(o.tier) && o.download_token)
-                  .slice(0, 1)
-                  .map((o) => (
-                    <div
-                      key={o.order_id}
-                      className="mt-3 rounded-lg border border-emerald-400/40 bg-slate-950/40 p-3"
-                    >
-                      <p className="text-xs font-bold uppercase tracking-wide text-emerald-300">
-                        IC access code
-                      </p>
-                      <p className="mt-1 font-mono text-lg text-white break-all select-all">
-                        {o.download_token}
-                      </p>
-                      <p className="mt-1 text-xs text-emerald-200/80">
-                        Save this code. Check spam for the confirmation email with the same code.
-                      </p>
-                    </div>
-                  ))}
               </div>
             </div>
-            {orders.some((o) => isIcTier(o.tier)) && savedSite ? (
+            {purchasedTier === 'partner' || purchasedTier === 'contractor_pro' ? (
+              <button
+                type="button"
+                onClick={() => openPaidLookup(userEmail, purchasedTier)}
+                className="px-4 py-3 bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold rounded-lg text-center whitespace-nowrap min-h-[48px]"
+              >
+                Enter the site address
+              </button>
+            ) : isIcTier(purchasedTier) && savedSite ? (
               <button
                 type="button"
                 onClick={() => startIcReportForSite(userEmail, savedSite)}
@@ -597,26 +644,27 @@ export default function OrdersPage() {
               >
                 Generate IC Report for this site
               </button>
-            ) : (
-              <a
-                href={`/?unlock=1${userEmail ? `&email=${encodeURIComponent(userEmail)}` : ''}`}
-                className="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold rounded-lg text-center whitespace-nowrap"
-                onClick={() => {
-                  try {
-                    sessionStorage.setItem('pendingDeepUnlock', '1');
-                    sessionStorage.setItem('regguardPaid', '1');
-                  } catch {
-                    /* ignore */
-                  }
-                }}
+            ) : isIcTier(purchasedTier) ? (
+              <button
+                type="button"
+                onClick={() => openPaidLookup(userEmail, purchasedTier)}
+                className="px-4 py-3 bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold rounded-lg text-center whitespace-nowrap min-h-[48px]"
               >
-                Unlock deeper results
-              </a>
+                Enter the site address
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => openPaidLookup(userEmail, 'partner')}
+                className="px-4 py-3 bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold rounded-lg text-center whitespace-nowrap min-h-[48px]"
+              >
+                Enter the site address
+              </button>
             )}
           </div>
         )}
 
-        {orders.some(orderPdfsPreparing) && (
+        {isIcTier(purchasedTier) && orders.some(orderPdfsPreparing) && (
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 p-4 bg-amber-500/15 border border-amber-500/35 rounded-lg mb-8">
             <div className="flex gap-3">
               <Clock className="w-5 h-5 text-amber-300 flex-shrink-0 mt-0.5" />

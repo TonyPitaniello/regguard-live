@@ -68,7 +68,17 @@ function read(rel: string) {
 
 {
   const main = read('main.tsx');
-  assert(main.includes('launch-20261116-test-card'), 'BUILD bumped for the test card');
+  assert(main.includes('launch-20261201-paid-return'), 'BUILD bumped for paid-return checkout');
+  const orders = read('pages/OrdersPage.tsx');
+  assert(
+    orders.includes('Estimator / Permit Runner is active on this email.'),
+    'partner checkout names Estimator, not the IC bundle',
+  );
+  assert(orders.includes('regguardCheckoutTier') || orders.includes('rememberCheckoutTier'), 'checkout tier is remembered');
+  const paidForm = read('components/FreeTrialForm.tsx');
+  const hint = paidForm.slice(paidForm.indexOf('function paidRerunHint'), paidForm.indexOf('function generateClientResearchId'));
+  assert(!hint.includes(".includes('ic')"), 'paid hint does not treat the substring ic as an IC plan');
+  assert(hint.includes('readCheckoutTier'), 'paid hint follows the checkout that just finished');
   const checkout = read('pages/PremiumCheckoutPage.tsx');
   assert(checkout.includes("includes('cs_test_')"), 'test checkout is recognized before redirect');
   assert(checkout.includes('Continue with a test card'), 'test mode opens the Stripe test card');

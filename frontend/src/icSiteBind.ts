@@ -191,6 +191,39 @@ export function siteFromConfirmPayload(site: unknown, order?: unknown): BoundSit
   };
 }
 
+const IC_CHECKOUT_TIERS = new Set(['ic_project', 'ic_consultant', 'ic_annual']);
+
+export function isExactIcTier(tier: string | null | undefined): boolean {
+  return IC_CHECKOUT_TIERS.has((tier || '').trim().toLowerCase());
+}
+
+/** Tier from the checkout that just finished — not the highest plan on the email. */
+export function readCheckoutTier(): string {
+  try {
+    const fromUrl = new URLSearchParams(window.location.search).get('tier') || '';
+    const stored = sessionStorage.getItem('regguardCheckoutTier') || '';
+    return (fromUrl || stored).trim().toLowerCase();
+  } catch {
+    return '';
+  }
+}
+
+export function rememberCheckoutTier(tier: string): void {
+  const t = (tier || '').trim().toLowerCase();
+  if (!t) return;
+  try {
+    sessionStorage.setItem('regguardCheckoutTier', t);
+    sessionStorage.setItem('regguardTier', t);
+    sessionStorage.setItem('regguardPaid', '1');
+    if (!isExactIcTier(t)) {
+      sessionStorage.removeItem('icForceOnce');
+      setPendingIcReport(false);
+    }
+  } catch {
+    /* ignore */
+  }
+}
+
 export function setPendingIcReport(active: boolean): void {
   try {
     if (!active) {
