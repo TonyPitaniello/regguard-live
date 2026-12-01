@@ -8,7 +8,7 @@ import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { AlertCircle, Copy, Check, ExternalLink, Loader2 } from 'lucide-react';
 import { backendUrl } from '../env';
 import { areEstimatesUnverified, isRiskScoreHidden } from '../components/honesty';
-import CitationBadge from '../components/CitationBadge';
+import CitationBadge, { scheduleDollarShown } from '../components/CitationBadge';
 import {
   customerEnvLabel,
   envMapperLinks,
@@ -19,12 +19,6 @@ import { SeoHead } from '../SeoHead';
 import { rememberReferralCode, storedReferralCode, withShareParams } from '../shareLinks';
 import { classifyFeeKind, feeKindHint } from '../feeKind';
 import { IC_BUNDLE } from '../icDiligenceBundleCopy';
-
-function statedDollar(value: unknown): string | null {
-  const n = typeof value === 'number' ? value : Number(value);
-  if (!Number.isFinite(n) || n <= 0) return null;
-  return `$${n.toLocaleString()}`;
-}
 
 function punchPriorityChipClass(priority: string) {
   switch ((priority || '').toUpperCase()) {
@@ -779,12 +773,20 @@ export default function SharedReportPage() {
                   </span>
                 </div>
                 <p className="text-xs text-gray-400 mt-2">
-                  {item.timeline} · {item.responsible_party}
-                  {item.verified &&
-                  String(item.source_url || '').startsWith('http') &&
-                  statedDollar(item.estimated_cost)
-                    ? ` · ${statedDollar(item.estimated_cost)}`
-                    : ''}
+                  {(item.timeline || (item as { due_window?: string }).due_window || 'Due window unverified')}
+                  {' · '}
+                  {(item.responsible_party || (item as { owner?: string }).owner || 'Owner unverified')}
+                  {(() => {
+                    const dollars = scheduleDollarShown({
+                      source_url: item.source_url,
+                      source_label: item.source_label,
+                      verified: item.verified,
+                      citation_tier: item.citation_tier,
+                      cost_verified: item.cost_verified,
+                      estimated_cost: item.estimated_cost,
+                    });
+                    return dollars ? ` · ${dollars}` : '';
+                  })()}
                 </p>
                 {item.notes ? <p className="text-xs text-gray-500 mt-1">{item.notes}</p> : null}
                 <CitationBadge

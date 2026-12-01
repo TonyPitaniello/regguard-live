@@ -214,8 +214,8 @@ def _receipt_product_face(data: Dict[str, Any], free_preview: bool) -> tuple:
         return (
             "FREE LOOKUPS PREVIEW",
             "BID RISK RECEIPT - FREE PREVIEW",
-            "Bid-or-walk preview only - contingency and most punch lines stay locked until Estimator.",
-            "FREE PREVIEW - Estimator / Permit Runner ($79/mo) unlocks contingency + full punch habit.",
+            "Bid-or-walk preview only - the punch the GC keeps stays locked until Estimator.",
+            "FREE PREVIEW - Estimator / Permit Runner ($79/mo) puts that punch on a Receipt. No percent unless a schedule states it.",
         )
     depth = str(data.get("research_depth") or "").strip().lower()
     tier = str(data.get("depth_tier") or "").strip().lower()

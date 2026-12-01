@@ -379,13 +379,13 @@
     "estimates_unverified": false,
     "risk_score_hidden": false,
     "labels": {
-      "risk": "Score uses verified FEMA flood + NWI wetlands at the pin. Noise / NEPA / state do not set the overall score."
+      "risk": "Flood and wetlands only, from the FEMA and NWI pages on this pin. Not a 0-100 score. Noise / NEPA / state do not set the label."
     }
   },
   "environmental_screening": {
     "risk_level": "LOW",
     "risk_score_hidden": false,
-    "risk_honesty_note": "Score uses verified FEMA flood + NWI wetlands at the pin. Noise / species / state layers are shown separately and do not set the overall score.",
+    "risk_honesty_note": "Flood and wetlands only, from the FEMA and NWI pages on this pin. Not a 0-100 score. Noise, species, and state layers are shown separately and do not set the label.",
     "findings": [
       {
         "category": "flood_zones",

@@ -55,6 +55,17 @@ export function citationStatus(fields: CitationFields): {
   return { kind: 'unverified', url: null, label };
 }
 
+/** Print a dollar only when this line is Source or the schedule flag is set. */
+export function scheduleDollarShown(fields: CitationFields): string {
+  const amount = fields.estimated_cost;
+  if (amount == null || !(amount > 0)) return '';
+  if (fields.cost_verified === true) return `$${amount.toLocaleString()}`;
+  if (citationStatus(fields).kind === 'source' && fields.verified === true) {
+    return `$${amount.toLocaleString()}`;
+  }
+  return '';
+}
+
 export default function CitationBadge({
   source_url,
   source_label,
@@ -71,8 +82,11 @@ export default function CitationBadge({
     citation_tier,
     data_sources,
   });
+  // A Source line already cites the page that states the dollar. A second
+  // "estimate unverified" stamp next to Source tells the GC the figure is invented.
+  const sourcedDollar = status.kind === 'source' && verified === true;
   const showCostUnverified =
-    estimated_cost != null && estimated_cost > 0 && cost_verified !== true;
+    estimated_cost != null && estimated_cost > 0 && cost_verified !== true && !sourcedDollar;
 
   return (
     <div className="flex flex-wrap items-center gap-2 mt-2">

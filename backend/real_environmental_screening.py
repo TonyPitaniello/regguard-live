@@ -167,7 +167,7 @@ def calculate_overall_env_risk(findings: List[Any]) -> Dict[str, Any]:
                 "basis": "partial_gis",
                 "risk_honesty_note": (
                     f"Verified GIS incomplete (missing {', '.join(missing_required)}). "
-                    "Overall score withheld — do not treat this pin as LOW until flood and "
+                    "No 0-100 score. Do not treat this pin as LOW until flood and "
                     "wetlands both resolve."
                 ),
             }

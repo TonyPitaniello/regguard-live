@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { X, ChevronDown, ChevronUp, Copy, Check, Share2, Sparkles, Download, RefreshCw, MessageSquare } from 'lucide-react';
 import SendResultsForm, { ResultsSummaryPayload } from './SendResultsForm';
-import CitationBadge from './CitationBadge';
+import CitationBadge, { scheduleDollarShown } from './CitationBadge';
 import { backendUrl } from '../env';
 import { trackStampEvent } from '../lib/trackStampEvent';
 import { rememberReferralCode, storedReferralCode, withShareParams } from '../shareLinks';
@@ -23,10 +23,9 @@ import {
 } from '../forwardArtifacts';
 import { IC_BUNDLE } from '../icDiligenceBundleCopy';
 import { IcDiligenceBundlePitch } from './IcDiligenceBundlePitch';
-import { HABIT_TIERS, proDeskGateMessage, type ProDeskArtifact } from '../habitDeliverableLadder';
+import { proDeskGateMessage, type ProDeskArtifact } from '../habitDeliverableLadder';
 import { PRODUCT_COPY } from '../productCopy';
 import {
-  FREE_SOFT_PUNCH,
   FREE_SYNTHETIC_BLUR_TEASERS,
   downloadsAllowedForTier,
   ladderTierFromResearchDepth,
@@ -37,8 +36,6 @@ import {
 } from '../resultsAccessLadder';
 import { TIER_VOICE } from '../tierVoice';
 import TierUpgradeStack from './TierUpgradeStack';
-
-const FREE_FINDINGS_VISIBLE = 3;
 
 /** Free receipts frost the band. Stamp reasons must not print the digits beside it. */
 export function hideFreeBandDigits(text: string, locked: boolean): string {
@@ -479,10 +476,6 @@ export interface AnalysisData {
   stamp_grade?: string;
   stamp_label?: string;
   stamp_valid_until?: string;
-}
-
-function criticalPathTask(item: CriticalPathItem): string {
-  return typeof item === 'string' ? item : item.task;
 }
 
 function resolveCoverage(view: AnalysisData): {
@@ -953,6 +946,15 @@ function PriorityChip({ priority }: { priority: string }) {
 }
 
 const PRIORITY_ORDER = ['CRITICAL', 'HIGH', 'MEDIUM', 'LOW'] as const;
+
+function punchFace(item: PunchListItemData & { owner?: string; due_window?: string }): {
+  when: string;
+  who: string;
+} {
+  const when = (item.timeline || item.due_window || '').trim() || 'Due window unverified';
+  const who = (item.responsible_party || item.owner || '').trim() || 'Owner unverified';
+  return { when, who };
+}
 
 function rankedPunchItems(view: AnalysisData): PunchListItemData[] {
   const raw = view.punch_list?.punch_list;
@@ -1563,39 +1565,6 @@ export default function ResultsViewerModal({
             </div>
           </div>
         </div>
-      </section>
-    );
-  };
-
-  const renderLocalGotchas = () => {
-    if (!view.gotcha_watchlist || !(view.gotcha_watchlist.items || []).length) return null;
-    return (
-      <section
-        id="rg-local-gotchas"
-        className="bg-slate-800/40 border border-amber-500/35 rounded-xl p-4 sm:p-5 space-y-3 scroll-mt-4"
-      >
-        <h3 className="text-amber-200 font-bold text-base">
-          {view.gotcha_watchlist.title || PRODUCT_COPY.sections.localGotchaWatchlist}
-        </h3>
-        <ul className="space-y-3">
-          {(view.gotcha_watchlist.items || []).map((g) => (
-            <li key={g.id || g.title} className="text-sm text-gray-300">
-              <span className="text-amber-200 font-semibold">{g.priority}</span>{' '}
-              <span className="text-white font-medium">{g.title}</span>
-              <p className="text-gray-400 text-xs mt-0.5">{g.detail}</p>
-              {(g.anti_patterns || []).length > 0 && (
-                <p className="text-red-300/90 text-xs mt-1">
-                  Don&apos;t: {(g.anti_patterns || []).join('; ')}
-                </p>
-              )}
-              <CitationBadge
-                verified={Boolean(g.source_url)}
-                source_url={g.source_url}
-                source_label={g.source_label || 'Unverified'}
-              />
-            </li>
-          ))}
-        </ul>
       </section>
     );
   };
@@ -3253,7 +3222,11 @@ export default function ResultsViewerModal({
                 className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-black disabled:opacity-50"
               >
                 <Download className="w-4 h-4" />
-                {packetLoading ? 'Building…' : 'Download Receipt PDF'}
+                {packetLoading
+                  ? 'Building…'
+                  : allowReceiptHabit
+                    ? 'Download Receipt PDF'
+                    : 'Receipt preview PDF'}
               </button>
               <button
                 type="button"
@@ -3359,7 +3332,11 @@ export default function ResultsViewerModal({
                     className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-black disabled:opacity-50"
                   >
                     <Download className="w-4 h-4" />
-                    {packetLoading ? 'Building…' : 'Download Receipt PDF'}
+                    {packetLoading
+                      ? 'Building…'
+                      : allowReceiptHabit
+                        ? 'Download Receipt PDF'
+                        : 'Receipt preview PDF'}
                   </button>
                   <button
                     type="button"
@@ -3713,10 +3690,20 @@ export default function ResultsViewerModal({
                             <PriorityChip priority={item.priority} />
                           </div>
                           <p className="text-xs text-gray-400">
-                            {item.timeline} • {item.responsible_party}
-                            {!softLocked && item.estimated_cost != null && item.estimated_cost > 0
-                              ? ` • $${item.estimated_cost.toLocaleString()}`
-                              : ''}
+                            {(() => {
+                              const face = punchFace(item);
+                              const dollars = softLocked
+                                ? ''
+                                : scheduleDollarShown({
+                                    source_url: item.source_url,
+                                    source_label: item.source_label,
+                                    verified: item.verified,
+                                    citation_tier: item.citation_tier,
+                                    cost_verified: item.cost_verified,
+                                    estimated_cost: item.estimated_cost,
+                                  });
+                              return `${face.when} • ${face.who}${dollars ? ` • ${dollars}` : ''}`;
+                            })()}
                           </p>
                           {!softLocked || item.verified || item.source_url ? (
                             <CitationBadge
@@ -3751,11 +3738,14 @@ export default function ResultsViewerModal({
                         responsible_party: 'Estimator',
                       }));
                       const rows = [
-                        ...leftover.map((item) => ({
-                          task: item.task,
-                          timeline: item.timeline,
-                          responsible_party: item.responsible_party || 'Owner',
-                        })),
+                        ...leftover.map((item) => {
+                          const face = punchFace(item);
+                          return {
+                            task: item.task,
+                            timeline: face.when,
+                            responsible_party: face.who,
+                          };
+                        }),
                         ...placeholders,
                       ];
                       if (!rows.length) return null;

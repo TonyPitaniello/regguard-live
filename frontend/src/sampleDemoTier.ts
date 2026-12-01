@@ -136,7 +136,7 @@ export function analysisForSampleDemo(
       clone.punch_list = { ...clone.punch_list, habit_unlocked: false };
     }
     clone.depth_claim_note =
-      'Free preview — shape of risk only. Estimator unlocks contingency + full punch you can forward.';
+      'Free preview — shape of risk only. Estimator puts the punch on a Receipt the GC can keep. No percent unless a cited schedule states it.';
   } else if (tier === 'partner') {
     clone.depth_tier = 'partner';
     clone.research_depth = 'partner';
@@ -152,7 +152,7 @@ export function analysisForSampleDemo(
       clone.punch_list = { ...clone.punch_list, habit_unlocked: true };
     }
     clone.depth_claim_note =
-      'Estimator habit Receipt — full contingency + unlocked punch. Contractor Pro adds the City Pack PDF. Dollars only when the schedule states them.';
+      'Estimator habit Receipt — punch is open to forward. No percent unless a cited schedule states it. Contractor Pro adds the City Pack PDF. Dollars only when the schedule states them.';
   } else if (tier === 'pro') {
     clone.depth_tier = 'pro_light';
     clone.research_depth = 'pro';
