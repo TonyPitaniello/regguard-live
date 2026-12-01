@@ -1117,6 +1117,9 @@ export default function FreeTrialForm({
     const checkoutTier = (params.get('tier') || '').toLowerCase();
     if (checkoutTier === 'partner' || checkoutTier === 'contractor_pro' || isExactIcTier(checkoutTier)) {
       rememberCheckoutTier(checkoutTier);
+      if (checkoutTier === 'partner' || checkoutTier === 'contractor_pro') {
+        setPaidEntitled(true);
+      }
     }
     const habitCheckout = checkoutTier === 'partner' || checkoutTier === 'contractor_pro';
     const runIc = params.get('run_ic') === '1' && !habitCheckout;
@@ -1675,16 +1678,18 @@ export default function FreeTrialForm({
             className="scroll-mb-6 w-full px-4 sm:px-6 py-3 sm:py-4 min-h-[48px] sm:min-h-[56px] bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white font-bold text-base sm:text-lg leading-tight rounded-xl transition shadow-lg shadow-green-500/20 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {loading
-              ? proResearchEntitled
+              ? readCheckoutTier() === 'contractor_pro' || (proResearchEntitled && readCheckoutTier() !== 'partner')
                 ? 'Running deep research…'
-                : paidEntitled
+                : paidEntitled || readCheckoutTier() === 'partner'
                   ? 'Refreshing Receipt habit…'
                   : 'Analyzing site…'
-              : proResearchEntitled
-                ? 'Run deep research on this site'
-                : paidEntitled
-                  ? 'Run Estimator Receipt for this site'
-                  : PRODUCT_COPY.freeCta}
+              : readCheckoutTier() === 'partner'
+                ? 'Run Estimator Receipt for this site'
+                : readCheckoutTier() === 'contractor_pro' || proResearchEntitled
+                  ? 'Run deep research on this site'
+                  : paidEntitled
+                    ? 'Run Estimator Receipt for this site'
+                    : PRODUCT_COPY.freeCta}
           </button>
 
           <p className="text-gray-400 text-sm text-center leading-relaxed">
