@@ -1693,10 +1693,10 @@ export default function FreeTrialForm({
           </button>
 
           <p className="text-gray-400 text-sm text-center leading-relaxed">
-            {proResearchEntitled
-              ? 'Contractor Pro active — paid local confirm on this run. The counsel ZIP stays on the Diligence Bundle.'
-              : paidEntitled
-                ? 'Estimator / Permit Runner active — full Receipt + unlocked punch habit (deep scout is Contractor Pro).'
+            {readCheckoutTier() === 'partner' || (!readCheckoutTier() && paidEntitled && !proResearchEntitled)
+              ? 'Estimator / Permit Runner active — full Receipt + unlocked punch habit (deep scout is Contractor Pro).'
+              : readCheckoutTier() === 'contractor_pro' || (!readCheckoutTier() && proResearchEntitled)
+                ? 'Contractor Pro active — paid local confirm on this run. The counsel ZIP stays on the Diligence Bundle.'
                 : 'No credit card stored by Reg Guard (Stripe handles paid upgrades). Results in seconds.'}
           </p>
         </form>
