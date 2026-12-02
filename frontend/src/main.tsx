@@ -13,7 +13,7 @@ import './onboarding-system.css';
 import './mobile-optimizations.css'; // Mobile performance optimization
 
 /** Bump on every user-facing UI ship that must defeat stale SW / Arc / PWA caches. */
-const RG_BUILD_ID = 'launch-20261202-city-html';
+const RG_BUILD_ID = 'launch-20261202-city-mount';
 
 /** Internal params that must never linger in the address bar. */
 const VANITY_QUERY_KEYS = ['v', 'forceclear', 'rgbuild', 'source', 'repaired'] as const;
@@ -123,6 +123,7 @@ async function boot() {
   if (reloading) {
     // Safety net: if reload was a silent no-op, still mount after a tick.
     window.setTimeout(() => {
+      document.getElementById('rg-city-nav')?.remove();
       if (document.getElementById('root')?.childElementCount) return;
       void mountApp();
     }, 400);
@@ -139,6 +140,8 @@ async function mountApp() {
 
   const rootEl = document.getElementById('root');
   if (!rootEl) return;
+  // Crawlable city links live in the first HTML. They are not the app.
+  document.getElementById('rg-city-nav')?.remove();
   if (rootEl.childElementCount > 0) return;
 
   createRoot(rootEl).render(
