@@ -100,7 +100,7 @@ export function PlatformDashboard() {
           <p className="sm:hidden text-sm text-gray-300">
             {paidReturn
               ? 'Your plan is active. Use the same email as checkout, then run this address.'
-              : 'DFW–Austin pre-bid diligence. HOLD, CAUTION, or CLEAR. No card.'}
+              : 'Free is the preview. Estimator ($79/mo) is the Receipt the GC can keep.'}
           </p>
           <p className="hidden sm:block text-gray-300 text-base sm:text-lg leading-relaxed max-w-xl mx-auto">
             {PRODUCT_COPY.heroSubhead}

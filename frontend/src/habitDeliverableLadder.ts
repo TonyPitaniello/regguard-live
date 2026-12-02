@@ -54,7 +54,7 @@ export const HABIT_TIERS = {
     priceLabel: '$149',
     billing: 'per month',
     oneLiner:
-      'Bid-week desk if you own the number — City Pack, punch/fee CSV, bid packet. Dollars only when the schedule states them. The $149 City Pack is the fee sheet for the estimate, and the ZIP is what the lawyer marks up the day before the letter of intent, so someone pricing a bid still needs the pack and someone walking into that meeting needs the ZIP.',
+      'Bid-week desk if you own the number — City Pack, punch/fee CSV, bid packet. Dollars only when the schedule states them. The counsel ZIP stays on the IC Diligence Bundle.',
     features: [
       'Everything in Estimator / Permit Runner',
       'Paid local confirm on the lookups you run (daily cap applies)',
