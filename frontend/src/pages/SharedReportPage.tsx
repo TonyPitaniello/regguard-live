@@ -255,6 +255,15 @@ export default function SharedReportPage() {
     shareTier === 'preview' ||
     analysis.receipt_mode === 'free_preview';
   const showFeeDollars = shareTier.startsWith('pro') || shareTier === 'ic' || shareTier === 'ic_full';
+  const proDeskShare =
+    shareTier.startsWith('pro') ||
+    shareTier === 'contractor_pro' ||
+    shareTier === 'ic' ||
+    shareTier === 'ic_full';
+  const packChip =
+    coverageBadge && !freeShare && (proDeskShare || !/city pack/i.test(String(coverageBadge)))
+      ? coverageBadge
+      : '';
   const localPack = (analysis as { local_pack?: { tier?: string; citeable?: boolean } }).local_pack;
   const citeablePack =
     Boolean(localPack?.citeable) || String(analysis.coverage?.tier || '') === 'full_pack';
@@ -267,11 +276,12 @@ export default function SharedReportPage() {
         ultralocal_scout?: { pages?: Array<{ title?: string; url?: string }> };
       }
     ).ultralocal_scout?.pages || [];
-  const localPackLabel = localPack?.tier
-    ? localPack.citeable
-      ? `Local pack: ${localPack.tier}`
-      : `Local pack: ${localPack.tier} (confirm AHJ)`
-    : null;
+  const localPackLabel =
+    localPack?.tier && (proDeskShare || String(localPack.tier) !== 'full_pack')
+      ? localPack.citeable
+        ? `Local pack: ${localPack.tier}`
+        : `Local pack: ${localPack.tier} (confirm AHJ)`
+      : null;
   const clocks = analysis.parallel_clocks?.clocks || [];
   const radar = analysis.moratorium_radar;
 
@@ -317,9 +327,9 @@ export default function SharedReportPage() {
                 {depthBadge}
               </span>
             )}
-            {coverageBadge && !freeShare && (
+            {packChip && (
               <span className="inline-flex px-2.5 py-1 rounded text-xs font-bold uppercase tracking-wide bg-slate-800 text-gray-200 border border-slate-600">
-                {coverageBadge}
+                {packChip}
               </span>
             )}
             {localPackLabel && (
@@ -386,7 +396,7 @@ export default function SharedReportPage() {
             <p className="text-gray-300 text-sm mt-1">
               {[street, place].filter(Boolean).join(' · ') || 'This site'}
               {depthBadge ? ` · ${depthBadge}` : ''}
-              {coverageBadge && !freeShare ? ` · ${coverageBadge}` : ''}
+              {packChip ? ` · ${packChip}` : ''}
               {analysis.environmental_screening?.risk_level
                 ? ` · Env: ${customerEnvLabel(analysis.environmental_screening.risk_level)}`
                 : ''}
