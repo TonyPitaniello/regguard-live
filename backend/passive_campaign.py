@@ -304,6 +304,14 @@ def _sitemap_paths() -> List[str]:
                 "/carrollton-permit-fees",
                 "/houston-permit-fees",
                 "/san-antonio-permit-fees",
+                "/phoenix-permit-fees",
+                "/mesa-permit-fees",
+                "/atlanta-permit-fees",
+                "/loudoun-county-permit-fees",
+                "/prince-william-county-permit-fees",
+                "/new-albany-permit-fees",
+                "/columbus-permit-fees",
+                "/hillsboro-permit-fees",
             ]
         )
     seen = set()

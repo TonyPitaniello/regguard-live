@@ -202,10 +202,23 @@ export default function GeoPermitLandingPage() {
         </div>
       </header>
 
-      <section className="px-4 py-14 max-w-2xl mx-auto">
+      <section className="px-4 py-6 max-w-2xl mx-auto">
         <p className="text-emerald-400 text-sm font-semibold mb-2">{shelfLabel(local.slug)}</p>
-        <h1 className="text-4xl font-black text-white mb-4">{data.title}</h1>
-        <p className="text-xl text-gray-300 mb-8">{data.headline}</p>
+        <h1 className="text-3xl font-black text-white mb-3">{data.title}</h1>
+        <p className="text-gray-200 mb-4">{data.feeNote} Planning aid. Source or Unverified.</p>
+        <div className="flex flex-col sm:flex-row gap-3 mb-6">
+          <button
+            type="button"
+            onClick={goRun}
+            className="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold min-h-[44px]"
+          >
+            Run free {local.city} site lookup
+          </button>
+          {local.samplePdf && (
+            <SampleOpenButton href="/sample/tier-ladder.pdf" label="Sample Tier Ladder PDF" />
+          )}
+        </div>
+        <p className="text-xl text-gray-300 mb-6">{data.headline}</p>
 
         <ul className="space-y-3 mb-8 text-gray-300">
           {data.bullets.map((b) => (
@@ -225,8 +238,6 @@ export default function GeoPermitLandingPage() {
             ))}
           </div>
         ) : null}
-
-        <p className="text-gray-500 text-sm mb-6">{data.feeNote}</p>
 
         {api?.ahj_name ? (
           <p className="text-sm text-gray-400 mb-8">
@@ -249,19 +260,6 @@ export default function GeoPermitLandingPage() {
             ) : null}
           </p>
         ) : null}
-
-        <div className="flex flex-col sm:flex-row gap-3">
-          <button
-            type="button"
-            onClick={goRun}
-            className="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold min-h-[44px]"
-          >
-            Run free {local.city} site lookup
-          </button>
-          {local.samplePdf && (
-            <SampleOpenButton href="/sample/tier-ladder.pdf" label="Sample Tier Ladder PDF" />
-          )}
-        </div>
 
         {api?.documents && api.documents.length > 0 ? (
           <div className="mt-10">
