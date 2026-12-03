@@ -85,7 +85,16 @@ writeFileSync(
 
 for (const m of METRO_LANDINGS) {
   const title = `${m.city} ${m.state} permit fees | Reg Guard`;
-  const description = `${m.feeNote} Planning aid. Source or Unverified. Not a filing.`.slice(0, 180);
+  // A city page has no address, so drop any "for this address" sentence from the catalog note.
+  const kept = m.feeNote
+    .split(/(?<=\.)\s+/)
+    .filter((s) => !/for this address/i.test(s))
+    .join(' ');
+  // With no stated dollar and no pointer to the schedule, say confirm-on-schedule. No number.
+  const feeNote =
+    /\$|confirm|open the/i.test(kept) ? kept : `Confirm the ${m.city} commercial fee schedule before bid or filing. ${kept}`;
+  // Never cut the description: the planning-aid and Source or Unverified words must survive.
+  const description = `${feeNote} Planning aid. Source or Unverified.`;
   writeFileSync(
     resolve(seoDir, `${m.slug}-permit-fees.html`),
     page({
@@ -93,7 +102,7 @@ for (const m of METRO_LANDINGS) {
       description,
       canonical: `${host}/${m.slug}-permit-fees`,
       h1: `${m.city} ${m.state} permit fees`,
-      sentence: `${m.feeNote} Planning aid. Source or Unverified. Not a quote or a filing.`,
+      sentence: `${feeNote} Planning aid. Source or Unverified. Not a quote or a filing.`,
       cta: `Run a free ${m.city} site lookup`,
       ctaHref: `/?city=${encodeURIComponent(m.city)}&state=${encodeURIComponent(m.state)}&utm_source=seo&utm_medium=organic&utm_campaign=metro_${m.slug}#free-trial-form`,
     })
@@ -102,7 +111,7 @@ for (const m of METRO_LANDINGS) {
 
 const indexPath = resolve(root, 'index.html');
 let index = readFileSync(indexPath, 'utf8');
-const nav = `    <div id="root"><nav id="rg-city-nav"><p>Permit fees by city. Planning aid. Source or Unverified.</p><ul>${METRO_LANDINGS.map((m) => `<li><a href="/${m.slug}-permit-fees">${esc(m.city)}, ${esc(m.state)}</a></li>`).join('')}</ul></nav></div>`;
+const nav = `<div id="root"><nav id="rg-city-nav"><p>Permit fees by city. Planning aid. Source or Unverified.</p><ul>${METRO_LANDINGS.map((m) => `<li><a href="/${m.slug}-permit-fees">${esc(m.city)}, ${esc(m.state)}</a></li>`).join('')}</ul></nav></div>`;
 if (index.includes('id="rg-city-nav"')) {
   index = index.replace(/<div id="root">[\s\S]*?<\/nav><\/div>/, nav);
 } else {
