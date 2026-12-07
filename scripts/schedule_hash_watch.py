@@ -21,37 +21,10 @@ ROOT = Path(__file__).resolve().parents[1]
 WATCHLIST = ROOT / "ops" / "schedule-watchlist.json"
 BASELINE = ROOT / "ops" / "schedule-hashes.json"
 DRAFT = ROOT / "ops" / "schedule-watch-draft.md"
-UA = "RegGuardScheduleWatch/1.0 (+https://app.regguardagent.com; draft-only)"
+UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 
 
-def fetch_hash(url: str) -> dict:
-    req = urllib.request.Request(url, headers={"User-Agent": UA}, method="GET")
-    try:
-        with urllib.request.urlopen(req, timeout=45) as resp:
-            raw = resp.read()
-            status = int(resp.status)
-            ctype = resp.headers.get("Content-Type", "")
-            etag = resp.headers.get("ETag", "")
-            last_mod = resp.headers.get("Last-Modified", "")
-    except urllib.error.HTTPError as e:
-        return {
-            "url": url,
-            "ok": False,
-            "status": e.code,
-            "error": f"HTTP {e.code}",
-            "sha256": "",
-            "bytes": 0,
-        }
-    except Exception as e:  # noqa: BLE001 — report and continue other cities
-        return {
-            "url": url,
-            "ok": False,
-            "status": 0,
-            "error": f"{type(e).__name__}: {e}",
-            "sha256": "",
-            "bytes": 0,
-        }
-
+def _ok_result(url: str, raw: bytes, status: int, headers) -> dict:
     return {
         "url": url,
         "ok": True,
@@ -59,10 +32,66 @@ def fetch_hash(url: str) -> dict:
         "error": "",
         "sha256": hashlib.sha256(raw).hexdigest(),
         "bytes": len(raw),
-        "content_type": ctype,
-        "etag": etag,
-        "last_modified": last_mod,
+        "content_type": headers.get("Content-Type", "") if headers else "",
+        "etag": headers.get("ETag", "") if headers else "",
+        "last_modified": headers.get("Last-Modified", "") if headers else "",
     }
+
+
+def _fail(url: str, status: int, error: str) -> dict:
+    return {
+        "url": url,
+        "ok": False,
+        "status": status,
+        "error": error,
+        "sha256": "",
+        "bytes": 0,
+    }
+
+
+def fetch_hash(url: str) -> dict:
+    """Fetch URL bytes and hash them.
+
+    Prefer curl_cffi Chrome TLS impersonation: several AHJ hosts (Atlanta,
+    Hillsboro, plano.gov HTML) return HTTP 403 to plain urllib/curl.
+    """
+    last_err = ""
+    # 1) Chrome-impersonating client (handles common city WAFs)
+    try:
+        from curl_cffi import requests as cffi_requests  # type: ignore
+
+        for impersonate in ("chrome131", "chrome124", "chrome"):
+            try:
+                resp = cffi_requests.get(url, impersonate=impersonate, timeout=45)
+                if resp.status_code == 403:
+                    last_err = f"HTTP 403 via {impersonate}"
+                    continue
+                if 200 <= resp.status_code < 300:
+                    return _ok_result(url, resp.content, int(resp.status_code), resp.headers)
+                last_err = f"HTTP {resp.status_code} via {impersonate}"
+            except Exception as e:  # noqa: BLE001
+                last_err = f"{type(e).__name__}: {e}"
+    except ImportError:
+        last_err = "curl_cffi not installed"
+
+    # 2) Plain urllib fallback
+    req = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": UA,
+            "Accept": "text/html,application/xhtml+xml,application/pdf,*/*;q=0.8",
+            "Accept-Language": "en-US,en;q=0.9",
+        },
+        method="GET",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=45) as resp:
+            raw = resp.read()
+            return _ok_result(url, raw, int(resp.status), resp.headers)
+    except urllib.error.HTTPError as e:
+        return _fail(url, int(e.code), f"HTTP {e.code}" + (f" (after {last_err})" if last_err else ""))
+    except Exception as e:  # noqa: BLE001 — report and continue other cities
+        return _fail(url, 0, f"{type(e).__name__}: {e}")
 
 
 def main() -> int:

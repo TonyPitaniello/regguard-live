@@ -65,8 +65,8 @@
     {
       "slug": "plano-permit-fees",
       "city": "Plano",
-      "url": "https://www.plano.gov/350/Building-Inspections-Permits",
-      "source": "ahj_data/plano.json"
+      "url": "https://content.civicplus.com/api/assets/465fd3b7-2f75-4bb6-9044-6a62da9fd3ba",
+      "source": "ahj_data/plano.json citation (CivicPlus fee/ordinance PDF; plano.gov HTML returns 403 to bots)"
     },
     {
       "slug": "prince-william-county-permit-fees",

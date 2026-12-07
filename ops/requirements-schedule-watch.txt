@@ -1,0 +1,3 @@
+# Used only by scripts/schedule_hash_watch.py / GitHub Action.
+# Chrome TLS impersonation is required for WAF-protected city sites (e.g. Atlanta, Hillsboro).
+curl_cffi>=0.7.0

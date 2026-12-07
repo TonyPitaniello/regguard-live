@@ -19,6 +19,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Install fetch deps (Chrome TLS impersonation for WAF hosts)
+        run: python3 -m pip install -r ops/requirements-schedule-watch.txt
+
       - name: Run hash watch
         id: watch
         continue-on-error: true

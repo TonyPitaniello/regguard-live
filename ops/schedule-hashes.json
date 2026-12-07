@@ -1,15 +1,18 @@
 {
-  "checked_at": "2026-12-07T09:44:50Z",
+  "checked_at": "2026-12-07T11:20:52Z",
   "entries": {
     "atlanta-permit-fees": {
       "city": "Atlanta",
       "source": "city_packs.fees_url",
       "url": "https://www.atlantaga.gov/government/departments/city-planning/zoning-development-permitting-services/getting-started-with-our-zd-p-services",
-      "ok": false,
-      "status": 403,
-      "error": "HTTP 403",
-      "sha256": "",
-      "bytes": 0
+      "ok": true,
+      "status": 200,
+      "error": "",
+      "sha256": "f12d097eb9d12588547463c65839a0ad1896206cdeb26a3ed9744b2c2b4544e4",
+      "bytes": 207741,
+      "content_type": "text/html; charset=utf-8",
+      "etag": "",
+      "last_modified": "Sun, 06 Dec 2026 17:13:14 GMT"
     },
     "austin-permit-fees": {
       "city": "Austin",
@@ -18,11 +21,11 @@
       "ok": true,
       "status": 200,
       "error": "",
-      "sha256": "103de4397942969e9e455d047bf72257de9e5388b210d2c03f4b690db22a9aae",
+      "sha256": "6dfb1cfb2c02b5d823c060b2d914e334739efdad289cf293f2383fe581de6dca",
       "bytes": 89719,
       "content_type": "text/html; charset=UTF-8",
-      "etag": "W/\"1796636691-gzip\"",
-      "last_modified": "Mon, 07 Dec 2026 09:44:51 GMT"
+      "etag": "\"1796642453-gzip\"",
+      "last_modified": "Mon, 07 Dec 2026 11:20:53 GMT"
     },
     "columbus-permit-fees": {
       "city": "Columbus",
@@ -44,8 +47,8 @@
       "ok": true,
       "status": 200,
       "error": "",
-      "sha256": "09129282b6f5189f52fecabe805aac8633e2f788aff707bcefa28677dfc3bde3",
-      "bytes": 51448,
+      "sha256": "2272c60dbe8181f170cd815773b820c14672866919c2c27f37b091e17cafa427",
+      "bytes": 53148,
       "content_type": "text/html; charset=utf-8",
       "etag": "",
       "last_modified": ""
@@ -67,11 +70,14 @@
       "city": "Hillsboro",
       "source": "city_packs.fees_url",
       "url": "https://www.hillsboro-oregon.gov/home/showpublisheddocument/30163/638378997346170000",
-      "ok": false,
-      "status": 403,
-      "error": "HTTP 403",
-      "sha256": "",
-      "bytes": 0
+      "ok": true,
+      "status": 200,
+      "error": "",
+      "sha256": "62eebbb12d1fc8254ede23a084ec45168c6c1aadc5d7e92657dd5428dc9eba75",
+      "bytes": 217640,
+      "content_type": "application/pdf",
+      "etag": "",
+      "last_modified": "Mon, 11 Dec 2023 13:55:34 GMT"
     },
     "loudoun-county-permit-fees": {
       "city": "Loudoun County",
@@ -84,7 +90,7 @@
       "bytes": 594786,
       "content_type": "application/pdf",
       "etag": "",
-      "last_modified": "Mon, 07 Dec 2026 09:44:59 GMT"
+      "last_modified": "Mon, 07 Dec 2026 11:20:59 GMT"
     },
     "mesa-permit-fees": {
       "city": "Mesa",
@@ -127,13 +133,16 @@
     },
     "plano-permit-fees": {
       "city": "Plano",
-      "source": "ahj_data/plano.json",
-      "url": "https://www.plano.gov/350/Building-Inspections-Permits",
-      "ok": false,
-      "status": 403,
-      "error": "HTTP 403",
-      "sha256": "",
-      "bytes": 0
+      "source": "ahj_data/plano.json citation (CivicPlus fee/ordinance PDF; plano.gov HTML returns 403 to bots)",
+      "url": "https://content.civicplus.com/api/assets/465fd3b7-2f75-4bb6-9044-6a62da9fd3ba",
+      "ok": true,
+      "status": 200,
+      "error": "",
+      "sha256": "54948a3fc2dc4b79d524dccc7f96a58161c372343fdf85657f733cee51d30ddc",
+      "bytes": 977917,
+      "content_type": "application/pdf",
+      "etag": "W/\"0\"",
+      "last_modified": ""
     },
     "prince-william-county-permit-fees": {
       "city": "Prince William County",
