@@ -1,0 +1,62 @@
+# Weekly hash watch of cited fee schedules.
+# Draft-only: never edits feeNote, never invents dollars, never deploys.
+
+name: Schedule hash watch
+
+on:
+  schedule:
+    - cron: "15 15 * * 1" # Mondays 15:15 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run hash watch
+        id: watch
+        continue-on-error: true
+        run: |
+          set +e
+          python3 scripts/schedule_hash_watch.py
+          code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          exit 0
+
+      - name: Upload draft artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: schedule-watch-draft
+          path: |
+            ops/schedule-watch-draft.md
+            ops/schedule-hashes.json
+            ops/schedule-hashes.candidate.json
+          if-no-files-found: warn
+
+      - name: Create issue when schedules changed
+        if: steps.watch.outputs.code == '2'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const body = fs.readFileSync('ops/schedule-watch-draft.md', 'utf8');
+            const title = `Schedule hash watch: cited fee schedule change (${new Date().toISOString().slice(0,10)})`;
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title,
+              body: body + '\n\n_Automated draft-only watch. Do not merge dollars without a cited schedule._',
+              labels: []
+            });
+
+      - name: Fail job on fetch/hash changes so the run is visible
+        if: steps.watch.outputs.code == '2'
+        run: |
+          echo "Cited schedule hash changes detected. See artifact / issue. No auto feeNote edit."
+          exit 1

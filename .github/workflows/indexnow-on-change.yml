@@ -1,0 +1,69 @@
+# Notify IndexNow only when SEO city HTML, sitemap, or the IndexNow key file changes.
+# Does not spam unchanged URLs.
+
+name: IndexNow on change
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "frontend/public/seo/**"
+      - "frontend/public/sitemap.xml"
+      - "frontend/public/*.txt"
+      - "scripts/indexnow_notify.py"
+      - ".github/workflows/indexnow-on-change.yml"
+  workflow_dispatch:
+    inputs:
+      force_core:
+        description: "If true, notify home + permit-fees + sitemap even without a diff"
+        type: boolean
+        default: false
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Resolve changed paths
+        id: diff
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.force_core }}" = "true" ]; then
+            echo "mode=force" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "mode=skip" >> "$GITHUB_OUTPUT"
+            echo "Manual run without force_core: nothing to notify."
+            exit 0
+          fi
+          BEFORE="${{ github.event.before }}"
+          AFTER="${{ github.sha }}"
+          if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
+            echo "mode=skip" >> "$GITHUB_OUTPUT"
+            echo "No before SHA; skipping IndexNow on shallow first push."
+            exit 0
+          fi
+          echo "mode=diff" >> "$GITHUB_OUTPUT"
+          echo "before=$BEFORE" >> "$GITHUB_OUTPUT"
+          echo "after=$AFTER" >> "$GITHUB_OUTPUT"
+
+      - name: Wait briefly for Vercel to publish
+        if: steps.diff.outputs.mode == 'diff' || steps.diff.outputs.mode == 'force'
+        run: sleep 45
+
+      - name: Notify IndexNow
+        if: steps.diff.outputs.mode == 'diff'
+        run: |
+          python3 scripts/indexnow_notify.py --from-git-diff "${{ steps.diff.outputs.before }}" "${{ steps.diff.outputs.after }}"
+
+      - name: Notify IndexNow (forced core set)
+        if: steps.diff.outputs.mode == 'force'
+        run: |
+          python3 scripts/indexnow_notify.py --paths \
+            frontend/public/sitemap.xml \
+            frontend/public/seo/permit-fees.html

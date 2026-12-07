@@ -1,0 +1,84 @@
+{
+  "purpose": "Weekly hash watch of cited fee schedules. Draft-only; never auto-edit feeNote dollars.",
+  "host": "https://app.regguardagent.com",
+  "items": [
+    {
+      "slug": "atlanta-permit-fees",
+      "city": "Atlanta",
+      "url": "https://www.atlantaga.gov/government/departments/city-planning/zoning-development-permitting-services/getting-started-with-our-zd-p-services",
+      "source": "city_packs.fees_url"
+    },
+    {
+      "slug": "austin-permit-fees",
+      "city": "Austin",
+      "url": "https://www.austintexas.gov/development-services/fees",
+      "source": "ahj_data/austin.json"
+    },
+    {
+      "slug": "columbus-permit-fees",
+      "city": "Columbus",
+      "url": "https://www.columbus.gov/files/sharedassets/city/v/13/building-and-zoning/fee-schedule/2026-combined-development-related-fee-schedule.pdf",
+      "source": "city_packs.fees_url"
+    },
+    {
+      "slug": "dallas-permit-fees",
+      "city": "Dallas",
+      "url": "https://dallascityhall.com/departments/sustainabledevelopment/buildinginspection/Pages/default.aspx",
+      "source": "ahj_data/dallas.json"
+    },
+    {
+      "slug": "fort-worth-permit-fees",
+      "city": "Fort Worth",
+      "url": "https://www.fortworthtexas.gov/files/assets/public/v/11/development-services/documents/resources-applications-forms-videos/f/fee-schedule-oct-2026.pdf",
+      "source": "ahj_data/fort_worth.json"
+    },
+    {
+      "slug": "hillsboro-permit-fees",
+      "city": "Hillsboro",
+      "url": "https://www.hillsboro-oregon.gov/home/showpublisheddocument/30163/638378997346170000",
+      "source": "city_packs.fees_url"
+    },
+    {
+      "slug": "loudoun-county-permit-fees",
+      "city": "Loudoun County",
+      "url": "https://www.loudoun.gov/DocumentCenter/View/170206/Fee-Schedule_2022-Update",
+      "source": "city_packs.fees_url"
+    },
+    {
+      "slug": "mesa-permit-fees",
+      "city": "Mesa",
+      "url": "https://www.mesaaz.gov/files/assets/public/v/7/government/omb/fees-charges/development-services-fees.pdf",
+      "source": "city_packs.fees_url"
+    },
+    {
+      "slug": "new-albany-permit-fees",
+      "city": "New Albany",
+      "url": "https://newalbanyohio.org/wp-content/uploads/2026/10/Commercial-Fees-Schedule.pdf",
+      "source": "city_packs.fees_url"
+    },
+    {
+      "slug": "phoenix-permit-fees",
+      "city": "Phoenix",
+      "url": "https://www.phoenix.gov/content/dam/phoenix/pddsite/documents/impact-fees/fee-schedule.pdf",
+      "source": "city_packs.fees_url"
+    },
+    {
+      "slug": "plano-permit-fees",
+      "city": "Plano",
+      "url": "https://www.plano.gov/350/Building-Inspections-Permits",
+      "source": "ahj_data/plano.json"
+    },
+    {
+      "slug": "prince-william-county-permit-fees",
+      "city": "Prince William County",
+      "url": "https://www.pwcva.gov/assets/2021-04/12288.pdf",
+      "source": "city_packs.fees_url"
+    },
+    {
+      "slug": "san-antonio-permit-fees",
+      "city": "San Antonio",
+      "url": "https://docsonline.sanantonio.gov/DSDUploads/CurrentFeeSchedule.pdf",
+      "source": "ahj_data/san_antonio.json"
+    }
+  ]
+}

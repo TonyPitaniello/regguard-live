@@ -19,3 +19,7 @@ frontend/.npm-cache/
 dist/
 build/
 .DS_Store
+
+# schedule watch ephemeral
+ops/schedule-hashes.candidate.json
+ops/schedule-watch-draft.md
