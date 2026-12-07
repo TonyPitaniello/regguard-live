@@ -68,7 +68,7 @@ function read(rel: string) {
 
 {
   const main = read('main.tsx');
-  assert(main.includes('launch-20261204-bing'), 'BUILD bumped for Bing verify');
+  assert(main.includes('launch-20261207-indexnow'), 'BUILD bumped for Bing verify');
   const orders = read('pages/OrdersPage.tsx');
   assert(
     orders.includes('Estimator / Permit Runner is active on this email.'),
