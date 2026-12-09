@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Download, Smartphone } from 'lucide-react';
 import { isStandaloneApp, oneClickInstallApp } from '../pwaInstall';
+import { SeoHead } from '../SeoHead';
 
 export default function InstallAppPage() {
   const navigate = useNavigate();
@@ -31,6 +32,11 @@ export default function InstallAppPage() {
 
   return (
     <div className="min-h-[60vh] flex flex-col items-center justify-center px-4 py-12 text-center">
+      <SeoHead
+        title="Install the app | Reg Guard"
+        description="Install Reg Guard as an app on phone or desktop. Commercial permit and site-risk planning aid."
+        canonical="https://app.regguardagent.com/install"
+      />
       <div className="rounded-xl bg-emerald-500/15 p-4 text-emerald-300 mb-4">
         <Download className="h-8 w-8" />
       </div>

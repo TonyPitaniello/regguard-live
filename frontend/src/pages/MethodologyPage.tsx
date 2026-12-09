@@ -2,16 +2,28 @@
  * RegGuard How It Works — freemium preview + paid IC Diligence Bundle (honest)
  */
 
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { ArrowLeft, Shield, CheckCircle, Clock } from 'lucide-react';
 import { IC_BUNDLE } from '../icDiligenceBundleCopy';
 import { IcDiligenceBundlePitch } from '../components/IcDiligenceBundlePitch';
+import { SeoHead } from '../SeoHead';
 
 export default function MethodologyPage() {
   const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const isHow = pathname.replace(/\/$/, '') === '/how-it-works';
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900">
+      <SeoHead
+        title={isHow ? 'How it works | Reg Guard' : 'Methodology | Reg Guard'}
+        description={
+          isHow
+            ? 'Enter an address for a cited fee-schedule and site-risk receipt. Free preview; paid plans for bid-week habit. Planning aid. Source or Unverified.'
+            : 'How Reg Guard cites fee schedules and environmental sources. Dollars only when the schedule states them. Planning aid. Source or Unverified.'
+        }
+        canonical={`https://app.regguardagent.com${isHow ? '/how-it-works' : '/methodology'}`}
+      />
       <header className="bg-slate-900/80 backdrop-blur border-b border-purple-500/20 sticky top-0 z-50">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center">
           <button

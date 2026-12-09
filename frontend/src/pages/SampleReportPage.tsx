@@ -7,12 +7,18 @@ import { useNavigate } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { SampleReportBlock } from '../components/SampleReportBlock';
 import { IC_BUNDLE } from '../icDiligenceBundleCopy';
+import { SeoHead } from '../SeoHead';
 
 export default function SampleReportPage() {
   const navigate = useNavigate();
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900">
+      <SeoHead
+        title="Sample report | Reg Guard"
+        description="Sample Bid Risk Receipt layout for commercial site diligence. Planning aid. Source or Unverified. Not a quote or filing."
+        canonical="https://app.regguardagent.com/sample-report"
+      />
       <header className="bg-slate-900/80 backdrop-blur border-b border-purple-500/20 sticky top-0 z-50">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between gap-4">
           <button

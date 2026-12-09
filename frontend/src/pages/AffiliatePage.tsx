@@ -6,6 +6,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, Copy, Check } from 'lucide-react';
 import { backendUrl } from '../env';
+import { SeoHead } from '../SeoHead';
 
 export default function AffiliatePage() {
   const navigate = useNavigate();
@@ -53,6 +54,11 @@ export default function AffiliatePage() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900">
+      <SeoHead
+        title="Affiliate | Reg Guard"
+        description="Reg Guard affiliate referral page for commercial contractor diligence tools. Planning aid product."
+        canonical="https://app.regguardagent.com/affiliate"
+      />
       <header className="bg-slate-900/80 backdrop-blur border-b border-purple-500/20 sticky top-0 z-50">
         <div className="max-w-3xl mx-auto px-4 py-4 flex items-center">
           <button

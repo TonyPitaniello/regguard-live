@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route, Link, Navigate, useSearchParams, useNavigate } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate, useSearchParams, useNavigate } from 'react-router-dom';
 import { useEffect, useState, type ReactNode } from 'react';
 import { DataCenterRequestForm } from './DataCenterRequestForm';
 import { DataCenterHub } from './pages/DataCenterHub';
@@ -45,6 +45,7 @@ import VoiceCommandSystem from './VoiceCommandSystem';
 import OnboardingSystem from './OnboardingSystem';
 import { backendUrl } from './env';
 import { setAppNavigate } from './navigationBridge';
+import { SeoHead } from './SeoHead';
 import './router-layout.css';
 
 function NavigateBridge() {
@@ -226,6 +227,11 @@ export function AppRouter() {
 function DataCenterPage() {
   return (
     <div className="min-h-screen bg-slate-950">
+      <SeoHead
+        title="Data center diligence | Reg Guard"
+        description="Data-center site diligence desk for power, queue, and local diligence planning. Planning aid. Source or Unverified."
+        canonical="https://app.regguardagent.com/data-center"
+      />
       <DataCenterHub />
       <section className="px-4 py-12 sm:px-6 lg:px-8 border-t border-indigo-500/20">
         <div className="max-w-2xl mx-auto">

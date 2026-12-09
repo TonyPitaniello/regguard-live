@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Loader2, Shield } from 'lucide-react';
 import { backendUrl } from '../env';
+import { SeoHead } from '../SeoHead';
 
 type RefundCase = {
   id: string;
@@ -46,6 +47,11 @@ export default function RefundCasesPage() {
 
   return (
     <div className="min-h-screen bg-slate-950 text-white">
+      <SeoHead
+        title="Guarantee | Reg Guard"
+        description="Refund and guarantee terms for Reg Guard paid plans. Planning aid product."
+        canonical="https://app.regguardagent.com/guarantee"
+      />
       <div className="max-w-3xl mx-auto px-4 py-10 sm:px-6 space-y-8">
         <Link
           to="/"

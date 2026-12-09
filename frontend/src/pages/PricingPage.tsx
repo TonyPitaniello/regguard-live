@@ -12,6 +12,7 @@ import { IC_BUNDLE } from '../icDiligenceBundleCopy';
 import { IcDiligenceBundlePitch } from '../components/IcDiligenceBundlePitch';
 import { SampleReportBlock } from '../components/SampleReportBlock';
 import { HABIT_TIERS } from '../habitDeliverableLadder';
+import { SeoHead } from '../SeoHead';
 
 const TIERS = [
   {
@@ -115,6 +116,11 @@ export default function PricingPage() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900">
+      <SeoHead
+        title="Pricing | Reg Guard"
+        description="Free preview, Estimator / Permit Runner ($79/mo), Contractor Pro ($149/mo), and IC Diligence Bundle ($1,500). Planning aid. Not a quote or filing."
+        canonical="https://app.regguardagent.com/pricing"
+      />
       <header className="bg-slate-900/80 backdrop-blur border-b border-purple-500/20 sticky top-0 z-50">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
           <button
@@ -336,61 +342,31 @@ export default function PricingPage() {
             <h3 className="text-lg font-bold text-white mb-2">Where does coverage work best?</h3>
             <p className="text-gray-400">
               Strongest citeable coverage today:{' '}
-              <button
-                type="button"
-                className="text-purple-300 hover:text-white underline"
-                onClick={() => navigate('/plano-permit-fees')}
-              >
-                Plano
-              </button>
+              <Link className="text-purple-300 hover:text-white underline" to="/plano-permit-fees">Plano</Link>
               ,{' '}
-              <button
-                type="button"
-                className="text-purple-300 hover:text-white underline"
-                onClick={() => navigate('/dallas-permit-fees')}
-              >
-                Dallas
-              </button>
+              <Link className="text-purple-300 hover:text-white underline" to="/dallas-permit-fees">Dallas</Link>
               ,{' '}
-              <button
-                type="button"
-                className="text-purple-300 hover:text-white underline"
-                onClick={() => navigate('/austin-permit-fees')}
-              >
-                Austin
-              </button>
+              <Link className="text-purple-300 hover:text-white underline" to="/austin-permit-fees">Austin</Link>
               ,{' '}
-              <button
-                type="button"
-                className="text-purple-300 hover:text-white underline"
-                onClick={() => navigate('/fort-worth-permit-fees')}
-              >
-                Fort Worth
-              </button>
+              <Link className="text-purple-300 hover:text-white underline" to="/fort-worth-permit-fees">Fort Worth</Link>
               ,{' '}
-              <button
-                type="button"
-                className="text-purple-300 hover:text-white underline"
-                onClick={() => navigate('/san-antonio-permit-fees')}
-              >
-                San Antonio
-              </button>
+              <Link className="text-purple-300 hover:text-white underline" to="/san-antonio-permit-fees">San Antonio</Link>
               ,{' '}
-              <button type="button" className="text-purple-300 hover:text-white underline" onClick={() => navigate('/phoenix-permit-fees')}>Phoenix</button>
+              <Link className="text-purple-300 hover:text-white underline" to="/phoenix-permit-fees">Phoenix</Link>
               ,{' '}
-              <button type="button" className="text-purple-300 hover:text-white underline" onClick={() => navigate('/mesa-permit-fees')}>Mesa</button>
+              <Link className="text-purple-300 hover:text-white underline" to="/mesa-permit-fees">Mesa</Link>
               ,{' '}
-              <button type="button" className="text-purple-300 hover:text-white underline" onClick={() => navigate('/atlanta-permit-fees')}>Atlanta</button>
+              <Link className="text-purple-300 hover:text-white underline" to="/atlanta-permit-fees">Atlanta</Link>
               ,{' '}
-              <button type="button" className="text-purple-300 hover:text-white underline" onClick={() => navigate('/loudoun-county-permit-fees')}>Loudoun County</button>
+              <Link className="text-purple-300 hover:text-white underline" to="/loudoun-county-permit-fees">Loudoun County</Link>
               ,{' '}
-              <button type="button" className="text-purple-300 hover:text-white underline" onClick={() => navigate('/prince-william-county-permit-fees')}>Prince William County</button>
+              <Link className="text-purple-300 hover:text-white underline" to="/prince-william-county-permit-fees">Prince William County</Link>
               ,{' '}
-              <button type="button" className="text-purple-300 hover:text-white underline" onClick={() => navigate('/new-albany-permit-fees')}>New Albany</button>
+              <Link className="text-purple-300 hover:text-white underline" to="/new-albany-permit-fees">New Albany</Link>
               ,{' '}
-              <button type="button" className="text-purple-300 hover:text-white underline" onClick={() => navigate('/columbus-permit-fees')}>Columbus</button>
+              <Link className="text-purple-300 hover:text-white underline" to="/columbus-permit-fees">Columbus</Link>
               , and{' '}
-              <button type="button" className="text-purple-300 hover:text-white underline" onClick={() => navigate('/hillsboro-permit-fees')}>Hillsboro</button>
+              <Link className="text-purple-300 hover:text-white underline" to="/hillsboro-permit-fees">Hillsboro</Link>
               . Outside those AHJs, expect more Unverified lines. Elk Grove Village stays off this line until its own fee file states a dollar.
             </p>
           </div>
