@@ -1,0 +1,19 @@
+Reg Guard — social page copy
+Legal entity: Pitaniello Perkins LLC / Reg Guard
+Support: support@regguardagent.com
+Canonical link (use this everywhere): https://app.regguardagent.com
+
+BOILERPLATE
+Reg Guard is a planning aid for commercial contractors. Enter an address for a cited fee-schedule receipt, environmental lookups, and a punch list labeled Source or Unverified. Not a quote or a filing. Free preview. Paid from $79/mo.
+
+FILES
+- logo-square-1024.png / 512 / 300 — profile photo (LinkedIn + Facebook)
+- linkedin-company-banner-1128x191.png — LinkedIn Company Page cover
+- facebook-cover-820x312.png — Facebook Page cover
+- bid-risk-receipt-screenshot.png — product shot from the labeled Fort Worth sample. Street line blurred.
+
+PAGE FIELDS
+Name: Reg Guard
+Website: https://app.regguardagent.com
+Email: support@regguardagent.com
+Tagline: Cited permit and site-risk checklists for contractors
