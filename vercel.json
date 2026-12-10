@@ -35,42 +35,42 @@
     { "source": "/hillsboro-permit-fees", "destination": "/seo/hillsboro-permit-fees.html" },
     {
       "source": "/pricing",
-      "has": [{ "type": "header", "key": "user-agent", "value": ".*(Googlebot|bingbot|BingPreview|DuckDuckBot|Slurp|YandexBot|facebookexternalhit|Facebot|Twitterbot|LinkedInBot|Slackbot|WhatsApp|Applebot|Discordbot|TelegramBot).*" }],
+      "has": [{ "type": "header", "key": "user-agent", "value": ".*(Googlebot|Google-InspectionTool|GoogleOther|Storebot-Google|AdsBot-Google|bingbot|BingPreview|DuckDuckBot|Slurp|YandexBot|facebookexternalhit|Facebot|Twitterbot|LinkedInBot|Slackbot|WhatsApp|Applebot|Discordbot|TelegramBot).*" }],
       "destination": "/seo/pricing.html"
     },
     {
       "source": "/how-it-works",
-      "has": [{ "type": "header", "key": "user-agent", "value": ".*(Googlebot|bingbot|BingPreview|DuckDuckBot|Slurp|YandexBot|facebookexternalhit|Facebot|Twitterbot|LinkedInBot|Slackbot|WhatsApp|Applebot|Discordbot|TelegramBot).*" }],
+      "has": [{ "type": "header", "key": "user-agent", "value": ".*(Googlebot|Google-InspectionTool|GoogleOther|Storebot-Google|AdsBot-Google|bingbot|BingPreview|DuckDuckBot|Slurp|YandexBot|facebookexternalhit|Facebot|Twitterbot|LinkedInBot|Slackbot|WhatsApp|Applebot|Discordbot|TelegramBot).*" }],
       "destination": "/seo/how-it-works.html"
     },
     {
       "source": "/methodology",
-      "has": [{ "type": "header", "key": "user-agent", "value": ".*(Googlebot|bingbot|BingPreview|DuckDuckBot|Slurp|YandexBot|facebookexternalhit|Facebot|Twitterbot|LinkedInBot|Slackbot|WhatsApp|Applebot|Discordbot|TelegramBot).*" }],
+      "has": [{ "type": "header", "key": "user-agent", "value": ".*(Googlebot|Google-InspectionTool|GoogleOther|Storebot-Google|AdsBot-Google|bingbot|BingPreview|DuckDuckBot|Slurp|YandexBot|facebookexternalhit|Facebot|Twitterbot|LinkedInBot|Slackbot|WhatsApp|Applebot|Discordbot|TelegramBot).*" }],
       "destination": "/seo/methodology.html"
     },
     {
       "source": "/sample-report",
-      "has": [{ "type": "header", "key": "user-agent", "value": ".*(Googlebot|bingbot|BingPreview|DuckDuckBot|Slurp|YandexBot|facebookexternalhit|Facebot|Twitterbot|LinkedInBot|Slackbot|WhatsApp|Applebot|Discordbot|TelegramBot).*" }],
+      "has": [{ "type": "header", "key": "user-agent", "value": ".*(Googlebot|Google-InspectionTool|GoogleOther|Storebot-Google|AdsBot-Google|bingbot|BingPreview|DuckDuckBot|Slurp|YandexBot|facebookexternalhit|Facebot|Twitterbot|LinkedInBot|Slackbot|WhatsApp|Applebot|Discordbot|TelegramBot).*" }],
       "destination": "/seo/sample-report.html"
     },
     {
       "source": "/affiliate",
-      "has": [{ "type": "header", "key": "user-agent", "value": ".*(Googlebot|bingbot|BingPreview|DuckDuckBot|Slurp|YandexBot|facebookexternalhit|Facebot|Twitterbot|LinkedInBot|Slackbot|WhatsApp|Applebot|Discordbot|TelegramBot).*" }],
+      "has": [{ "type": "header", "key": "user-agent", "value": ".*(Googlebot|Google-InspectionTool|GoogleOther|Storebot-Google|AdsBot-Google|bingbot|BingPreview|DuckDuckBot|Slurp|YandexBot|facebookexternalhit|Facebot|Twitterbot|LinkedInBot|Slackbot|WhatsApp|Applebot|Discordbot|TelegramBot).*" }],
       "destination": "/seo/affiliate.html"
     },
     {
       "source": "/guarantee",
-      "has": [{ "type": "header", "key": "user-agent", "value": ".*(Googlebot|bingbot|BingPreview|DuckDuckBot|Slurp|YandexBot|facebookexternalhit|Facebot|Twitterbot|LinkedInBot|Slackbot|WhatsApp|Applebot|Discordbot|TelegramBot).*" }],
+      "has": [{ "type": "header", "key": "user-agent", "value": ".*(Googlebot|Google-InspectionTool|GoogleOther|Storebot-Google|AdsBot-Google|bingbot|BingPreview|DuckDuckBot|Slurp|YandexBot|facebookexternalhit|Facebot|Twitterbot|LinkedInBot|Slackbot|WhatsApp|Applebot|Discordbot|TelegramBot).*" }],
       "destination": "/seo/guarantee.html"
     },
     {
       "source": "/data-center",
-      "has": [{ "type": "header", "key": "user-agent", "value": ".*(Googlebot|bingbot|BingPreview|DuckDuckBot|Slurp|YandexBot|facebookexternalhit|Facebot|Twitterbot|LinkedInBot|Slackbot|WhatsApp|Applebot|Discordbot|TelegramBot).*" }],
+      "has": [{ "type": "header", "key": "user-agent", "value": ".*(Googlebot|Google-InspectionTool|GoogleOther|Storebot-Google|AdsBot-Google|bingbot|BingPreview|DuckDuckBot|Slurp|YandexBot|facebookexternalhit|Facebot|Twitterbot|LinkedInBot|Slackbot|WhatsApp|Applebot|Discordbot|TelegramBot).*" }],
       "destination": "/seo/data-center.html"
     },
     {
       "source": "/install",
-      "has": [{ "type": "header", "key": "user-agent", "value": ".*(Googlebot|bingbot|BingPreview|DuckDuckBot|Slurp|YandexBot|facebookexternalhit|Facebot|Twitterbot|LinkedInBot|Slackbot|WhatsApp|Applebot|Discordbot|TelegramBot).*" }],
+      "has": [{ "type": "header", "key": "user-agent", "value": ".*(Googlebot|Google-InspectionTool|GoogleOther|Storebot-Google|AdsBot-Google|bingbot|BingPreview|DuckDuckBot|Slurp|YandexBot|facebookexternalhit|Facebot|Twitterbot|LinkedInBot|Slackbot|WhatsApp|Applebot|Discordbot|TelegramBot).*" }],
       "destination": "/seo/install.html"
     },
     {

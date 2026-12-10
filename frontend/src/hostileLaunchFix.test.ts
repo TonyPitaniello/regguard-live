@@ -68,7 +68,7 @@ function read(rel: string) {
 
 {
   const main = read('main.tsx');
-  assert(main.includes('launch-20261209-gsc-fix'), 'BUILD bumped for GSC not-indexed fix');
+  assert(main.includes('launch-20261210-city-index'), 'BUILD bumped for city index links');
   const orders = read('pages/OrdersPage.tsx');
   assert(
     orders.includes('Estimator / Permit Runner is active on this email.'),

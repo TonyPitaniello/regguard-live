@@ -367,6 +367,24 @@ export default function PricingPage() {
               <Link className="text-purple-300 hover:text-white underline" to="/columbus-permit-fees">Columbus</Link>
               , and{' '}
               <Link className="text-purple-300 hover:text-white underline" to="/hillsboro-permit-fees">Hillsboro</Link>
+              . Also cited:{' '}
+              <Link className="text-purple-300 hover:text-white underline" to="/frisco-permit-fees">Frisco</Link>
+              ,{' '}
+              <Link className="text-purple-300 hover:text-white underline" to="/round-rock-permit-fees">Round Rock</Link>
+              ,{' '}
+              <Link className="text-purple-300 hover:text-white underline" to="/arlington-permit-fees">Arlington</Link>
+              ,{' '}
+              <Link className="text-purple-300 hover:text-white underline" to="/irving-permit-fees">Irving</Link>
+              ,{' '}
+              <Link className="text-purple-300 hover:text-white underline" to="/garland-permit-fees">Garland</Link>
+              ,{' '}
+              <Link className="text-purple-300 hover:text-white underline" to="/mckinney-permit-fees">McKinney</Link>
+              ,{' '}
+              <Link className="text-purple-300 hover:text-white underline" to="/richardson-permit-fees">Richardson</Link>
+              ,{' '}
+              <Link className="text-purple-300 hover:text-white underline" to="/carrollton-permit-fees">Carrollton</Link>
+              , and{' '}
+              <Link className="text-purple-300 hover:text-white underline" to="/houston-permit-fees">Houston</Link>
               . Outside those AHJs, expect more Unverified lines. Elk Grove Village stays off this line until its own fee file states a dollar.
             </p>
           </div>

@@ -2,7 +2,7 @@
  * RegGuard How It Works — freemium preview + paid IC Diligence Bundle (honest)
  */
 
-import { useNavigate, useLocation } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { ArrowLeft, Shield, CheckCircle, Clock } from 'lucide-react';
 import { IC_BUNDLE } from '../icDiligenceBundleCopy';
 import { IcDiligenceBundlePitch } from '../components/IcDiligenceBundlePitch';
@@ -16,10 +16,10 @@ export default function MethodologyPage() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900">
       <SeoHead
-        title={isHow ? 'How it works | Reg Guard' : 'Methodology | Reg Guard'}
+        title={isHow ? 'Site checklist before bid | Reg Guard' : 'Methodology | Reg Guard'}
         description={
           isHow
-            ? 'Enter an address for a cited fee-schedule and site-risk receipt. Free preview; paid plans for bid-week habit. Planning aid. Source or Unverified.'
+            ? 'Site checklist before bid: enter an address for a cited fee-schedule line and a punch list. Planning aid. Source or Unverified. This page does not state a permit total.'
             : 'How Reg Guard cites fee schedules and environmental sources. Dollars only when the schedule states them. Planning aid. Source or Unverified.'
         }
         canonical={`https://app.regguardagent.com${isHow ? '/how-it-works' : '/methodology'}`}
@@ -38,14 +38,33 @@ export default function MethodologyPage() {
 
       <section className="px-4 py-16 sm:px-6 lg:px-8">
         <div className="max-w-4xl mx-auto">
-          <h1 className="text-5xl font-black text-white mb-6">How Reg Guard Works</h1>
+          <h1 className="text-5xl font-black text-white mb-6">
+            {isHow ? 'Site checklist before bid' : 'Methodology'}
+          </h1>
           <p className="text-xl text-gray-300">
-            Free: enter an address and get an instant Bid Risk Receipt preview in the app. Paid:
-            Estimator / Permit Runner or Contractor Pro for bid-week habit, or the{' '}
-            <span className="text-emerald-200 font-semibold">{IC_BUNDLE.productName}</span> — a
-            counsel-ready ZIP (memo + DOCX + CSVs), not a longer PDF stack. Strongest citeable local
-            depth today is Dallas, Plano, Austin, Fort Worth, San Antonio, Phoenix, Mesa, Atlanta, Loudoun County, Prince William County, New Albany, Columbus, and Hillsboro.
+            {isHow
+              ? 'Enter a commercial address. Reg Guard returns the cited fee-schedule line, flood and wetland lookups, and a punch list. Each item shows an owner, a due window, and Source or Unverified. Open the city page, then confirm the schedule before bid. This page does not state a permit total.'
+              : 'Reg Guard cites the public fee schedule and the federal environmental layer for the address you enter. A dollar is printed only when that schedule states it. Each item is labeled Source or Unverified. This page does not state a permit total.'}
           </p>
+          <ul className="mt-6 space-y-2 text-emerald-300">
+            <li>
+              <Link className="underline" to="/permit-fees">Permit fees by city</Link>
+            </li>
+            <li>
+              <Link className="underline" to="/dallas-permit-fees">Dallas commercial permit fees</Link>
+            </li>
+            <li>
+              <Link className="underline" to="/plano-permit-fees">Plano commercial permit fees</Link>
+            </li>
+          </ul>
+          {!isHow ? null : (
+            <p className="text-lg text-gray-300 mt-6">
+              Free: the preview. Paid: Estimator / Permit Runner ($79/mo) or Contractor Pro ($149/mo)
+              for bid week, or the{' '}
+              <span className="text-emerald-200 font-semibold">{IC_BUNDLE.productName}</span> at
+              $1,500 for one site.
+            </p>
+          )}
         </div>
       </section>
 

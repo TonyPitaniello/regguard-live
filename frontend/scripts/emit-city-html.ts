@@ -39,13 +39,13 @@ function page(opts: {
   <link rel="canonical" href="${esc(opts.canonical)}" />
   <style>
     body { margin: 0; font-family: Georgia, "Times New Roman", serif; background: #0f172a; color: #e5e7eb; }
-    main { max-width: 36rem; margin: 0 auto; padding: 1.25rem 1rem 2rem; }
+    main { max-width: 40rem; margin: 0 auto; padding: 1.25rem 1rem 2rem; }
     h1 { font-size: 1.75rem; line-height: 1.2; margin: 0 0 0.75rem; }
     p { font-size: 1.05rem; line-height: 1.45; }
     a.cta { display: inline-block; margin-top: 0.5rem; background: #059669; color: #fff; text-decoration: none; font-weight: 700; padding: 0.8rem 1rem; border-radius: 0.6rem; }
-    a.quiet { color: #6ee7b7; }
+    a { color: #6ee7b7; }
     ul { padding-left: 1.1rem; }
-    li { margin: 0.35rem 0; }
+    li { margin: 0.45rem 0; }
   </style>
 </head>
 <body>
@@ -54,57 +54,118 @@ function page(opts: {
     <p>${esc(opts.sentence)}</p>
     <p><a class="cta" href="${esc(opts.ctaHref)}">${esc(opts.cta)}</a></p>
     ${opts.extra || ''}
-    <p><a class="quiet" href="/permit-fees">All permit-fee cities</a></p>
   </main>
 </body>
 </html>
 `;
 }
 
+/** Schedule sentence already on the city record. No new dollars. */
+function scheduleFact(m: (typeof METRO_LANDINGS)[number]): string {
+  const kept = m.feeNote
+    .split(/(?<=\.)\s+/)
+    .filter((s) => !/for this address/i.test(s))
+    .join(' ')
+    .trim();
+  let fact =
+    /\$|confirm|open the/i.test(kept)
+      ? kept
+      : `Confirm the ${m.city} commercial fee schedule before bid or filing. ${kept}`;
+  if (!/permit total/i.test(fact)) {
+    fact = `${fact} This page does not state a permit total.`;
+  }
+  return fact.replace(/\s+/g, ' ').trim();
+}
+
+function twoSiblings(slug: string): (typeof METRO_LANDINGS)[number][] {
+  const prefer = [
+    'dallas',
+    'plano',
+    'austin',
+    'phoenix',
+    'atlanta',
+    'columbus',
+    'fort-worth',
+    'san-antonio',
+    'mesa',
+    'hillsboro',
+  ];
+  const out: (typeof METRO_LANDINGS)[number][] = [];
+  for (const s of prefer) {
+    if (s === slug) continue;
+    const found = METRO_LANDINGS.find((x) => x.slug === s);
+    if (found) out.push(found);
+    if (out.length === 2) break;
+  }
+  return out;
+}
+
+const DISCOVERED_SLUGS = [
+  'arlington',
+  'carrollton',
+  'frisco',
+  'garland',
+  'houston',
+  'irving',
+  'mckinney',
+  'richardson',
+  'round-rock',
+];
+
 mkdirSync(seoDir, { recursive: true });
 
-const links = METRO_LANDINGS.map(
-  (m) => `<li><a href="/${m.slug}-permit-fees">${esc(m.city)}, ${esc(m.state)} permit fees</a></li>`
-).join('\n');
+const hubItems = METRO_LANDINGS.map((m) => {
+  const fact = scheduleFact(m);
+  return `<li><a href="/${m.slug}-permit-fees">${esc(m.city)} commercial permit fees</a> — ${esc(fact)}</li>`;
+}).join('\n');
 
 writeFileSync(
   resolve(seoDir, 'permit-fees.html'),
   page({
     title: 'Permit fees by city | Reg Guard',
     description:
-      'City permit-fee pages for estimators. A dollar is printed only when the cited schedule states it. Planning aid. Source or Unverified.',
+      'One line per city: the city name, the schedule fact that page states, and the link. A dollar is printed only when the cited schedule states it. Planning aid. Source or Unverified.',
     canonical: `${host}/permit-fees`,
     h1: 'Permit fees by city',
     sentence:
-      'Each city page states only what that city’s schedule states. If the schedule uses valuation or floor area, the page says confirm on the schedule and prints no permit total. Planning aid. Source or Unverified.',
+      'Each line is the schedule fact that city page already states. If the schedule uses valuation or floor area, the page says so and does not state a permit total. Use the city page as the site checklist before bid. Planning aid. Source or Unverified.',
     cta: 'Run a free site lookup',
     ctaHref: '/#free-trial-form',
-    extra: `<ul>\n${links}\n</ul>`,
+    extra: `<ul>\n${hubItems}\n</ul>`,
   })
 );
 
 for (const m of METRO_LANDINGS) {
-  const title = `${m.city} ${m.state} permit fees | Reg Guard`;
-  // A city page has no address, so drop any "for this address" sentence from the catalog note.
-  const kept = m.feeNote
-    .split(/(?<=\.)\s+/)
-    .filter((s) => !/for this address/i.test(s))
-    .join(' ');
-  // With no stated dollar and no pointer to the schedule, say confirm-on-schedule. No number.
-  const feeNote =
-    /\$|confirm|open the/i.test(kept) ? kept : `Confirm the ${m.city} commercial fee schedule before bid or filing. ${kept}`;
-  // Never cut the description: the planning-aid and Source or Unverified words must survive.
-  const description = `${feeNote} Planning aid. Source or Unverified.`;
+  const fact = scheduleFact(m);
+  const title = `${m.city} commercial permit fees | permit fee schedule ${m.city}`;
+  const description = `Permit fee schedule ${m.city}: ${fact} Planning aid. Source or Unverified.`;
+  const siblings = twoSiblings(m.slug);
+  const related = [
+    `<li><a href="/permit-fees">Permit fees by city</a></li>`,
+    ...siblings.map(
+      (s) => `<li><a href="/${s.slug}-permit-fees">${esc(s.city)} commercial permit fees</a></li>`
+    ),
+  ];
+  if (m.slug === 'dallas' || m.slug === 'plano') {
+    for (const slug of DISCOVERED_SLUGS) {
+      const city = METRO_LANDINGS.find((x) => x.slug === slug);
+      if (!city) continue;
+      related.push(
+        `<li><a href="/${city.slug}-permit-fees">${esc(city.city)} commercial permit fees</a></li>`
+      );
+    }
+  }
   writeFileSync(
     resolve(seoDir, `${m.slug}-permit-fees.html`),
     page({
       title,
       description,
       canonical: `${host}/${m.slug}-permit-fees`,
-      h1: `${m.city} ${m.state} permit fees`,
-      sentence: `${feeNote} Planning aid. Source or Unverified. Not a quote or a filing.`,
+      h1: `${m.city} commercial permit fees`,
+      sentence: `Permit fee schedule ${m.city}: ${fact} Planning aid. Source or Unverified. Not a quote or a filing.`,
       cta: `Run a free ${m.city} site lookup`,
       ctaHref: `/?city=${encodeURIComponent(m.city)}&state=${encodeURIComponent(m.state)}&utm_source=seo&utm_medium=organic&utm_campaign=metro_${m.slug}#free-trial-form`,
+      extra: `<ul>\n${related.join('\n')}\n</ul>`,
     })
   );
 }
@@ -119,7 +180,7 @@ if (index.includes('id="rg-city-nav"')) {
 }
 writeFileSync(indexPath, index);
 
-const today = '2026-12-02';
+const today = '2026-12-10';
 const locs = [
   ['/', '1.0'],
   ['/pricing', '0.7'],

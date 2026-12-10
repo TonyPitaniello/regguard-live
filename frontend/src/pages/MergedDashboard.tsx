@@ -3,7 +3,7 @@
  */
 
 import { useEffect, useState } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { CheckCircle } from 'lucide-react';
 import FreeTrialForm from '../components/FreeTrialForm';
 import { SampleReportBlock } from '../components/SampleReportBlock';
@@ -13,6 +13,7 @@ import { oneClickInstallApp } from '../pwaInstall';
 import { BRAND_LOCKUP, BRAND_PROSE, PRODUCT_COPY } from '../productCopy';
 import { IC_BUNDLE } from '../icDiligenceBundleCopy';
 import { HABIT_TIERS } from '../habitDeliverableLadder';
+import { METRO_LANDINGS } from '../metroCatalog';
 
 export function PlatformDashboard() {
   const navigate = useNavigate();
@@ -56,13 +57,12 @@ export function PlatformDashboard() {
             >
               Download
             </button>
-            <button
-              type="button"
-              onClick={() => navigate('/permit-fees')}
+            <Link
+              to="/permit-fees"
               className="hidden md:inline text-gray-300 hover:text-white transition text-sm font-semibold"
             >
               Cities
-            </button>
+            </Link>
             <button
               type="button"
               onClick={() => navigate('/how-it-works')}
@@ -183,16 +183,45 @@ export function PlatformDashboard() {
         </div>
       </section>
 
+      <section className="px-4 py-12 sm:px-6 lg:px-8 border-t border-purple-500/10">
+        <div className="max-w-3xl mx-auto">
+          <h2 className="text-2xl font-black text-white mb-3">Commercial permit fees by city</h2>
+          <p className="text-gray-300 mb-4">
+            <Link to="/how-it-works" className="text-emerald-300 underline">
+              Site checklist before bid
+            </Link>{' '}
+            starts with the city page. A dollar appears only when that city&apos;s schedule states it.
+            Planning aid. Source or Unverified.
+          </p>
+          <ul className="grid sm:grid-cols-2 gap-2 text-sm">
+            {METRO_LANDINGS.map((m) => (
+              <li key={m.slug}>
+                <Link
+                  to={`/${m.slug}-permit-fees`}
+                  className="text-emerald-300 underline hover:text-white"
+                >
+                  {m.city} commercial permit fees
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-4">
+            <Link to="/permit-fees" className="text-purple-300 underline">
+              Permit fees by city
+            </Link>
+          </p>
+        </div>
+      </section>
+
       <footer className="px-4 py-10 sm:px-6 lg:px-8 bg-slate-900/50 border-t border-purple-500/10 text-center text-gray-400 text-sm">
         <div className="max-w-6xl mx-auto space-y-3">
           <div className="flex justify-center gap-6 flex-wrap">
-            <button
-              type="button"
-              onClick={() => navigate('/permit-fees')}
-              className="text-purple-400 hover:text-purple-300 transition min-h-[44px]"
+            <Link
+              to="/permit-fees"
+              className="text-purple-400 hover:text-purple-300 transition min-h-[44px] inline-flex items-center"
             >
               City permit pages
-            </button>
+            </Link>
             <button
               type="button"
               onClick={() => navigate('/how-it-works')}

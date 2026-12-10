@@ -52,6 +52,14 @@ def urls_from_paths(paths: list[str]) -> list[str]:
                 out.append(f"{BASE}/permit-fees")
             elif name.endswith("-permit-fees.html"):
                 out.append(f"{BASE}/{name[:-5]}")  # strip .html
+            else:
+                out.append(f"{BASE}/{name[:-5]}")
+            continue
+        if s.endswith("frontend/public/privacy/index.html"):
+            out.append(f"{BASE}/privacy")
+            continue
+        if s.endswith("frontend/public/terms/index.html"):
+            out.append(f"{BASE}/terms")
             continue
         if KEY_RE.match(name):
             # Key rotated: notify core coverage set once.
@@ -114,6 +122,7 @@ def post_indexnow(key: str, key_location: str, urls: list[str]) -> int:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--paths", nargs="*", default=[])
+    ap.add_argument("--urls", nargs="*", default=[])
     ap.add_argument("--from-git-diff", nargs=2, metavar=("BASE", "HEAD"))
     ap.add_argument("--skip-live-check", action="store_true")
     args = ap.parse_args()
@@ -128,10 +137,17 @@ def main() -> None:
         if (
             "frontend/public/seo/" in norm
             or norm.endswith("frontend/public/sitemap.xml")
+            or norm.endswith("frontend/public/privacy/index.html")
+            or norm.endswith("frontend/public/terms/index.html")
             or KEY_RE.match(Path(norm).name or "")
         ):
             interesting.append(p)
     urls = urls_from_paths(interesting)
+    for raw in args.urls or []:
+        u = raw.strip()
+        if u == BASE or u.startswith(f"{BASE}/"):
+            urls.append(BASE + "/" if u == BASE else u)
+    urls = list(dict.fromkeys(urls))
     if not urls:
         print("No SEO/sitemap/key changes; IndexNow skipped.")
         return
