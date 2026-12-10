@@ -28,7 +28,11 @@ function page(opts: {
   cta: string;
   ctaHref: string;
   extra?: string;
+  source?: { href: string; name: string };
 }): string {
+  const source = opts.source
+    ? ` <a href="${esc(opts.source.href)}">${esc(opts.source.name)}</a>`
+    : '';
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -51,7 +55,7 @@ function page(opts: {
 <body>
   <main>
     <h1>${esc(opts.h1)}</h1>
-    <p>${esc(opts.sentence)}</p>
+    <p>${esc(opts.sentence)}${source}</p>
     <p><a class="cta" href="${esc(opts.ctaHref)}">${esc(opts.cta)}</a></p>
     ${opts.extra || ''}
   </main>
@@ -128,12 +132,35 @@ writeFileSync(
     canonical: `${host}/permit-fees`,
     h1: 'Permit fees by city',
     sentence:
-      'Each line is the schedule fact that city page already states. If the schedule uses valuation or floor area, the page says so and does not state a permit total. Use the city page as the site checklist before bid. Planning aid. Source or Unverified.',
+      'Each line is the schedule fact that city page already states. If the schedule uses valuation or floor area, the page says so and does not state a permit total. Planning aid. Source or Unverified.',
     cta: 'Run a free site lookup',
     ctaHref: '/#free-trial-form',
     extra: `<ul>\n${hubItems}\n</ul>`,
   })
 );
+
+const OFFICIAL_SOURCE: Record<string, { href: string; name: string }> = {
+  dallas: {
+    href: 'https://dallascityhall.com/departments/sustainabledevelopment/buildinginspection/DCH%20documents/feesummary_725.pdf',
+    name: 'Dallas fee summary, effective July 1, 2025',
+  },
+  austin: {
+    href: 'https://www.austintexas.gov/development-services/fees',
+    name: 'Austin Development Services fees',
+  },
+  phoenix: {
+    href: 'https://www.phoenix.gov/content/dam/phoenix/pddsite/documents/impact-fees/fee-schedule.pdf',
+    name: 'Phoenix PDD fee schedule, Ordinance G-7465, effective January 20, 2026',
+  },
+  atlanta: {
+    href: 'https://www.atlantaga.gov/government/departments/city-planning/zoning-development-permitting-services/getting-started-with-our-zd-p-services',
+    name: 'Atlanta zoning, development, and permitting fee tables',
+  },
+  columbus: {
+    href: 'https://www.columbus.gov/files/sharedassets/city/v/13/building-and-zoning/fee-schedule/2026-combined-development-related-fee-schedule.pdf',
+    name: 'Columbus 2026 combined development fee schedule',
+  },
+};
 
 for (const m of METRO_LANDINGS) {
   const fact = scheduleFact(m);
@@ -166,6 +193,7 @@ for (const m of METRO_LANDINGS) {
       cta: `Run a free ${m.city} site lookup`,
       ctaHref: `/?city=${encodeURIComponent(m.city)}&state=${encodeURIComponent(m.state)}&utm_source=seo&utm_medium=organic&utm_campaign=metro_${m.slug}#free-trial-form`,
       extra: `<ul>\n${related.join('\n')}\n</ul>`,
+      source: OFFICIAL_SOURCE[m.slug],
     })
   );
 }
