@@ -90,6 +90,70 @@ def test_receipt_pdf_data_center_section_accepts_em_dash_inputs():
     assert "—" not in text
 
 
+def _link_uris(raw: bytes) -> list:
+    from pypdf import PdfReader
+    import io
+
+    uris = []
+    reader = PdfReader(io.BytesIO(raw))
+    for page in reader.pages:
+        for annot in page.get("/Annots") or []:
+            obj = annot.get_object()
+            action = obj.get("/A") or {}
+            uri = action.get("/URI")
+            if uri:
+                uris.append(str(uri))
+    return uris
+
+
+def test_receipt_pdf_links_full_share_url_and_one_existing_city_page():
+    rid = "a" * 80
+    share = f"https://app.regguardagent.com/r/{rid}"
+    dallas = {
+        **SAMPLE,
+        "research_depth": "pro",
+        "research_id": rid,
+        "project_info": {
+            "address": "1950 N Stemmons Fwy",
+            "city": "Dallas",
+            "state": "TX",
+            "zip": "75207",
+        },
+    }
+    raw = generate_bid_risk_receipt_pdf_bytes(dallas, share_url=share)
+    text = _pdf_text(raw).replace("\n", "")
+    uris = _link_uris(raw)
+    assert share in text
+    assert rid in text
+    assert uris.count(share) == 1
+    assert uris.count("https://app.regguardagent.com/dallas-permit-fees") == 1
+    assert "https://app.regguardagent.com/" not in uris
+    assert all("utm_source=bid_receipt" not in u for u in uris)
+
+    habit = generate_bid_risk_receipt_pdf_bytes(
+        {
+            **SAMPLE,
+            "research_id": "dallas-habit-1",
+            "project_info": dallas["project_info"],
+        },
+        share_url="https://app.regguardagent.com/r/dallas-habit-1",
+    )
+    habit_text = _pdf_text(habit).replace("\n", "")
+    habit_uris = _link_uris(habit)
+    assert "https://app.regguardagent.com/r/dallas-habit-1" in habit_text
+    assert habit_uris.count("https://app.regguardagent.com/r/dallas-habit-1") == 1
+    assert habit_uris.count("https://app.regguardagent.com/dallas-permit-fees") == 1
+    assert "$" not in habit_text
+
+    waco = {
+        **dallas,
+        "project_info": {**dallas["project_info"], "city": "Waco"},
+    }
+    waco_uris = _link_uris(generate_bid_risk_receipt_pdf_bytes(waco, share_url=share))
+    assert waco_uris.count(share) == 1
+    assert not any("permit-fees" in u for u in waco_uris)
+
+
 def test_city_pack_pdf_bytes_nonempty():
     raw = generate_city_pack_pdf_bytes(SAMPLE)
     assert raw[:4] == b"%PDF"

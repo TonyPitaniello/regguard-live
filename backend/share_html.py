@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import html as html_lib
 from typing import Any, Dict, Optional
+from urllib.parse import quote
 
 from passive_campaign import APP_HOST, PRIMARY_SKU, HABIT_SKU, app_base_url, with_share_params
 
@@ -73,9 +74,18 @@ def render_share_html(
     band = analysis.get("contingency_band") or {}
     killers = _killers(analysis)
     ahj = (analysis.get("ahj_card") or {}).get("name") or "Local AHJ"
+    pi = analysis.get("project_info") or {}
+    place_qs = ""
+    city = str(pi.get("city") or "").strip()
+    state = str(pi.get("state") or "").strip()
+    if city:
+        place_qs += f"&city={quote(city)}"
+    if state:
+        place_qs += f"&state={quote(state)}"
     run_qs = (
+        f"{place_qs.lstrip('&')}{'&' if place_qs else ''}"
         f"utm_source=sharepage&utm_medium=referral&utm_campaign=bid_risk_receipt"
-        f"{'&ref=' + ref if ref else ''}"
+        f"{'&ref=' + quote(ref) if ref else ''}"
     )
     run_url = f"{base}/?{run_qs}#free-trial-form"
     spa_url = with_share_params(f"{base}/r/{research_id}", ref=ref)

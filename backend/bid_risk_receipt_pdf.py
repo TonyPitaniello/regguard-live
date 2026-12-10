@@ -84,6 +84,70 @@ def _badge(
     return w
 
 
+_STATE_ABBR = {
+    "texas": "tx",
+    "arizona": "az",
+    "georgia": "ga",
+    "virginia": "va",
+    "ohio": "oh",
+    "oregon": "or",
+    "illinois": "il",
+}
+
+
+def _norm_state(state: str) -> str:
+    s = (state or "").strip().lower().replace(".", "")
+    return _STATE_ABBR.get(s, s)
+
+
+def _existing_city_page_url(city: str, state: str) -> str:
+    """Absolute city permit-fee URL only when that city page already exists."""
+    try:
+        from passive_campaign import _slug_city, metro_by_slug
+    except Exception:
+        return ""
+    slug = _slug_city(city or "")
+    row = metro_by_slug(slug) if slug else None
+    if not isinstance(row, dict):
+        return ""
+    if not _norm_state(state) or _norm_state(state) != _norm_state(str(row.get("state") or "")):
+        return ""
+    path = str(row.get("path") or "")
+    if not path.startswith("/") or path == "/permit-fees" or not path.endswith("-permit-fees"):
+        return ""
+    return f"{APP_URL}{path}"
+
+
+def _forward_share_url(data: Dict[str, Any], share_url: Optional[str]) -> str:
+    try:
+        from research_store import resolve_forward_share_url
+
+        resolved = (resolve_forward_share_url(data, share_url=share_url) or "").strip()
+    except Exception:
+        resolved = (share_url or "").strip()
+        if "utm_source=bid_receipt" in resolved or "/r/" not in resolved:
+            resolved = ""
+    bare = resolved.split("?", 1)[0].split("#", 1)[0].rstrip("/")
+    if bare in {APP_URL, "https://app.regguardagent.com", "http://app.regguardagent.com"}:
+        return ""
+    return resolved
+
+
+def _paint_share_line(pdf: FPDF, text: str, url: str) -> None:
+    """Print the full URL. The link annotation targets that URL, never a clipped copy."""
+    from pdf_stamp_helpers import paint_linked_block
+
+    pdf.set_x(MARGIN)
+    pdf.set_font("Helvetica", "", 7)
+    pdf.set_text_color(*EMERALD)
+    shown = _ascii(text)
+    if url:
+        paint_linked_block(pdf, shown, url, width=CONTENT_W, line_h=3.2)
+    else:
+        pdf.set_text_color(*DIM)
+        pdf.multi_cell(CONTENT_W, 3.2, shown)
+
+
 def _soft_cut(text: str, limit: int) -> str:
     """Truncate on a word boundary — never mid-word. ASCII ellipsis only (Helvetica)."""
     t = _ascii(str(text or "")).strip()
@@ -502,7 +566,13 @@ def _stamp_for_free(data: Dict[str, Any]) -> tuple:
     return display, body
 
 
-def _write_habit_receipt(data: Dict[str, Any], output_path: Optional[str], *, free_preview: bool) -> str:
+def _write_habit_receipt(
+    data: Dict[str, Any],
+    output_path: Optional[str],
+    *,
+    free_preview: bool,
+    share_url: str = "",
+) -> str:
     """Free and Estimator share one outline. No extra section."""
     from habit_ladder_shape import ESTIMATOR_CONTINGENCY_LINE, FREE_CONTINGENCY_LOCK
 
@@ -590,6 +660,16 @@ def _write_habit_receipt(data: Dict[str, Any], output_path: Optional[str], *, fr
         pdf.set_text_color(*AMBER)
         pdf.cell(CONTENT_W, 5, "LOCKED", ln=1)
 
+    share = (share_url or "").strip()
+    if share:
+        prefix = "Text this preview: " if free_preview else "Full shareable report: "
+        pdf.ln(1)
+        _paint_share_line(pdf, f"{prefix}{share}", share)
+    city_url = _existing_city_page_url(str(pi.get("city") or ""), str(pi.get("state") or ""))
+    if city_url:
+        pdf.ln(0.4)
+        _paint_share_line(pdf, city_url, city_url)
+
     if not output_path:
         out_dir = Path(os.getenv("REGGUARD_DATA_DIR") or "/tmp/regguard_data") / "bid_receipts"
         out_dir.mkdir(parents=True, exist_ok=True)
@@ -613,11 +693,13 @@ def generate_bid_risk_receipt_pdf(
     from habit_ladder_shape import is_free_preview_receipt
     from honesty import fee_dollars_unlocked
 
+    resolved = _forward_share_url(data, share_url)
     if is_free_preview_receipt(data) or not fee_dollars_unlocked(data):
         return _write_habit_receipt(
             data,
             output_path,
             free_preview=is_free_preview_receipt(data),
+            share_url=resolved,
         )
     band = data.get("contingency_band") or {}
     if (
@@ -637,19 +719,9 @@ def generate_bid_risk_receipt_pdf(
     state = _ascii(str(pi.get("state") or ""))
     zip_code = _ascii(str(pi.get("zip") or ""))
     who = _ascii((generated_for or "").strip() or "Estimator")
-    try:
-        from research_store import resolve_forward_share_url
-
-        resolved = resolve_forward_share_url(data, share_url=share_url)
-    except Exception:
-        resolved = (share_url or "").strip()
-        if "utm_source=bid_receipt" in resolved or "/r/" not in resolved:
-            resolved = ""
     if resolved:
-        cta = _ascii(resolved)
-        cta_line = f"Full shareable report: {cta}"
+        cta_line = f"Full shareable report: {resolved}"
     else:
-        cta = ""
         cta_line = "Full shareable report: unavailable — re-open results in Reg Guard (do not use homepage link)."
 
     killers = data.get("margin_killers")
@@ -676,7 +748,7 @@ def generate_bid_risk_receipt_pdf(
     doc_title = document_display_title(site_line, receipt_label)
     if free_preview:
         if resolved:
-            cta_line = f"Text this preview: {cta}"
+            cta_line = f"Text this preview: {resolved}"
         else:
             cta_line = "Text this preview. Contingency and the other punch lines stay on Estimator."
 
@@ -1217,18 +1289,27 @@ def generate_bid_risk_receipt_pdf(
     ]
     if rg.get("is_stale") and rg.get("stale_reason"):
         footer_bits.append(_soft_cut(f"STALE: {rg.get('stale_reason')}", 120))
-    # Keep footer above page CYA strip
-    need = 4 + 3.2 * len(footer_bits) + 8
+    city_url = _existing_city_page_url(str(pi.get("city") or ""), str(pi.get("state") or ""))
+    # Keep footer above page CYA strip. The share URL is the full string, not a 140-char cut.
+    link_rows = 2 if resolved else 1
+    if city_url:
+        link_rows += 1
+    need = 4 + 3.2 * (len(footer_bits) + link_rows) + 8
     if pdf.get_y() + need > PAGE_H - 18:
         pdf.set_y(max(MARGIN, PAGE_H - 18 - need))
     pdf.set_x(MARGIN)
     pdf.set_font("Helvetica", "", 7)
     pdf.set_text_color(*WHITE)
     pdf.multi_cell(CONTENT_W, 3.2, _ascii("\n".join(footer_bits)))
-    pdf.set_x(MARGIN)
-    pdf.set_font("Helvetica", "", 7)
-    pdf.set_text_color(*DIM)
-    pdf.multi_cell(CONTENT_W, 3.2, _ascii(_soft_cut(cta_line, 140)))
+    if resolved:
+        _paint_share_line(pdf, cta_line, resolved)
+    else:
+        pdf.set_x(MARGIN)
+        pdf.set_font("Helvetica", "", 7)
+        pdf.set_text_color(*DIM)
+        pdf.multi_cell(CONTENT_W, 3.2, _ascii(cta_line))
+    if city_url:
+        _paint_share_line(pdf, city_url, city_url)
 
     if not output_path:
         out_dir = Path(os.getenv("REGGUARD_DATA_DIR") or "/tmp/regguard_data") / "bid_receipts"

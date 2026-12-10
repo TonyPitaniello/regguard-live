@@ -298,6 +298,46 @@ export const METRO_LANDINGS: MetroLanding[] = [
   },
 ];
 
+const STATE_ABBR: Record<string, string> = {
+  texas: 'tx',
+  arizona: 'az',
+  georgia: 'ga',
+  virginia: 'va',
+  ohio: 'oh',
+  oregon: 'or',
+  illinois: 'il',
+};
+
+function normState(state?: string | null): string {
+  const s = (state || '').trim().toLowerCase().replace(/\./g, '');
+  return STATE_ABBR[s] || s;
+}
+
+/** Existing city permit-fee page, or empty when the catalog has no such city. */
+export function metroPermitFeesUrl(city?: string | null, state?: string | null): string {
+  const c = (city || '').trim().toLowerCase();
+  const s = normState(state);
+  if (!c || !s) return '';
+  const row = METRO_LANDINGS.find(
+    (m) => m.city.trim().toLowerCase() === c && m.state.trim().toLowerCase() === s
+  );
+  if (!row) return '';
+  return `https://app.regguardagent.com/${row.slug}-permit-fees`;
+}
+
+/** Run my address on a forwarded receipt. City and state only — never the old street. */
+export function runMyAddressHref(city?: string | null, state?: string | null, ref?: string | null): string {
+  const parts: string[] = [];
+  const c = (city || '').trim();
+  const s = (state || '').trim();
+  if (c) parts.push(`city=${encodeURIComponent(c)}`);
+  if (s) parts.push(`state=${encodeURIComponent(s)}`);
+  parts.push('utm_source=sharepage', 'utm_medium=cta', 'utm_campaign=bid_risk_receipt');
+  const code = (ref || '').trim();
+  if (code) parts.push(`ref=${encodeURIComponent(code)}`);
+  return `/?${parts.join('&')}#free-trial-form`;
+}
+
 export function metroFromPath(pathname: string): MetroLanding | undefined {
   const p = (pathname || '').toLowerCase();
   if (p === '/permit-fees' || p === '/permit-fees/') return undefined;

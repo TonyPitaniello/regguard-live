@@ -246,5 +246,12 @@ def test_share_html_og_tags():
     assert 'content="Hold — Bid Risk Receipt' in html_fail
     assert "Run my address" in html
     assert "ref=patx" in html
+    button = html.split('class="btn primary"', 1)[1].split(">", 1)[0]
+    assert "city=Plano" in button
+    assert "state=TX" in button
+    assert "utm_medium=referral" in button
+    assert "utm_campaign=bid_risk_receipt" in button
+    assert "123" not in button
+    assert "75074" not in button
     assert "checkout/partner" in html
     assert "Re-run before you submit the bid" in html

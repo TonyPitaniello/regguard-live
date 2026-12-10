@@ -7,6 +7,7 @@
 import { useState, useEffect } from 'react';
 import { AlertCircle, CheckCircle, Loader, Mail, Phone, MessageSquare } from 'lucide-react';
 import { backendUrl } from '../env';
+import { metroPermitFeesUrl } from '../metroCatalog';
 import type { AnalysisData } from './ResultsViewerModal';
 
 export interface ResultsSummaryPayload {
@@ -110,6 +111,7 @@ function buildTextBody(summary: ResultsSummaryPayload, analysis?: AnalysisData |
     share
       ? `Full shareable report: ${share}`
       : 'Full shareable report: unavailable — open results in Reg Guard (not the homepage form).',
+    metroPermitFeesUrl(summary.city || analysis?.project_info?.city, summary.state || analysis?.project_info?.state),
   ].filter(Boolean);
   return lines.join('\n');
 }

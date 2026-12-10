@@ -4,6 +4,7 @@
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { metroPermitFeesUrl, runMyAddressHref } from './metroCatalog';
 
 const here = dirname(fileURLToPath(import.meta.url));
 
@@ -68,7 +69,7 @@ function read(rel: string) {
 
 {
   const main = read('main.tsx');
-  assert(main.includes('launch-20261210-city-index'), 'BUILD bumped for city index links');
+  assert(main.includes('launch-20261210-receipt-link'), 'BUILD bumped for receipt handoff links');
   const orders = read('pages/OrdersPage.tsx');
   assert(
     orders.includes('Estimator / Permit Runner is active on this email.'),
@@ -108,6 +109,26 @@ function read(rel: string) {
   assert(results.includes('No permit total'), 'paid desk still refuses an invented permit total');
   assert(share.includes('Hidden on Free — Estimator ($79/mo) puts the punch on a Receipt the GC can keep'), 'share page label');
   assert(bid.includes('Hidden on Free'), 'bid day free row label');
+}
+
+{
+  assert(
+    runMyAddressHref('Dallas', 'TX') ===
+      '/?city=Dallas&state=TX&utm_source=sharepage&utm_medium=cta&utm_campaign=bid_risk_receipt#free-trial-form',
+    'Run my address carries the receipt city and state'
+  );
+  assert(!runMyAddressHref('Dallas', 'TX', 'patx').includes('address='), 'Run my address does not carry the street');
+  assert(!runMyAddressHref('Dallas', 'TX').includes('zip='), 'Run my address does not carry the zip');
+  assert(
+    metroPermitFeesUrl('Dallas', 'TX') === 'https://app.regguardagent.com/dallas-permit-fees',
+    'Dallas already has a permit-fee page'
+  );
+  assert(metroPermitFeesUrl('Waco', 'TX') === '', 'a city without a page is not invented');
+  assert(metroPermitFeesUrl('Dallas', 'GA') === '', 'city page requires the catalog state');
+  const send = read('components/SendResultsForm.tsx');
+  assert(send.includes('metroPermitFeesUrl('), 'estimator text adds the existing city page');
+  const sharePage = read('pages/SharedReportPage.tsx');
+  assert(sharePage.includes('runMyAddressHref('), 'both Run my address links use the receipt city');
 }
 
 console.log('hostileLaunchFix.test.ts: ok');

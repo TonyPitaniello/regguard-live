@@ -17,6 +17,7 @@ import {
 import { trackStampEvent } from '../lib/trackStampEvent';
 import { SeoHead } from '../SeoHead';
 import { rememberReferralCode, storedReferralCode, withShareParams } from '../shareLinks';
+import { runMyAddressHref } from '../metroCatalog';
 import { classifyFeeKind, feeKindHint } from '../feeKind';
 import { IC_BUNDLE } from '../icDiligenceBundleCopy';
 
@@ -284,6 +285,11 @@ export default function SharedReportPage() {
       : null;
   const clocks = analysis.parallel_clocks?.clocks || [];
   const radar = analysis.moratorium_radar;
+  const runMyAddress = runMyAddressHref(
+    analysis.project_info?.city,
+    analysis.project_info?.state,
+    storedReferralCode()
+  );
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-slate-950 text-white">
@@ -316,7 +322,7 @@ export default function SharedReportPage() {
             Planning aid for this address — not a quote. A dollar prints only when the cited schedule states it.
           </p>
           <Link
-            to={`/?utm_source=sharepage&utm_medium=cta&utm_campaign=bid_risk_receipt${storedReferralCode() ? `&ref=${encodeURIComponent(storedReferralCode())}` : ''}#free-trial-form`}
+            to={runMyAddress}
             className="flex w-full min-h-[48px] items-center justify-center rounded-lg bg-emerald-600 hover:bg-emerald-500 px-4 text-base font-bold text-white"
           >
             Run my address
@@ -560,7 +566,7 @@ export default function SharedReportPage() {
             This receipt is for this address. Your next site takes 60 seconds. No card.
           </p>
           <Link
-            to={`/?utm_source=sharepage&utm_medium=cta&utm_campaign=bid_risk_receipt${storedReferralCode() ? `&ref=${encodeURIComponent(storedReferralCode())}` : ''}#free-trial-form`}
+            to={runMyAddress}
             className="inline-flex items-center rounded-lg bg-emerald-600 hover:bg-emerald-500 px-4 py-2.5 text-sm font-bold text-white"
           >
             Run my address
