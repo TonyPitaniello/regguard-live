@@ -10,6 +10,7 @@ import SendResultsForm, { ResultsSummaryPayload } from './SendResultsForm';
 import CitationBadge, { scheduleDollarShown } from './CitationBadge';
 import { backendUrl } from '../env';
 import { trackStampEvent } from '../lib/trackStampEvent';
+import { metroPermitFeesUrl } from '../metroCatalog';
 import { rememberReferralCode, storedReferralCode, withShareParams } from '../shareLinks';
 import { persistCheckoutSite, persistLastResearchForm, setPendingIcReport } from '../icSiteBind';
 import { classifyFeeKind, feeKindHint } from '../feeKind';
@@ -831,6 +832,7 @@ function buildShareText(analysis: AnalysisData, generatedFor?: string, researchI
   );
   const cov = resolveCoverage(analysis);
   const link = reportShareUrl(analysis, researchId);
+  const cityPage = metroPermitFeesUrl(p?.city, p?.state);
   const stamp = analysis.regguard_stamp;
   const stampGrade = (stamp?.grade || analysis.stamp_grade || '').toUpperCase();
   const display = stampCustomerDisplay(stampGrade);
@@ -897,6 +899,7 @@ function buildShareText(analysis: AnalysisData, generatedFor?: string, researchI
     'No schedule states a contingency percent for this address. Not a sealed bid or official filing.',
     'Next site: open the link, then tap Run my address — 60 seconds, no card.',
     link || 'Open your Reg Guard results to copy the receipt link.',
+    cityPage || null,
   ]
     .filter((line) => line != null)
     .join('\n')

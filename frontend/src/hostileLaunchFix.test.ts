@@ -69,7 +69,7 @@ function read(rel: string) {
 
 {
   const main = read('main.tsx');
-  assert(main.includes('launch-20261210-receipt-link'), 'BUILD bumped for receipt handoff links');
+  assert(main.includes('launch-20261211-share-city'), 'BUILD bumped for the copied receipt city link');
   const orders = read('pages/OrdersPage.tsx');
   assert(
     orders.includes('Estimator / Permit Runner is active on this email.'),
@@ -129,6 +129,14 @@ function read(rel: string) {
   assert(send.includes('metroPermitFeesUrl('), 'estimator text adds the existing city page');
   const sharePage = read('pages/SharedReportPage.tsx');
   assert(sharePage.includes('runMyAddressHref('), 'both Run my address links use the receipt city');
+  const resultsModal = read('components/ResultsViewerModal.tsx');
+  const shareFn = resultsModal.slice(
+    resultsModal.indexOf('function buildShareText'),
+    resultsModal.indexOf('function getRiskColor')
+  );
+  assert(shareFn.includes('metroPermitFeesUrl(p?.city, p?.state)'), 'copied receipt adds the catalog city page');
+  assert(shareFn.includes('cityPage || null'), 'a city without a page adds no line');
+  assert(!shareFn.includes("https://app.regguardagent.com/'"), 'copied receipt does not paste the homepage');
 }
 
 console.log('hostileLaunchFix.test.ts: ok');
