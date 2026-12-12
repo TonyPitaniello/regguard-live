@@ -9,6 +9,9 @@ import { Loader2 } from 'lucide-react';
 import { backendUrl } from '../env';
 import { parseBidDayLines, type BidDayLine } from '../bidDayParse';
 import { getJobsEmail, getOwnerKey, persistSavedJob, readOrdersKey, setJobsEmail } from '../jobsOwner';
+import { metroPermitFeesUrl, runMyAddressHref } from '../metroCatalog';
+
+const APP_ORIGIN = 'https://app.regguardagent.com';
 
 const PAID_CAP = 8;
 
@@ -72,14 +75,38 @@ function readAnalysis(payload: Record<string, unknown>) {
 
 function rowText(line: BidDayLine, row: RowResult): string {
   const place = [line.address, line.city, line.state, line.zip].filter(Boolean).join(', ');
+  const cityPage = metroPermitFeesUrl(line.city, line.state);
   return [
     row.stamp ? `${row.stamp} — ${place}` : place,
     row.risk ? `Top risk: ${row.risk}` : '',
     'No schedule states a contingency percent for this address.',
-    row.share || 'https://app.regguardagent.com',
+    row.share || '',
+    cityPage,
   ]
     .filter(Boolean)
     .join('\n');
+}
+
+function threadRunLine(ready: BidDayLine[]): string {
+  if (!ready.length) return '';
+  const city = (ready[0].city || '').trim();
+  const state = (ready[0].state || '').trim();
+  const same = ready.every(
+    (line) =>
+      (line.city || '').trim().toLowerCase() === city.toLowerCase() &&
+      (line.state || '').trim().toLowerCase() === state.toLowerCase()
+  );
+  if (!same || !city || !state) return '';
+  return `Run my address: ${APP_ORIGIN}${runMyAddressHref(city, state)}`;
+}
+
+function bidDayCheckoutHref(): string {
+  const q = new URLSearchParams({
+    utm_source: 'bidday',
+    utm_medium: 'cta',
+    utm_campaign: 'bid_day',
+  });
+  return `/checkout/partner?${q.toString()}`;
 }
 
 export default function BidDayPage() {
@@ -257,12 +284,13 @@ export default function BidDayPage() {
     const blocks = lines
       .map((line, index) => ({ line, row: rows[index] || EMPTY }))
       .filter((item) => !item.line.error && item.row.status === 'ready')
-      .map((item) => rowText(item.line, item.row));
+      .map((item) => ({ text: rowText(item.line, item.row), line: item.line }));
     if (!blocks.length) {
       setBanner('Screen the list first. The thread is one HOLD or CLEAR per address.');
       return;
     }
-    const body = [...blocks, 'Run your own address: https://app.regguardagent.com'].join('\n\n');
+    const closer = threadRunLine(blocks.map((item) => item.line));
+    const body = [...blocks.map((item) => item.text), closer].filter(Boolean).join('\n\n');
     try {
       await navigator.clipboard.writeText(body);
       setBanner('Thread copied. Paste it where the bid is being discussed.');
@@ -442,8 +470,8 @@ export default function BidDayPage() {
                           Copy
                         </button>
                       ) : row.status === 'held' && desk === 'free' ? (
-                        <Link to="/checkout/partner" className="text-sm font-semibold text-emerald-300 hover:text-emerald-200">
-                          $79
+                        <Link to={bidDayCheckoutHref()} className="text-sm font-semibold text-emerald-300 hover:text-emerald-200">
+                          Estimator ($79/mo)
                         </Link>
                       ) : null}
                     </div>
@@ -457,7 +485,7 @@ export default function BidDayPage() {
         {desk === 'free' && lines.length > 1 ? (
           <p className="mt-4 text-sm text-slate-400">
             The rest of the list stays on{' '}
-            <Link to="/checkout/partner" className="font-semibold text-emerald-300 hover:text-emerald-200">
+            <Link to={bidDayCheckoutHref()} className="font-semibold text-emerald-300 hover:text-emerald-200">
               Estimator / Permit Runner — $79/mo
             </Link>
             . Forwarding a row does not unlock the punch.

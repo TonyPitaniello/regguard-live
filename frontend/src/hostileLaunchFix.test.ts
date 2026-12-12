@@ -69,7 +69,7 @@ function read(rel: string) {
 
 {
   const main = read('main.tsx');
-  assert(main.includes('launch-20261212-thread-handoff'), 'BUILD bumped for the thread handoff');
+  assert(main.includes('launch-20261212-bidday-handoff'), 'BUILD bumped for the bid-day handoff');
   const orders = read('pages/OrdersPage.tsx');
   assert(
     orders.includes('Estimator / Permit Runner is active on this email.'),
@@ -150,6 +150,13 @@ function read(rel: string) {
   );
   assert(wa.includes('cityPage'), 'a long WhatsApp text keeps the city page');
   assert(wa.includes('shareText.split(cityPage)'), 'the city page is not duplicated after the cut');
+  const bidDay = read('pages/BidDayPage.tsx');
+  assert(bidDay.includes('metroPermitFeesUrl(line.city, line.state)'), 'bid-day copy adds the catalog city page');
+  assert(!bidDay.includes("row.share || 'https://app.regguardagent.com'"), 'bid-day copy does not paste the homepage');
+  assert(!bidDay.includes('Run your own address:'), 'bid-day thread does not send the recipient to the homepage');
+  assert(bidDay.includes('threadRunLine('), 'a single-city thread carries Run my address');
+  assert(bidDay.includes('Estimator ($79/mo)'), 'the bid-day purchase link is Estimator');
+  assert(bidDay.includes("utm_campaign: 'bid_day'"), 'the bid-day purchase link names the screen');
 }
 
 console.log('hostileLaunchFix.test.ts: ok');
