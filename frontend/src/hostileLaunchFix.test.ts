@@ -157,6 +157,14 @@ function read(rel: string) {
   assert(bidDay.includes('threadRunLine('), 'a single-city thread carries Run my address');
   assert(bidDay.includes('Estimator ($79/mo)'), 'the bid-day purchase link is Estimator');
   assert(bidDay.includes("utm_campaign: 'bid_day'"), 'the bid-day purchase link names the screen');
+  const llms = readFileSync(join(here, '../public/ai/llms.txt'), 'utf8');
+  assert(llms.includes('https://app.regguardagent.com/dallas-permit-fees'), 'llms.txt names the Dallas page');
+  assert(!llms.includes('Partner'), 'llms.txt does not say Partner');
+  assert(!/site checklist before bid/i.test(llms), 'llms.txt does not carry the checklist sentence');
+  const austin = llms.split('\n').find((line) => line.includes('/austin-permit-fees'));
+  assert(austin && !austin.includes('$'), 'the Austin line states no dollar');
+  const vercel = readFileSync(join(here, '../../vercel.json'), 'utf8');
+  assert(vercel.includes('"/llms.txt"'), 'llms.txt is served at the site root');
 }
 
 console.log('hostileLaunchFix.test.ts: ok');

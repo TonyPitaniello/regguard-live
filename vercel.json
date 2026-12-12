@@ -10,6 +10,7 @@
       "source": "/robots.txt",
       "destination": "https://regguard-api.onrender.com/robots.txt"
     },
+    { "source": "/llms.txt", "destination": "/ai/llms.txt" },
     { "source": "/permit-fees", "destination": "/seo/permit-fees.html" },
     { "source": "/plano-permit-fees", "destination": "/seo/plano-permit-fees.html" },
     { "source": "/dallas-permit-fees", "destination": "/seo/dallas-permit-fees.html" },
@@ -72,7 +73,7 @@
       "destination": "https://regguard-api.onrender.com/share/:id"
     },
     {
-      "source": "/((?!assets/|icons/|social/|sample/|privacy(?:/)?|terms(?:/)?|sms-opt-in(?:/)?|a2p-evidence(?:/)?|signup-without-sms(?:/)?|manifest\\.webmanifest|registerSW\\.js|sw\\.js|workbox-|sitemap\\.xml|robots\\.txt).*)",
+      "source": "/((?!assets/|icons/|social/|sample/|privacy(?:/)?|terms(?:/)?|sms-opt-in(?:/)?|a2p-evidence(?:/)?|signup-without-sms(?:/)?|manifest\\.webmanifest|registerSW\\.js|sw\\.js|workbox-|llms\\.txt|sitemap\\.xml|robots\\.txt).*)",
       "destination": "/index.html"
     }
   ],
