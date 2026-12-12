@@ -19,6 +19,18 @@ def test_city_page_counts_ignore_other_events(tmp_path, monkeypatch):
     assert "email" not in out
 
 
+def test_city_page_view_accepts_catalog_pages(tmp_path, monkeypatch):
+    import product_events
+
+    monkeypatch.setattr(product_events, "_PATH", tmp_path / "events.jsonl")
+    monkeypatch.setattr(product_events, "_supabase_rows_for_event", lambda event, limit=1000: None)
+    track_event("city_page_view", channel="columbus")
+    track_event("city_page_view", channel="Phoenix")
+    out = city_page_counts(hours=24)
+    assert out["by_city"]["columbus"] == 1
+    assert out["by_city"]["phoenix"] == 1
+
+
 def test_city_page_view_rejects_unknown_slug(tmp_path, monkeypatch):
     import product_events
 

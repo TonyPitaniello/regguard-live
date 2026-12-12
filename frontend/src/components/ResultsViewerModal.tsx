@@ -906,6 +906,15 @@ function buildShareText(analysis: AnalysisData, generatedFor?: string, researchI
     .replace(/\n{3,}/g, '\n\n');
 }
 
+function whatsAppShareText(shareText: string, shareLink: string, cityPage: string): string {
+  if (shareText.length <= 1400) return shareText;
+  const body = cityPage ? shareText.split(cityPage).join('') : shareText;
+  const tail = [shareLink ? `Report: ${shareLink}` : '', cityPage].filter(Boolean).join('\n');
+  const room = Math.max(0, 1350 - tail.length);
+  const head = body.slice(0, room).replace(/\nhttps?:\/\/\S*$/, '').trimEnd();
+  return `${head}\n…\n${tail}`;
+}
+
 function getRiskColor(level: string) {
   switch (level.toUpperCase()) {
     case 'CRITICAL':
@@ -2651,8 +2660,8 @@ export default function ResultsViewerModal({
   };
 
   const openWhatsApp = () => {
-    // Keep URL under common mobile limits
-    const text = shareText.length > 1400 ? `${shareText.slice(0, 1350)}\n…\nReport: ${shareLink}` : shareText;
+    const cityPage = metroPermitFeesUrl(view.project_info?.city, view.project_info?.state);
+    const text = whatsAppShareText(shareText, shareLink, cityPage);
     window.open(
       `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`,
       '_blank',

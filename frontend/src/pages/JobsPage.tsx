@@ -7,6 +7,7 @@ import { useNavigate } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { backendUrl } from '../env';
 import { getJobsEmail, getOwnerKey, readOrdersKey, setJobsEmail } from '../jobsOwner';
+import { metroPermitFeesUrl } from '../metroCatalog';
 
 type Job = {
   id: string;
@@ -204,7 +205,8 @@ export default function JobsPage() {
                   onClick={() => {
                     const place = [j.address, j.city, j.state, j.zip].filter(Boolean).join(', ');
                     const stamp = stampLabel(j.last_stamp_grade);
-                    const body = [stamp ? `${stamp} — ${place}` : place, j.share_url || 'https://app.regguardagent.com']
+                    const cityPage = metroPermitFeesUrl(j.city, j.state);
+                    const body = [stamp ? `${stamp} — ${place}` : place, j.share_url || '', cityPage]
                       .filter(Boolean)
                       .join('\n');
                     void navigator.clipboard.writeText(body).then(

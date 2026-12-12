@@ -69,7 +69,7 @@ function read(rel: string) {
 
 {
   const main = read('main.tsx');
-  assert(main.includes('launch-20261211-share-city'), 'BUILD bumped for the copied receipt city link');
+  assert(main.includes('launch-20261212-thread-handoff'), 'BUILD bumped for the thread handoff');
   const orders = read('pages/OrdersPage.tsx');
   assert(
     orders.includes('Estimator / Permit Runner is active on this email.'),
@@ -137,6 +137,19 @@ function read(rel: string) {
   assert(shareFn.includes('metroPermitFeesUrl(p?.city, p?.state)'), 'copied receipt adds the catalog city page');
   assert(shareFn.includes('cityPage || null'), 'a city without a page adds no line');
   assert(!shareFn.includes("https://app.regguardagent.com/'"), 'copied receipt does not paste the homepage');
+  const jobs = read('pages/JobsPage.tsx');
+  assert(jobs.includes('metroPermitFeesUrl(j.city, j.state)'), 'thread copy adds the catalog city page');
+  assert(!jobs.includes("j.share_url || 'https://app.regguardagent.com'"), 'thread copy does not paste the homepage');
+  assert(sharePage.includes('receiptCheckoutHref('), 'Estimator link on the opened receipt carries the receipt campaign');
+  assert(sharePage.includes("utm_source: 'sharepage'"), 'receipt checkout names the share page');
+  assert(sharePage.includes("utm_campaign: 'bid_risk_receipt'"), 'receipt checkout names the receipt');
+  assert(sharePage.includes('Estimator ($79/mo)'), 'the $79 label stays Estimator');
+  const wa = resultsModal.slice(
+    resultsModal.indexOf('function whatsAppShareText'),
+    resultsModal.indexOf('function getRiskColor')
+  );
+  assert(wa.includes('cityPage'), 'a long WhatsApp text keeps the city page');
+  assert(wa.includes('shareText.split(cityPage)'), 'the city page is not duplicated after the cut');
 }
 
 console.log('hostileLaunchFix.test.ts: ok');

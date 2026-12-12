@@ -21,6 +21,17 @@ import { runMyAddressHref } from '../metroCatalog';
 import { classifyFeeKind, feeKindHint } from '../feeKind';
 import { IC_BUNDLE } from '../icDiligenceBundleCopy';
 
+function receiptCheckoutHref(path: string): string {
+  const q = new URLSearchParams({
+    utm_source: 'sharepage',
+    utm_medium: 'cta',
+    utm_campaign: 'bid_risk_receipt',
+  });
+  const ref = storedReferralCode();
+  if (ref) q.set('ref', ref);
+  return `${path}?${q.toString()}`;
+}
+
 function punchPriorityChipClass(priority: string) {
   switch ((priority || '').toUpperCase()) {
     case 'CRITICAL':
@@ -574,7 +585,7 @@ export default function SharedReportPage() {
           {freeShare ? (
             <p className="text-xs text-emerald-100/90">
               <Link
-                to={`/checkout/partner${storedReferralCode() ? `?ref=${encodeURIComponent(storedReferralCode())}` : ''}`}
+                to={receiptCheckoutHref('/checkout/partner')}
                 className="underline font-semibold"
               >
                 Estimator ($79/mo)
@@ -584,7 +595,7 @@ export default function SharedReportPage() {
           ) : shareTier === 'partner' ? (
             <p className="text-xs text-emerald-100/90">
               <Link
-                to={`/checkout/contractor_pro${storedReferralCode() ? `?ref=${encodeURIComponent(storedReferralCode())}` : ''}`}
+                to={receiptCheckoutHref('/checkout/contractor_pro')}
                 className="underline font-semibold"
               >
                 Contractor Pro ($149/mo)
@@ -594,7 +605,7 @@ export default function SharedReportPage() {
           ) : shareTier.startsWith('pro') && analysis.ic_bundle_for_this_site !== false ? (
             <p className="text-xs text-emerald-100/90">
               <Link
-                to={`/checkout/ic_project${storedReferralCode() ? `?ref=${encodeURIComponent(storedReferralCode())}` : ''}`}
+                to={receiptCheckoutHref('/checkout/ic_project')}
                 className="underline font-semibold"
               >
                 IC Diligence Bundle ($1,500)

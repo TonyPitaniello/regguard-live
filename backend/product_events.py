@@ -49,26 +49,14 @@ ALLOWED_EVENTS = frozenset(
     }
 )
 
-# Slugs the public city-page counter will accept. Anything else is dropped.
-CITY_VIEW_CHANNELS = frozenset(
-    {
-        "permit-fees",
-        "dallas",
-        "plano",
-        "fort-worth",
-        "frisco",
-        "arlington",
-        "irving",
-        "garland",
-        "mckinney",
-        "richardson",
-        "carrollton",
-        "austin",
-        "round-rock",
-        "houston",
-        "san-antonio",
-    }
-)
+def city_view_channels() -> frozenset:
+    """Catalog city pages plus the index. A city that has no page is rejected."""
+    from passive_campaign import metro_pages
+
+    slugs = {str(m.get("slug") or "").strip().lower() for m in metro_pages()}
+    slugs.discard("")
+    slugs.add("permit-fees")
+    return frozenset(slugs)
 
 
 def _utcnow() -> datetime:
@@ -94,7 +82,7 @@ def track_event(
     if name not in ALLOWED_EVENTS:
         raise ValueError(f"Unknown event: {name}")
     channel_n = str(channel or "").strip().lower()[:40]
-    if name == "city_page_view" and channel_n not in CITY_VIEW_CHANNELS:
+    if name == "city_page_view" and channel_n not in city_view_channels():
         raise ValueError("Unknown city page")
     row: Dict[str, Any] = {
         "ts": _iso(),
@@ -470,7 +458,7 @@ def city_page_counts(*, hours: int = 168) -> Dict[str, Any]:
         if not ts or ts < cutoff:
             continue
         slug = str(r.get("channel") or "").strip().lower()[:40]
-        if slug not in CITY_VIEW_CHANNELS:
+        if slug not in city_view_channels():
             continue
         counts[slug] = counts.get(slug, 0) + 1
         total += 1
