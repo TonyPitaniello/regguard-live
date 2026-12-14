@@ -118,27 +118,6 @@ const DISCOVERED_SLUGS = [
 
 mkdirSync(seoDir, { recursive: true });
 
-const hubItems = METRO_LANDINGS.map((m) => {
-  const fact = scheduleFact(m);
-  return `<li><a href="/${m.slug}-permit-fees">${esc(m.city)} commercial permit fees</a> — ${esc(fact)}</li>`;
-}).join('\n');
-
-writeFileSync(
-  resolve(seoDir, 'permit-fees.html'),
-  page({
-    title: 'Permit fees by city | Reg Guard',
-    description:
-      'One line per city: the city name, the schedule fact that page states, and the link. A dollar is printed only when the cited schedule states it. Planning aid. Source or Unverified.',
-    canonical: `${host}/permit-fees`,
-    h1: 'Permit fees by city',
-    sentence:
-      'Each line is the schedule fact that city page already states. If the schedule uses valuation or floor area, the page says so and does not state a permit total. Planning aid. Source or Unverified.',
-    cta: 'Run a free site lookup',
-    ctaHref: '/#free-trial-form',
-    extra: `<ul>\n${hubItems}\n</ul>`,
-  })
-);
-
 const OFFICIAL_SOURCE: Record<string, { href: string; name: string }> = {
   dallas: {
     href: 'https://dallascityhall.com/departments/sustainabledevelopment/buildinginspection/DCH%20documents/feesummary_725.pdf',
@@ -161,6 +140,29 @@ const OFFICIAL_SOURCE: Record<string, { href: string; name: string }> = {
     name: 'Columbus 2026 combined development fee schedule',
   },
 };
+
+const hubItems = METRO_LANDINGS.map((m) => {
+  const fact = scheduleFact(m);
+  const source = OFFICIAL_SOURCE[m.slug];
+  const cite = source ? ` <a href="${esc(source.href)}">${esc(source.name)}</a>` : '';
+  return `<li><a href="/${m.slug}-permit-fees">${esc(m.city)} commercial permit fees</a> — ${esc(fact)}${cite}</li>`;
+}).join('\n');
+
+writeFileSync(
+  resolve(seoDir, 'permit-fees.html'),
+  page({
+    title: 'Permit fees by city | Reg Guard',
+    description:
+      'One line per city: the city name, the schedule fact that page states, and the link. A dollar is printed only when the cited schedule states it. Planning aid. Source or Unverified.',
+    canonical: `${host}/permit-fees`,
+    h1: 'Permit fees by city',
+    sentence:
+      'This index links each city page. The city page states the schedule fact. When that page cites an official schedule, this index links that schedule too. If the schedule uses valuation or floor area, the city page says so and does not state a permit total. Planning aid. Source or Unverified.',
+    cta: 'Run a free site lookup',
+    ctaHref: '/#free-trial-form',
+    extra: `<ul>\n${hubItems}\n</ul>`,
+  })
+);
 
 for (const m of METRO_LANDINGS) {
   const fact = scheduleFact(m);
