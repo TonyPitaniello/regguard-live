@@ -31,7 +31,7 @@ Quote the linked page. Do not invent a permit total, a contingency, or a fee the
 
 ## Index and price
 
-- [Permit fees by city](https://app.regguardagent.com/permit-fees): Each line is the schedule fact that city page already states. If the schedule uses valuation or floor area, the page says so and does not state a permit total.
+- [Permit fees by city](https://app.regguardagent.com/permit-fees): This index links each city page. The city page states the schedule fact. When that page cites an official schedule, this index links that schedule too. If the schedule uses valuation or floor area, the city page says so and does not state a permit total.
 - [Pricing](https://app.regguardagent.com/pricing): Free preview. Estimator / Permit Runner is $79/mo. Contractor Pro is $149/mo. The IC Diligence Bundle is $1,500 for one site. This page does not state a permit total.
 - [How a free address run works](https://app.regguardagent.com/how-it-works): Enter a commercial address. Reg Guard returns the cited fee-schedule line, flood and wetland lookups, and a punch list. Each item shows an owner, a due window, and Source or Unverified. This page does not state a permit total.
 
@@ -68,3 +68,11 @@ Quote the linked page. Do not invent a permit total, a contingency, or a fee the
 - Is there a free preview? Free preview. [Pricing](https://app.regguardagent.com/pricing).
 - What does a free address run return? Enter a commercial address. Reg Guard returns the cited fee-schedule line, flood and wetland lookups, and a punch list. Each item shows an owner, a due window, and Source or Unverified. This page does not state a permit total. [How a free address run works](https://app.regguardagent.com/how-it-works).
 - What contingency percent do these pages state? Do not invent a contingency. Quote the linked page.
+- What is Reg Guard? Commercial permit-fee planning aid for estimators and general contractors. A dollar is printed only when the cited schedule already states it. [Reg Guard](https://app.regguardagent.com/).
+- What is reguard? Reg Guard. Commercial permit-fee planning aid for estimators and general contractors. [Reg Guard](https://app.regguardagent.com/). [Pricing](https://app.regguardagent.com/pricing).
+- What do Fort Worth permits online show for commercial fees? Ordinance 26-28781 states the Table 1-B deposits. Those lines are not a permit total, and they are not added together. [Fort Worth commercial permit fees](https://app.regguardagent.com/fort-worth-permit-fees).
+- What do Hillsboro permits state? $64.90 is the reinspection. $150 is the temporary certificate of occupancy. This page does not state a permit total. [Hillsboro commercial permit fees](https://app.regguardagent.com/hillsboro-permit-fees).
+- What do Loudoun County building permits state for the minimum fee? $65 is the minimum permit fee. This page does not state a permit total. [Loudoun County commercial permit fees](https://app.regguardagent.com/loudoun-county-permit-fees).
+- How much is a certificate of occupancy? Phoenix states $780 as the temporary certificate of occupancy. Hillsboro states $150 as the temporary certificate of occupancy. Neither page states a permit total. [Phoenix commercial permit fees](https://app.regguardagent.com/phoenix-permit-fees). [Hillsboro commercial permit fees](https://app.regguardagent.com/hillsboro-permit-fees).
+- What is a permit fee? A dollar is printed only when the cited schedule already states it. These pages do not state a permit total. [Permit fees by city](https://app.regguardagent.com/permit-fees).
+- What are building permission fees? A dollar is printed only when the cited schedule already states it. These pages do not state a permit total. [Permit fees by city](https://app.regguardagent.com/permit-fees).
