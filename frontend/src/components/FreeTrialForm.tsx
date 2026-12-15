@@ -147,6 +147,32 @@ async function fetchEntitlementWithRetry(
   return null;
 }
 
+/** City, state, street, or ZIP handed in from a city page or a receipt. */
+function siteFromLandingUrl(): {
+  address?: string;
+  city?: string;
+  state?: string;
+  zip?: string;
+} | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const q = new URLSearchParams(window.location.search);
+    const city = (q.get('city') || '').trim();
+    const state = (q.get('state') || '').trim();
+    const zip = (q.get('zip') || '').trim();
+    const address = (q.get('address') || '').trim();
+    if (!city && !state && !zip && !address) return null;
+    return {
+      ...(address ? { address } : {}),
+      ...(city ? { city } : {}),
+      ...(state ? { state } : {}),
+      ...(zip ? { zip } : {}),
+    };
+  } catch {
+    return null;
+  }
+}
+
 export default function FreeTrialForm({
   showHero = false,
   defaultProjectType,
@@ -1087,15 +1113,16 @@ export default function FreeTrialForm({
     setAnalysis(null);
     setResearchId(null);
     setResultsOpen(false);
-    setExternalLocation(null);
+    const handed = siteFromLandingUrl();
+    setExternalLocation(handed);
     setFieldsUnlocked(false);
     userEditedContactRef.current = false;
     setFormData((prev) => ({
       ...prev,
-      address: '',
-      city: '',
-      state: '',
-      zip: '',
+      address: handed?.address || '',
+      city: handed?.city || '',
+      state: handed?.state || '',
+      zip: handed?.zip || '',
       email: '',
       phone: '',
       lat: null,
@@ -1184,15 +1211,16 @@ export default function FreeTrialForm({
           /* ignore */
         }
         setUnlockBanner(false);
-        setExternalLocation(null);
+        const handed = siteFromLandingUrl();
+        setExternalLocation(handed);
         setFieldsUnlocked(false);
         setLocationResetKey((k) => k + 1);
         setFormData((prev) => ({
           ...prev,
-          address: '',
-          city: '',
-          state: '',
-          zip: '',
+          address: handed?.address || '',
+          city: handed?.city || '',
+          state: handed?.state || '',
+          zip: handed?.zip || '',
           phone: '',
           lat: null,
           lng: null,

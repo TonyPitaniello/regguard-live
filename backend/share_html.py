@@ -9,7 +9,14 @@ import html as html_lib
 from typing import Any, Dict, Optional
 from urllib.parse import quote
 
-from passive_campaign import APP_HOST, PRIMARY_SKU, HABIT_SKU, app_base_url, with_share_params
+from passive_campaign import (
+    APP_HOST,
+    HABIT_SKU,
+    PRIMARY_SKU,
+    app_base_url,
+    metro_path_for_place,
+    with_share_params,
+)
 
 
 def _esc(v: Any) -> str:
@@ -88,6 +95,13 @@ def render_share_html(
         f"{'&ref=' + quote(ref) if ref else ''}"
     )
     run_url = f"{base}/?{run_qs}#free-trial-form"
+    city_path = metro_path_for_place(city, state)
+    city_page_html = ""
+    if city_path:
+        city_page_html = (
+            f"<p><a href='{_esc(base + city_path)}' style='color:#34d399'>"
+            f"{_esc(city)} commercial permit fees</a></p>"
+        )
     spa_url = with_share_params(f"{base}/r/{research_id}", ref=ref)
     partner = with_share_params(
         f"{base}/checkout/{PRIMARY_SKU}",
@@ -239,6 +253,7 @@ def render_share_html(
     <h1>{_esc(site)}</h1>
     {stamp_line}
     <p class="fine">{_esc(risk_label or 'Pre-bid risk stamp')} · AHJ {_esc(ahj)} · planning aid, not a quote or sealed bid.</p>
+    {city_page_html}
     {preview_note}
     {bid_due_html}
     {band_html}

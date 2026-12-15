@@ -17,7 +17,7 @@ import {
 import { trackStampEvent } from '../lib/trackStampEvent';
 import { SeoHead } from '../SeoHead';
 import { rememberReferralCode, storedReferralCode, withShareParams } from '../shareLinks';
-import { runMyAddressHref } from '../metroCatalog';
+import { metroPermitFeesUrl, runMyAddressHref } from '../metroCatalog';
 import { classifyFeeKind, feeKindHint } from '../feeKind';
 import { IC_BUNDLE } from '../icDiligenceBundleCopy';
 
@@ -301,6 +301,7 @@ export default function SharedReportPage() {
     analysis.project_info?.state,
     storedReferralCode()
   );
+  const cityPage = metroPermitFeesUrl(analysis.project_info?.city, analysis.project_info?.state);
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-slate-950 text-white">
@@ -329,6 +330,11 @@ export default function SharedReportPage() {
           ) : null}
           <h1 className="text-3xl font-black break-words">{street || 'Bid Risk Receipt'}</h1>
           {place ? <p className="text-gray-300">{place}</p> : null}
+          {cityPage ? (
+            <a href={cityPage} className="inline-flex text-sm font-semibold text-emerald-300 underline">
+              {(analysis.project_info?.city || 'City').trim()} commercial permit fees
+            </a>
+          ) : null}
           <p className="text-sm text-gray-400">
             Planning aid for this address — not a quote. A dollar prints only when the cited schedule states it.
           </p>

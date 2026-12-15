@@ -219,13 +219,19 @@ export function LocationPicker({
     externalValues?.lng,
   ]);
 
-  // Parent "New site" / hard refresh — wipe local pin state
+  // Parent "New site" / hard refresh — wipe local pin state.
+  // A city handed in on the URL survives the wipe.
   useEffect(() => {
+    const handedAddress = (externalValues?.address || '').trim();
+    const handedCity = (externalValues?.city || '').trim();
+    const handedState = (externalValues?.state || '').trim();
+    const handedZip = (externalValues?.zip || '').trim();
+    const handed = Boolean(handedAddress || handedCity || handedState || handedZip);
     settledQueryRef.current = '';
-    setAddress('');
-    setCity('');
-    setState('');
-    setZip('');
+    setAddress(handedAddress);
+    setCity(handedCity);
+    setState(handedState);
+    setZip(handedZip);
     setLat(null);
     setLng(null);
     latLngRef.current = null;
@@ -237,6 +243,10 @@ export function LocationPicker({
     setSiteFieldsUnlocked(true);
     destroyMap();
     setMapEpoch((e) => e + 1);
+    if (handed) {
+      autofillPurgeUntilRef.current = 0;
+      return;
+    }
     // Brief autofill purge — cancel immediately if user focuses site OR contact fields.
     // (Chrome often autofills home address when the user types email; wiping then was
     // blanking the jobsite the user had already entered.)

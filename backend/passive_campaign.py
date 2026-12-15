@@ -256,6 +256,21 @@ def metro_pages() -> List[Dict[str, Any]]:
     return out
 
 
+def metro_path_for_place(city: str, state: str) -> str:
+    """Catalog city page for this city and state, or empty when the catalog has no such city."""
+    want_city = (city or "").strip().lower()
+    want_state = (state or "").strip().lower()
+    if not want_city or not want_state:
+        return ""
+    for row in metro_pages():
+        if str(row.get("city") or "").strip().lower() != want_city:
+            continue
+        if str(row.get("state") or "").strip().lower() != want_state:
+            continue
+        return str(row.get("path") or "")
+    return ""
+
+
 def metro_by_slug(slug: str) -> Optional[Dict[str, Any]]:
     want = (slug or "").strip().lower().replace("_", "-")
     want = want.replace("-permit-fees", "")
