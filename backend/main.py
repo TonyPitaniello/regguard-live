@@ -1941,9 +1941,9 @@ async def free_trial(request_body: FreeTrialRequest) -> Dict[str, Any]:
             raise HTTPException(
                 status_code=429,
                 detail=(
-                    f"Free scan limit reached ({usage.get('used')}/{usage.get('limit')} "
-                    f"this month). Upgrade to Estimator / Permit Runner ($79/mo) for more lookups. "
-                    f"No charge for this blocked run. Wait until next month if you want to stay on Free."
+                    f"Free Lookups limit reached ({usage.get('used')}/{usage.get('limit')} "
+                    f"this month). Estimator / Permit Runner is $79/mo for more lookups. "
+                    f"No charge for this blocked run. Wait until next month to stay on Free Lookups."
                 ),
             )
 

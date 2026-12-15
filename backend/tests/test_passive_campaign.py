@@ -133,7 +133,10 @@ def test_drip_copy_has_ctas():
     )
     assert "HOLD" in subj or "HOLD" in html
     assert "does not unlock" in html
+    assert "Free screens the first row" in html
     assert "/r/rid1" in html
+    assert "plano-permit-fees" in html
+    assert "utm_campaign=free_run_d2" in html
     assert "Stop these notes" in html
     assert "/email/opt-out" in html
     assert "Partner" not in html
@@ -147,7 +150,8 @@ def test_drip_copy_has_ctas():
     _, htmlq = drip_email("quota_paywall", {"email": "a@b.com"})
     assert "79" in htmlq
     assert "149" in htmlq
-    assert "1,500" in htmlq
+    assert "1,500 for one site" in htmlq
+    assert "free scans" not in htmlq.lower()
     assert "Estimator" in htmlq
     assert "checkout/" not in htmlq
     assert "Start Estimator" not in htmlq
@@ -159,7 +163,8 @@ def test_live_drip_opens_estimator_checkout(monkeypatch):
     monkeypatch.setenv("STRIPE_SECRET_KEY", "sk_live_example")
     _, html5 = drip_email("free_run_d5", {"email": "a@b.com", "research_id": "rid1"})
     assert "checkout/partner" in html5
-    assert "$79/month" in html5
+    assert "$79/mo" in html5
+    assert "Estimator ($79/mo)" in html5
     assert "a card is not charged" not in html5.lower()
     assert "Partner" not in html5
     _, htmlq = drip_email("quota_paywall", {"email": "a@b.com"})

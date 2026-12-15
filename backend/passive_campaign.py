@@ -271,6 +271,32 @@ def metro_path_for_place(city: str, state: str) -> str:
     return ""
 
 
+def catalog_place(city: str, state: str = "") -> Dict[str, str]:
+    """Catalog city, state, and page path. One city name can fill a missing state. Two matches yield nothing."""
+    want_city = (city or "").strip()
+    want_state = (state or "").strip()
+    if want_city and want_state:
+        path = metro_path_for_place(want_city, want_state)
+        if path:
+            return {"city": want_city, "state": want_state, "path": path}
+        return {"city": "", "state": "", "path": ""}
+    if not want_city:
+        return {"city": "", "state": "", "path": ""}
+    matches = [
+        row
+        for row in metro_pages()
+        if str(row.get("city") or "").strip().lower() == want_city.lower()
+    ]
+    if len(matches) != 1:
+        return {"city": "", "state": "", "path": ""}
+    row = matches[0]
+    return {
+        "city": str(row.get("city") or want_city),
+        "state": str(row.get("state") or ""),
+        "path": str(row.get("path") or ""),
+    }
+
+
 def metro_by_slug(slug: str) -> Optional[Dict[str, Any]]:
     want = (slug or "").strip().lower().replace("_", "-")
     want = want.replace("-permit-fees", "")
@@ -441,6 +467,36 @@ def drip_email(kind: str, payload: Optional[Dict[str, Any]] = None) -> Tuple[str
         },
     )
     place = f"{address}{(' · ' + city) if city else ''}"
+    found = catalog_place(city, str(p.get("state") or ""))
+    city_page_html = ""
+    run_html = """
+    <p style="color:#555;font-size:14px;">
+      Their next site is one tap: Run my address. No card.
+    </p>
+"""
+    if found.get("path") and found.get("state"):
+        page_url = f"{app_base_url()}{found['path']}"
+        city_page_html = (
+            f'<p style="color:#555;font-size:14px;">'
+            f'<a href="{html_lib.escape(page_url)}" style="color:#1d4ed8;">'
+            f'{html_lib.escape(found["city"])} commercial permit fees</a></p>'
+        )
+        run_q = urlencode(
+            {
+                "city": found["city"],
+                "state": found["state"],
+                "utm_source": "email",
+                "utm_medium": "drip",
+                "utm_campaign": kind,
+            }
+        )
+        run_url = f"{app_base_url()}/?{run_q}#free-trial-form"
+        run_html = (
+            f'<p style="color:#555;font-size:14px;">'
+            f'Their next site is one tap: '
+            f'<a href="{html_lib.escape(run_url)}" style="color:#1d4ed8;">Run my address</a>. '
+            f"No card.</p>"
+        )
     # Test key: the paid note returns to the receipt. Live key: it opens Estimator checkout.
     no_charge = share or f"{app_base_url()}/"
     no_charge_label = (
@@ -471,7 +527,6 @@ def drip_email(kind: str, payload: Optional[Dict[str, Any]] = None) -> Tuple[str
     <h1 style="margin:0 0 12px;color:#111;font-size:22px;">{esc(title)}</h1>
     {body}
     <p style="margin-top:28px;font-size:12px;color:#888;">
-      Planning aid only — not a quote, sealed bid, or interconnection study.
       Planning aid. Not a quote, a permit total, or a filing. {SUPPORT_EMAIL}
       {stop_line}
     </p>
@@ -483,16 +538,16 @@ def drip_email(kind: str, payload: Optional[Dict[str, Any]] = None) -> Tuple[str
         body = f"""
     <p style="color:#555;font-size:14px;line-height:1.5;">
       You ran <strong>{esc(place)}</strong>. Send the HOLD. The GC can open it on a phone.
-      The punch the GC can keep stays on Estimator ($79/mo). Forwarding this preview does not unlock it.
+      Free screens the first row. Estimator ($79/mo) screens the list and puts the punch on a Receipt the GC can keep.
+      Forwarding this preview does not unlock it.
     </p>
     <p style="margin:20px 0;">
       <a href="{esc(share)}" style="display:inline-block;background:#059669;color:#fff;padding:12px 20px;border-radius:6px;text-decoration:none;font-weight:600;">
         Open the receipt
       </a>
     </p>
-    <p style="color:#555;font-size:14px;">
-      Their next site is one tap: Run my address. No card.
-    </p>
+    {city_page_html}
+    {run_html}
 """
         return subject, wrap("Send the HOLD", body)
 
@@ -501,11 +556,11 @@ def drip_email(kind: str, payload: Optional[Dict[str, Any]] = None) -> Tuple[str
         if live:
             pitch = (
                 f"<strong>{esc(place)}</strong> is still in your account. "
-                "Estimator / Permit Runner is $79/month. Checkout charges that price for "
+                "Estimator / Permit Runner is $79/mo. Checkout charges that price for "
                 "the punch the GC can keep, and Saved Jobs."
             )
             button_href = pay_url
-            button_label = "Estimator / Permit Runner — $79/month"
+            button_label = "Estimator ($79/mo)"
         else:
             pitch = (
                 f"<strong>{esc(place)}</strong> is still in your account. "
@@ -527,6 +582,7 @@ def drip_email(kind: str, payload: Optional[Dict[str, Any]] = None) -> Tuple[str
     <p style="color:#555;font-size:14px;">
       <a href="{esc(share)}" style="color:#1d4ed8;">Re-open the HOLD</a> if you still need to send it.
     </p>
+    {city_page_html}
 """
         return subject, wrap("The punch the GC can keep stays on Estimator", body)
 
@@ -534,16 +590,16 @@ def drip_email(kind: str, payload: Optional[Dict[str, Any]] = None) -> Tuple[str
         subject = "Free lookups used — Estimator keeps the receipt habit"
         if live:
             pitch = (
-                "This email used this month’s free scans. We did not charge you for the blocked run. "
-                "Estimator / Permit Runner is $79/month at checkout. Contractor Pro is $149/mo, "
-                "and the IC Diligence Bundle is $1,500/site."
+                "This account used this month’s Free Lookups. We did not charge you for the blocked run. "
+                "Estimator / Permit Runner is $79/mo at checkout. Contractor Pro is $149/mo, "
+                "and the IC Diligence Bundle is $1,500 for one site."
             )
             button_href = pay_url
-            button_label = "Estimator / Permit Runner — $79/month"
+            button_label = "Estimator ($79/mo)"
         else:
             pitch = (
-                "This email used this month’s free scans. Estimator / Permit Runner is $79/mo, "
-                "Contractor Pro is $149/mo, and the IC Diligence Bundle is $1,500/site. "
+                "This account used this month’s Free Lookups. Estimator / Permit Runner is $79/mo, "
+                "Contractor Pro is $149/mo, and the IC Diligence Bundle is $1,500 for one site. "
                 "A card is not charged. We did not charge you for the blocked run."
             )
             button_href = no_charge
@@ -558,7 +614,7 @@ def drip_email(kind: str, payload: Optional[Dict[str, Any]] = None) -> Tuple[str
       </a>
     </p>
 """
-        return subject, wrap("Your free scans are used up this month", body)
+        return subject, wrap("This month’s Free Lookups are used", body)
 
     subject = "Your Reg Guard Bid Risk Receipt"
     body = f'<p style="color:#555;font-size:14px;"><a href="{esc(share)}">Open your receipt</a></p>'
