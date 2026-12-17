@@ -118,14 +118,24 @@ const DISCOVERED_SLUGS = [
 
 mkdirSync(seoDir, { recursive: true });
 
+const FIRST_SLICE = ['dallas', 'plano', 'austin', 'round-rock'];
+
 const OFFICIAL_SOURCE: Record<string, { href: string; name: string }> = {
   dallas: {
     href: 'https://dallascityhall.com/departments/sustainabledevelopment/buildinginspection/DCH%20documents/feesummary_725.pdf',
     name: 'Dallas fee summary, effective July 1, 2025',
   },
+  plano: {
+    href: 'https://content.civicplus.com/api/assets/465fd3b7-2f75-4bb6-9044-6a62da9fd3ba',
+    name: 'Plano Ordinance 2025-11-4, effective January 2, 2026',
+  },
   austin: {
     href: 'https://www.austintexas.gov/development-services/fees',
     name: 'Austin Development Services fees',
+  },
+  'round-rock': {
+    href: 'https://www.roundrocktexas.gov/wp-content/uploads/2025/11/pds-fees-summary.pdf',
+    name: 'Round Rock Planning and Development Fees Summary',
   },
   phoenix: {
     href: 'https://www.phoenix.gov/content/dam/phoenix/pddsite/documents/impact-fees/fee-schedule.pdf',
@@ -166,8 +176,8 @@ writeFileSync(
 
 for (const m of METRO_LANDINGS) {
   const fact = scheduleFact(m);
-  const title = `${m.city} commercial permit fees | permit fee schedule ${m.city}`;
-  const description = `Permit fee schedule ${m.city}: ${fact} Planning aid. Source or Unverified.`;
+  const title = `${m.city} commercial permit fee schedule | ${m.city} commercial permit fees`;
+  const description = `${m.city} commercial permit fee schedule. ${fact} Planning aid. Source or Unverified.`;
   const siblings = twoSiblings(m.slug);
   const related = [
     `<li><a href="/permit-fees">Permit fees by city</a></li>`,
@@ -175,8 +185,20 @@ for (const m of METRO_LANDINGS) {
       (s) => `<li><a href="/${s.slug}-permit-fees">${esc(s.city)} commercial permit fees</a></li>`
     ),
   ];
+  if (FIRST_SLICE.includes(m.slug)) {
+    for (const slug of FIRST_SLICE) {
+      if (slug === m.slug) continue;
+      if (related.some((row) => row.includes(`/${slug}-permit-fees`))) continue;
+      const city = METRO_LANDINGS.find((x) => x.slug === slug);
+      if (!city) continue;
+      related.push(
+        `<li><a href="/${city.slug}-permit-fees">${esc(city.city)} commercial permit fees</a></li>`
+      );
+    }
+  }
   if (m.slug === 'dallas' || m.slug === 'plano') {
     for (const slug of DISCOVERED_SLUGS) {
+      if (related.some((row) => row.includes(`/${slug}-permit-fees`))) continue;
       const city = METRO_LANDINGS.find((x) => x.slug === slug);
       if (!city) continue;
       related.push(
@@ -202,7 +224,7 @@ for (const m of METRO_LANDINGS) {
 
 const indexPath = resolve(root, 'index.html');
 let index = readFileSync(indexPath, 'utf8');
-const nav = `<div id="root"><nav id="rg-city-nav"><p>Permit fees by city. Planning aid. Source or Unverified.</p><ul>${METRO_LANDINGS.map((m) => `<li><a href="/${m.slug}-permit-fees">${esc(m.city)}, ${esc(m.state)}</a></li>`).join('')}</ul></nav></div>`;
+const nav = `<div id="root"><nav id="rg-city-nav"><p><a href="/permit-fees">Permit fees by city</a>. Planning aid. Source or Unverified.</p><ul>${METRO_LANDINGS.map((m) => `<li><a href="/${m.slug}-permit-fees">${esc(m.city)}, ${esc(m.state)}</a></li>`).join('')}</ul></nav></div>`;
 if (index.includes('id="rg-city-nav"')) {
   index = index.replace(/<div id="root">[\s\S]*?<\/nav><\/div>/, nav);
 } else {
@@ -210,7 +232,7 @@ if (index.includes('id="rg-city-nav"')) {
 }
 writeFileSync(indexPath, index);
 
-const today = '2026-12-10';
+const today = '2026-12-17';
 const locs = [
   ['/', '1.0'],
   ['/pricing', '0.7'],
