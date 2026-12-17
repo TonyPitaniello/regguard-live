@@ -130,8 +130,8 @@ const OFFICIAL_SOURCE: Record<string, { href: string; name: string }> = {
     name: 'Plano Ordinance 2025-11-4, effective January 2, 2026',
   },
   austin: {
-    href: 'https://www.austintexas.gov/development-services/fees',
-    name: 'Austin Development Services fees',
+    href: 'https://austin.widen.net/s/jwhpzhhrnp/fees_commercial',
+    name: 'Austin commercial building plan review and permit fees, updated October 12, 2026',
   },
   'round-rock': {
     href: 'https://www.roundrocktexas.gov/wp-content/uploads/2025/11/pds-fees-summary.pdf',

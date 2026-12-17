@@ -52,7 +52,7 @@ export const METRO_LANDINGS: MetroLanding[] = [
       'Next step is Estimator ($79/mo) for the Receipt the GC can keep. The $1,500 bundle is for one capital site, not this page',
     ],
     feeNote:
-      'The commercial fee schedule states the bases. It does not state a permit total without an official building area.',
+      'The FY 2026-27 commercial schedule went into effect on October 1, 2026. The commercial building plan review and permit PDF, updated October 12, 2026, states the base fees and the square-foot lines. It does not state a permit total without an official building area. Retrieved December 17, 2026.',
   },
   {
     slug: 'frisco',
