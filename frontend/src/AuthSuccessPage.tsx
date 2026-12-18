@@ -36,7 +36,7 @@ export function AuthSuccessPage() {
         setTimeout(() => {
           navigate('/dashboard', { replace: true });
         }, 2000);
-      } catch (err) {
+      } catch {
         setStatus('error');
         setMessage('Failed to activate your account. Please contact support.');
       }

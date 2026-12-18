@@ -27,7 +27,6 @@ import { ToastContainer } from 'react-toastify';
 import { backendUrl } from './env';
 import { fetchWithTimeout } from './fetchWithTimeout';
 import { downloadActionPlanPdf } from './downloadActionPlanPdf';
-import { ErrorBoundary } from './components/ErrorBoundary';
 
 // ========== Web Speech API Type Declarations ==========
 declare global {
@@ -281,7 +280,7 @@ function pickZipFromPlace(place: google.maps.places.PlaceResult): string {
  */
 function sanitizeActionPlanMarkdown(raw: string): string {
   if (!raw) return '';
-  let text = raw.replace(
+  const text = raw.replace(
     /\n*\*{0,2}\s*context snapshot:?\s*\*{0,2}\s*\n+[^\n]*/gi,
     '',
   );

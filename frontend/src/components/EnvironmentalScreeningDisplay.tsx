@@ -1,10 +1,6 @@
 import React from 'react';
 import {
-  AlertCircle,
-  CheckCircle,
-  AlertTriangle,
   Info,
-  Download,
   Droplet,
   Bird,
   Waves,

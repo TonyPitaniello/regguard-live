@@ -9,7 +9,7 @@ export function reportShareUrl(
   researchId?: string | null
 ): string {
   const rid = String(analysis?.research_id || researchId || '').trim();
-  let share = String(analysis?.share_url || '').trim();
+  const share = String(analysis?.share_url || '').trim();
   if (share.includes('/r/') && !share.endsWith('/r/') && !share.endsWith('/r')) {
     return share;
   }
