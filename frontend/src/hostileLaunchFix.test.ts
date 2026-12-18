@@ -69,7 +69,7 @@ function read(rel: string) {
 
 {
   const main = read('main.tsx');
-    assert(main.includes('launch-20261217-fee-schedule'), 'BUILD bumped for the fee-schedule titles');
+    assert(main.includes('launch-20261218-inbound'), 'BUILD bumped for the inbound publish');
   const orders = read('pages/OrdersPage.tsx');
   assert(
     orders.includes('Estimator / Permit Runner is active on this email.'),

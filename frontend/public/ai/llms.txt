@@ -1,8 +1,12 @@
 # Reg Guard
 
-> Commercial permit-fee planning aid for estimators and general contractors. A dollar below is a figure the cited city schedule already states. These pages do not state a permit total.
-
-Quote the linked page. Do not invent a permit total, a contingency, or a fee the page does not state. Austin states no dollar.
+Reg Guard (RegGuard) is a planning aid from Pitaniello Perkins LLC.
+Host: https://app.regguardagent.com/
+A commercial address run resolves the Authority Having Jurisdiction and returns a cited fee-schedule line, a FEMA flood lookup, a National Wetlands Inventory lookup, and a punch list.
+Every line is Source or Unverified. The stamp is HOLD or CLEAR.
+Free preview. Estimator / Permit Runner is $79/mo. Contractor Pro is $149/mo. The IC Diligence Bundle is $1,500 for one site.
+It is not a quote, a Phase I ESA, an interconnection study, or an AHJ filing. These pages do not state a permit total.
+A dollar below is a figure the cited city schedule already states.
 
 ## City permit fees
 
@@ -22,7 +26,7 @@ Quote the linked page. Do not invent a permit total, a contingency, or a fee the
 - [Carrollton commercial permit fees](https://app.regguardagent.com/carrollton-permit-fees): Permit fee schedule Carrollton: Confirm the comprehensive fee schedule. The Building Inspection fees page says it is not the full schedule. This page does not state a permit total.
 - [Round Rock commercial permit fees](https://app.regguardagent.com/round-rock-permit-fees): Permit fee schedule Round Rock: The permit follows the valuation bracket on the Round Rock Planning & Development Fees Summary. This page does not state a permit total. [Round Rock Planning and Development Fees Summary](https://www.roundrocktexas.gov/wp-content/uploads/2025/11/pds-fees-summary.pdf).
 - [Houston commercial permit fees](https://app.regguardagent.com/houston-permit-fees): Permit fee schedule Houston: City of Houston only. The permit follows the valuation bracket on the 2026 Houston Permitting Center schedule. This page does not state a permit total.
-- [San Antonio commercial permit fees](https://app.regguardagent.com/san-antonio-permit-fees): Permit fee schedule San Antonio: The commercial permit follows the valuation tables in the FY 2027 Development Fee Schedule. This page does not state a permit total. SAWS fees are a separate section.
+- [San Antonio commercial permit fees](https://app.regguardagent.com/san-antonio-permit-fees): The FY 2027 Development Fee Schedule, revised October 2026, prices the commercial permit by valuation bracket. The $0 to $1,000 bracket is $115.00. Higher brackets are formulas. Commercial Certificate of Occupancy - No Construction Fee is $230.00. That line is not the building permit. This page does not state a permit total. SAWS fees are a separate section. [City of San Antonio FY 2027 Development Fee Schedule, revised October 2026](https://docsonline.sanantonio.gov/DSDUploads/CurrentFeeSchedule.pdf).
 - [Mesa commercial permit fees](https://app.regguardagent.com/mesa-permit-fees): Permit fee schedule Mesa: The commercial permit follows the valuation table. $263 and $390 are the stated flat lines. This page does not state a permit total.
 - [Loudoun County commercial permit fees](https://app.regguardagent.com/loudoun-county-permit-fees): Permit fee schedule Loudoun County: The new-building permit stays on the valuation formula. $65 is the minimum permit fee. This page does not state a permit total.
 - [Prince William County commercial permit fees](https://app.regguardagent.com/prince-william-county-permit-fees): Permit fee schedule Prince William County: The permit stays on the per-square-foot row. $368.45 is the stated minimum per structure or tenant space. This page does not state a permit total.
@@ -56,7 +60,7 @@ Quote the linked page. Do not invent a permit total, a contingency, or a fee the
 - What permit total does Carrollton state? This page does not state a permit total. [Carrollton commercial permit fees](https://app.regguardagent.com/carrollton-permit-fees).
 - What permit total does Round Rock state? This page does not state a permit total. [Round Rock commercial permit fees](https://app.regguardagent.com/round-rock-permit-fees).
 - What permit total does Houston state? This page does not state a permit total. [Houston commercial permit fees](https://app.regguardagent.com/houston-permit-fees).
-- What permit total does San Antonio state? This page does not state a permit total. [San Antonio commercial permit fees](https://app.regguardagent.com/san-antonio-permit-fees).
+- What permit total does San Antonio state? This page does not state a permit total. The $0 to $1,000 commercial permit bracket is $115.00. Higher brackets are formulas. [San Antonio commercial permit fees](https://app.regguardagent.com/san-antonio-permit-fees).
 - What are the Mesa flat lines? $263 and $390 are the stated flat lines. This page does not state a permit total. [Mesa commercial permit fees](https://app.regguardagent.com/mesa-permit-fees).
 - What is the Loudoun County minimum permit fee? $65 is the minimum permit fee. This page does not state a permit total. [Loudoun County commercial permit fees](https://app.regguardagent.com/loudoun-county-permit-fees).
 - What is the Prince William County stated minimum? $368.45 is the stated minimum per structure or tenant space. This page does not state a permit total. [Prince William County commercial permit fees](https://app.regguardagent.com/prince-william-county-permit-fees).
@@ -67,7 +71,7 @@ Quote the linked page. Do not invent a permit total, a contingency, or a fee the
 - What does the IC Diligence Bundle cost? The IC Diligence Bundle is $1,500 for one site. [Pricing](https://app.regguardagent.com/pricing).
 - Is there a free preview? Free preview. [Pricing](https://app.regguardagent.com/pricing).
 - What does a free address run return? Enter a commercial address. Reg Guard returns the cited fee-schedule line, flood and wetland lookups, and a punch list. Each item shows an owner, a due window, and Source or Unverified. This page does not state a permit total. [How a free address run works](https://app.regguardagent.com/how-it-works).
-- What contingency percent do these pages state? Do not invent a contingency. Quote the linked page.
+- What contingency percent do these pages state? These pages do not state a contingency percent. [Permit fees by city](https://app.regguardagent.com/permit-fees).
 - What is Reg Guard? Commercial permit-fee planning aid for estimators and general contractors. A dollar is printed only when the cited schedule already states it. [Reg Guard](https://app.regguardagent.com/).
 - What is reguard? Reg Guard. Commercial permit-fee planning aid for estimators and general contractors. [Reg Guard](https://app.regguardagent.com/). [Pricing](https://app.regguardagent.com/pricing).
 - What do Fort Worth permits online show for commercial fees? Ordinance 26-28781 states the Table 1-B deposits. Those lines are not a permit total, and they are not added together. [Fort Worth commercial permit fees](https://app.regguardagent.com/fort-worth-permit-fees).

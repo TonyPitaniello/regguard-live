@@ -59,11 +59,45 @@
     />
     <title>Reg Guard — HOLD or walk before you price the site</title>
     <link rel="canonical" href="https://app.regguardagent.com/" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "name": "Pitaniello Perkins LLC",
+            "url": "https://app.regguardagent.com/",
+            "email": "support@regguardagent.com",
+            "brand": {
+              "@type": "Brand",
+              "name": "Reg Guard",
+              "alternateName": "RegGuard"
+            }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "Reg Guard",
+            "alternateName": "RegGuard",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Web",
+            "url": "https://app.regguardagent.com/",
+            "description": "Pre-bid site diligence for commercial contractors: cited permit fees, flood and wetland lookups, and a punch list. Source or Unverified. Not an AHJ filing.",
+            "provider": { "@type": "Organization", "name": "Pitaniello Perkins LLC" },
+            "offers": [
+              { "@type": "Offer", "name": "Free preview", "price": "0", "priceCurrency": "USD" },
+              { "@type": "Offer", "name": "Estimator / Permit Runner", "price": "79", "priceCurrency": "USD" },
+              { "@type": "Offer", "name": "Contractor Pro", "price": "149", "priceCurrency": "USD" },
+              { "@type": "Offer", "name": "IC Diligence Bundle", "price": "1500", "priceCurrency": "USD" }
+            ]
+          }
+        ]
+      }
+    </script>
     <!-- Cache bust without polluting the address bar; then keep URL clean.
          Do not send reloads of /checkout, /sample, or Stripe return URLs back to home. -->
     <script>
       (function () {
-        var BUILD = 'launch-20261217-fee-schedule';
+        var BUILD = 'launch-20261218-inbound';
         var KEY = 'rg_html_build_v';
         var RELOAD_KEY = 'rg_bust_reload_' + BUILD;
         var VANITY = ['v', 'forceclear', 'rgbuild', 'source', 'repaired'];
@@ -209,7 +243,7 @@
     </script>
   </head>
   <body>
-        <div id="root"><nav id="rg-city-nav"><h1>Reg Guard (RegGuard): bid or walk before you price a commercial site</h1><p><a href="/permit-fees">Permit fees by city</a> · <a href="/how-it-works">How it works</a> · <a href="/sample-report">Sample report</a> · <a href="/pricing">Pricing</a> · <a href="/data-center">Data center diligence</a>. Planning aid. Source or Unverified.</p><ul><li><a href="/plano-permit-fees">Plano, TX</a></li><li><a href="/dallas-permit-fees">Dallas, TX</a></li><li><a href="/austin-permit-fees">Austin, TX</a></li><li><a href="/frisco-permit-fees">Frisco, TX</a></li><li><a href="/fort-worth-permit-fees">Fort Worth, TX</a></li><li><a href="/round-rock-permit-fees">Round Rock, TX</a></li><li><a href="/arlington-permit-fees">Arlington, TX</a></li><li><a href="/irving-permit-fees">Irving, TX</a></li><li><a href="/garland-permit-fees">Garland, TX</a></li><li><a href="/mckinney-permit-fees">McKinney, TX</a></li><li><a href="/richardson-permit-fees">Richardson, TX</a></li><li><a href="/carrollton-permit-fees">Carrollton, TX</a></li><li><a href="/houston-permit-fees">Houston, TX</a></li><li><a href="/san-antonio-permit-fees">San Antonio, TX</a></li><li><a href="/phoenix-permit-fees">Phoenix, AZ</a></li><li><a href="/mesa-permit-fees">Mesa, AZ</a></li><li><a href="/atlanta-permit-fees">Atlanta, GA</a></li><li><a href="/loudoun-county-permit-fees">Loudoun County, VA</a></li><li><a href="/prince-william-county-permit-fees">Prince William County, VA</a></li><li><a href="/new-albany-permit-fees">New Albany, OH</a></li><li><a href="/columbus-permit-fees">Columbus, OH</a></li><li><a href="/hillsboro-permit-fees">Hillsboro, OR</a></li></ul></nav></div>
+        <div id="root"><nav id="rg-city-nav"><h1>Reg Guard (RegGuard): bid or walk before you price a commercial site</h1><p><a href="/permit-fees">Permit fees by city</a> · <a href="/how-it-works">How it works</a> · <a href="/sample-report">Sample report</a> · <a href="/pricing">Pricing</a> · <a href="/data-center">Data center diligence</a>. Planning aid. Source or Unverified. Pre-bid site diligence for commercial contractors: cited permit fees, flood and wetland lookups, and a punch list. Not an AHJ filing.</p><ul><li><a href="/plano-permit-fees">Plano, TX</a></li><li><a href="/dallas-permit-fees">Dallas, TX</a></li><li><a href="/austin-permit-fees">Austin, TX</a></li><li><a href="/frisco-permit-fees">Frisco, TX</a></li><li><a href="/fort-worth-permit-fees">Fort Worth, TX</a></li><li><a href="/round-rock-permit-fees">Round Rock, TX</a></li><li><a href="/arlington-permit-fees">Arlington, TX</a></li><li><a href="/irving-permit-fees">Irving, TX</a></li><li><a href="/garland-permit-fees">Garland, TX</a></li><li><a href="/mckinney-permit-fees">McKinney, TX</a></li><li><a href="/richardson-permit-fees">Richardson, TX</a></li><li><a href="/carrollton-permit-fees">Carrollton, TX</a></li><li><a href="/houston-permit-fees">Houston, TX</a></li><li><a href="/san-antonio-permit-fees">San Antonio, TX</a></li><li><a href="/phoenix-permit-fees">Phoenix, AZ</a></li><li><a href="/mesa-permit-fees">Mesa, AZ</a></li><li><a href="/atlanta-permit-fees">Atlanta, GA</a></li><li><a href="/loudoun-county-permit-fees">Loudoun County, VA</a></li><li><a href="/prince-william-county-permit-fees">Prince William County, VA</a></li><li><a href="/new-albany-permit-fees">New Albany, OH</a></li><li><a href="/columbus-permit-fees">Columbus, OH</a></li><li><a href="/hillsboro-permit-fees">Hillsboro, OR</a></li></ul></nav></div>
     <!-- Crawlable business + legal for A2P / Twilio (no JS required) -->
     <noscript>
       <h1>RegGuard — Pitaniello Perkins LLC</h1>

@@ -179,7 +179,7 @@ COMMERCIAL_BULLETS: Dict[str, List[str]] = {
         "Next step is Estimator ($79/mo). Forwarding this page does not unlock the punch",
     ],
     "san-antonio": [
-        "Commercial plan review and permit fees follow the valuation tables in the FY 2027 Development Fee Schedule, revised October 2026. A 4% technology surcharge and a 4% Development Services surcharge apply unless a line says otherwise. This page does not state a permit total.",
+        "The FY 2027 Development Fee Schedule, revised October 2026, prices the commercial permit by valuation bracket. The $0 to $1,000 bracket is $115.00. Higher brackets are formulas. Unless noted, fees are subject to a 4% Technological Improvement surcharge and a 4% Development Services surcharge. This page does not state a permit total.",
         "Do not use the residential square-foot table on a commercial bid",
         "Next step is Estimator ($79/mo). The $1,500 bundle is for one capital site, not this page",
     ],
