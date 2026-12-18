@@ -1,0 +1,65 @@
+# Weekly public commercial-permit cards for Dallas and Fort Worth.
+# Draft only: never emails, never runs a research request, never invents a contact.
+
+name: Permit lead watch
+
+on:
+  schedule:
+    - cron: "30 14 * * 1" # Mondays 14:30 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Draft permit cards
+        id: watch
+        continue-on-error: true
+        run: |
+          set +e
+          python3 scripts/permit_lead_watch.py
+          code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          exit 0
+
+      - name: Commit the seen set and the draft
+        if: steps.watch.outputs.code == '2' || steps.watch.outputs.code == '0'
+        run: |
+          git add ops/permit-leads-seen.json ops/permit-lead-draft.md ops/permit-lead-summary.json
+          if git diff --cached --quiet; then
+            echo "No permit-lead file changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Record this week's public commercial permit cards."
+          git push origin HEAD
+
+      - name: Open an issue when there are new cards
+        if: steps.watch.outputs.code == '2'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            let body = fs.readFileSync('ops/permit-lead-draft.md', 'utf8');
+            if (body.length > 60000) body = body.slice(0, 60000) + '\n\n_Truncated. Full draft is ops/permit-lead-draft.md._';
+            const title = `Permit lead draft (${new Date().toISOString().slice(0,10)})`;
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title,
+              body: body + '\n\n_Draft only. Do not send email from this issue._'
+            });
+
+      - name: Fail the job when both sources fail
+        if: steps.watch.outputs.code == '1'
+        run: |
+          echo "Both permit sources failed. See the log."
+          exit 1

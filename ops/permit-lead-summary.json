@@ -1,0 +1,262 @@
+{
+  "generated_at": "2026-12-18T09:59:01Z",
+  "window_start": "2026-12-12",
+  "window_end": "2026-12-18",
+  "errors": [],
+  "new_count": 69,
+  "listed_count": 28,
+  "leads": [
+    {
+      "city": "Dallas",
+      "permit": "COM-NEW-26-000405",
+      "permit_type": "Commercial New Construction Permit",
+      "address": "3033 HOOD ST",
+      "zip": "75219",
+      "city_page": "https://app.regguardagent.com/dallas-permit-fees",
+      "has_business_email": false
+    },
+    {
+      "city": "Dallas",
+      "permit": "COM-NEW-26-000404",
+      "permit_type": "Commercial New Construction Permit",
+      "address": "1722 N FITZHUGH AVE",
+      "zip": "75204",
+      "city_page": "https://app.regguardagent.com/dallas-permit-fees",
+      "has_business_email": false
+    },
+    {
+      "city": "Dallas",
+      "permit": "COM-NEW-26-000387",
+      "permit_type": "Commercial New Construction Permit",
+      "address": "4010 MAPLE AVE",
+      "zip": "75219",
+      "city_page": "https://app.regguardagent.com/dallas-permit-fees",
+      "has_business_email": false
+    },
+    {
+      "city": "Dallas",
+      "permit": "COM-NEW-26-000088",
+      "permit_type": "Commercial New Construction Permit",
+      "address": "4849 W ILLINOIS AVE",
+      "zip": "75211",
+      "city_page": "https://app.regguardagent.com/dallas-permit-fees",
+      "has_business_email": false
+    },
+    {
+      "city": "Dallas",
+      "permit": "COM-NEW-26-000403",
+      "permit_type": "Commercial New Construction Permit",
+      "address": "10209 SCYENE RD",
+      "zip": "75227",
+      "city_page": "https://app.regguardagent.com/dallas-permit-fees",
+      "has_business_email": false
+    },
+    {
+      "city": "Dallas",
+      "permit": "COM-NEW-26-000402",
+      "permit_type": "Commercial New Construction Permit",
+      "address": "1490 TERRE COLONY CT",
+      "zip": "75212",
+      "city_page": "https://app.regguardagent.com/dallas-permit-fees",
+      "has_business_email": false
+    },
+    {
+      "city": "Fort Worth",
+      "permit": "PB26-16219",
+      "permit_type": "Commercial Building Permit \u2014 New",
+      "address": "8833 LOWER SONOMA LN",
+      "zip": "76177",
+      "city_page": "https://app.regguardagent.com/fort-worth-permit-fees",
+      "has_business_email": false
+    },
+    {
+      "city": "Fort Worth",
+      "permit": "PB26-16173",
+      "permit_type": "Commercial Building Permit \u2014 New",
+      "address": "6664 RANDOL MILL RD",
+      "zip": "76112",
+      "city_page": "https://app.regguardagent.com/fort-worth-permit-fees",
+      "has_business_email": false
+    },
+    {
+      "city": "Dallas",
+      "permit": "COM-ALT-ADD-26-003008",
+      "permit_type": "Commercial Alteration Addition Permit",
+      "address": "11515 HARRY HINES BLVD",
+      "zip": "75229",
+      "city_page": "https://app.regguardagent.com/dallas-permit-fees",
+      "has_business_email": false
+    },
+    {
+      "city": "Dallas",
+      "permit": "COM-ALT-ADD-26-003002",
+      "permit_type": "Commercial Alteration Addition Permit",
+      "address": "4211 RAWLINS ST",
+      "zip": "75219",
+      "city_page": "https://app.regguardagent.com/dallas-permit-fees",
+      "has_business_email": false
+    },
+    {
+      "city": "Dallas",
+      "permit": "COM-ALT-ADD-26-002994",
+      "permit_type": "Commercial Alteration Addition Permit",
+      "address": "12900 PRESTON RD",
+      "zip": "75240",
+      "city_page": "https://app.regguardagent.com/dallas-permit-fees",
+      "has_business_email": false
+    },
+    {
+      "city": "Dallas",
+      "permit": "COM-ALT-ADD-26-003007",
+      "permit_type": "Commercial Alteration Addition Permit",
+      "address": "1717 N AKARD ST",
+      "zip": "75201",
+      "city_page": "https://app.regguardagent.com/dallas-permit-fees",
+      "has_business_email": false
+    },
+    {
+      "city": "Dallas",
+      "permit": "COM-ALT-ADD-26-002727",
+      "permit_type": "Commercial Alteration Addition Permit",
+      "address": "3500 MAPLE AVE",
+      "zip": "75219",
+      "city_page": "https://app.regguardagent.com/dallas-permit-fees",
+      "has_business_email": false
+    },
+    {
+      "city": "Dallas",
+      "permit": "COM-ALT-ADD-26-003000",
+      "permit_type": "Commercial Alteration Addition Permit",
+      "address": "2124 FARRINGTON ST",
+      "zip": "75207",
+      "city_page": "https://app.regguardagent.com/dallas-permit-fees",
+      "has_business_email": false
+    },
+    {
+      "city": "Dallas",
+      "permit": "COM-ALT-ADD-26-003004",
+      "permit_type": "Commercial Alteration Addition Permit",
+      "address": "8055 FERGUSON RD",
+      "zip": "75228",
+      "city_page": "https://app.regguardagent.com/dallas-permit-fees",
+      "has_business_email": false
+    },
+    {
+      "city": "Dallas",
+      "permit": "COM-ALT-ADD-26-002997",
+      "permit_type": "Commercial Alteration Addition Permit",
+      "address": "1617 HI LINE DR",
+      "zip": "75207",
+      "city_page": "https://app.regguardagent.com/dallas-permit-fees",
+      "has_business_email": false
+    },
+    {
+      "city": "Dallas",
+      "permit": "COM-ALT-ADD-26-003003",
+      "permit_type": "Commercial Alteration Addition Permit",
+      "address": "16740 HILLCREST RD",
+      "zip": "75248",
+      "city_page": "https://app.regguardagent.com/dallas-permit-fees",
+      "has_business_email": false
+    },
+    {
+      "city": "Dallas",
+      "permit": "COM-ALT-ADD-26-002914",
+      "permit_type": "Commercial Alteration Addition Permit",
+      "address": "3500 MAPLE AVE",
+      "zip": "75219",
+      "city_page": "https://app.regguardagent.com/dallas-permit-fees",
+      "has_business_email": false
+    },
+    {
+      "city": "Fort Worth",
+      "permit": "PB26-16242",
+      "permit_type": "Commercial Building Permit \u2014 Remodel",
+      "address": "6101 CAMPUS DR",
+      "zip": "76134",
+      "city_page": "https://app.regguardagent.com/fort-worth-permit-fees",
+      "has_business_email": false
+    },
+    {
+      "city": "Fort Worth",
+      "permit": "PB26-16296",
+      "permit_type": "Commercial Building Permit \u2014 Remodel",
+      "address": "2164 CANTRELL SANSOM RD",
+      "zip": "76131",
+      "city_page": "https://app.regguardagent.com/fort-worth-permit-fees",
+      "has_business_email": false
+    },
+    {
+      "city": "Fort Worth",
+      "permit": "PB26-16273",
+      "permit_type": "Commercial Building Permit \u2014 Remodel",
+      "address": "1815 E LANCASTER AVE",
+      "zip": "76103",
+      "city_page": "https://app.regguardagent.com/fort-worth-permit-fees",
+      "has_business_email": false
+    },
+    {
+      "city": "Fort Worth",
+      "permit": "PB26-16238",
+      "permit_type": "Commercial Building Permit \u2014 Remodel",
+      "address": "4648 SOUTHWEST LOOP 820 FWY",
+      "zip": "76109",
+      "city_page": "https://app.regguardagent.com/fort-worth-permit-fees",
+      "has_business_email": false
+    },
+    {
+      "city": "Fort Worth",
+      "permit": "PB26-16258",
+      "permit_type": "Commercial Building Permit \u2014 Remodel",
+      "address": "9603 RED DIRT RD",
+      "zip": "76036",
+      "city_page": "https://app.regguardagent.com/fort-worth-permit-fees",
+      "has_business_email": false
+    },
+    {
+      "city": "Fort Worth",
+      "permit": "PB26-16224",
+      "permit_type": "Commercial Building Permit \u2014 Remodel",
+      "address": "15860 CHAMPIONSHIP PKWY",
+      "zip": "76177",
+      "city_page": "https://app.regguardagent.com/fort-worth-permit-fees",
+      "has_business_email": false
+    },
+    {
+      "city": "Fort Worth",
+      "permit": "PB26-16229",
+      "permit_type": "Commercial Building Permit \u2014 Remodel",
+      "address": "2401 N MAIN ST",
+      "zip": "76164",
+      "city_page": "https://app.regguardagent.com/fort-worth-permit-fees",
+      "has_business_email": false
+    },
+    {
+      "city": "Fort Worth",
+      "permit": "PB26-16190",
+      "permit_type": "Commercial Building Permit \u2014 Remodel",
+      "address": "4200 SOUTH FWY",
+      "zip": "76115",
+      "city_page": "https://app.regguardagent.com/fort-worth-permit-fees",
+      "has_business_email": false
+    },
+    {
+      "city": "Fort Worth",
+      "permit": "PB26-16170",
+      "permit_type": "Commercial Building Permit \u2014 Remodel",
+      "address": "1501 WESTPARK VIEW DR",
+      "zip": "76108",
+      "city_page": "https://app.regguardagent.com/fort-worth-permit-fees",
+      "has_business_email": false
+    },
+    {
+      "city": "Fort Worth",
+      "permit": "PB26-16195",
+      "permit_type": "Commercial Building Permit \u2014 Remodel",
+      "address": "601 BLUE HAZE DR",
+      "zip": "76108",
+      "city_page": "https://app.regguardagent.com/fort-worth-permit-fees",
+      "has_business_email": false
+    }
+  ]
+}

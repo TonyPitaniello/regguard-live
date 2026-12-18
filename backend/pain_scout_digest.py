@@ -58,6 +58,18 @@ def _iso() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def _permit_lead_summary() -> Dict[str, Any]:
+    """Latest weekly permit-lead cards, written by scripts/permit_lead_watch.py."""
+    path = _BACKEND.parent / "ops" / "permit-lead-summary.json"
+    if not path.is_file():
+        return {}
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+    return payload if isinstance(payload, dict) else {}
+
+
 def _recent_gotcha_notes(limit: int = 25) -> List[Dict[str, Any]]:
     out: List[Dict[str, Any]] = []
     path = _BACKEND / "gotcha_credits.jsonl"
@@ -143,6 +155,12 @@ def build_weekly_digest(*, hours: int = 168, persist: bool = True) -> Dict[str, 
     if not actions:
         actions.append("Keep measuring; freeze net-new surfaces until share→pay rates move.")
 
+    permit_leads = _permit_lead_summary()
+    if permit_leads.get("listed_count"):
+        actions.append(
+            "Review ops/permit-lead-draft.md. Cards are public filings, not receipts, and nothing is emailed from that file."
+        )
+
     digest: Dict[str, Any] = {
         "generated_at": _iso(),
         "window_hours": hours,
@@ -174,6 +192,7 @@ def build_weekly_digest(*, hours: int = 168, persist: bool = True) -> Dict[str, 
         ],
         "community_gotcha_samples": _recent_gotcha_notes(15),
         "market_pain_themes": MARKET_PAIN_THEMES,
+        "permit_leads": permit_leads,
         "recommended_actions": actions,
         "blank_reminder": (
             "AI research and premortems are hypotheses. This digest only matters if "
