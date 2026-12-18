@@ -19,6 +19,50 @@ function esc(value: string): string {
     .replace(/"/g, '&quot;');
 }
 
+/** Bing flags descriptions over 160 characters. Cut at a sentence, never mid-word. */
+function metaDescription(text: string, fallback: string): string {
+  const clean = text.replace(/\s+/g, ' ').trim();
+  if (clean.length <= 160) return clean;
+  let out = '';
+  for (const s of clean.split(/(?<=\.)\s+/)) {
+    const next = out ? `${out} ${s}` : s;
+    if (next.length > 160) break;
+    out = next;
+  }
+  return out.length >= 70 ? out : fallback;
+}
+
+const FOOTER_LINKS: [string, string][] = [
+  ['/permit-fees', 'Permit fees by city'],
+  ['/how-it-works', 'How it works'],
+  ['/sample-report', 'Sample report'],
+  ['/pricing', 'Pricing'],
+  ['/methodology', 'Methodology'],
+  ['/data-center', 'Data center diligence'],
+  ['/guarantee', 'Refund cases'],
+  ['/affiliate', 'Share links'],
+  ['/terms', 'Terms'],
+  ['/privacy', 'Privacy'],
+];
+
+const FOOTER = `<!--rg-footer--><nav aria-label="Reg Guard pages"><p>${FOOTER_LINKS.map(
+  ([href, label]) => `<a href="${href}">${esc(label)}</a>`
+).join(' · ')}</p><p>Reg Guard (RegGuard) is a planning aid from Pitaniello Perkins LLC. Every line is labeled Source or Unverified. Not a quote, a filing, or legal advice.</p></nav><!--/rg-footer-->`;
+
+function breadcrumbs(items: [string, string][]): string {
+  const ld = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map(([name, path], i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name,
+      item: `${host}${path}`,
+    })),
+  };
+  return `<script type="application/ld+json">${JSON.stringify(ld)}</script>`;
+}
+
 function page(opts: {
   title: string;
   description: string;
@@ -29,6 +73,7 @@ function page(opts: {
   ctaHref: string;
   extra?: string;
   source?: { href: string; name: string };
+  head?: string;
 }): string {
   const source = opts.source
     ? ` <a href="${esc(opts.source.href)}">${esc(opts.source.name)}</a>`
@@ -41,6 +86,7 @@ function page(opts: {
   <title>${esc(opts.title)}</title>
   <meta name="description" content="${esc(opts.description)}" />
   <link rel="canonical" href="${esc(opts.canonical)}" />
+  ${opts.head || ''}
   <style>
     body { margin: 0; font-family: Georgia, "Times New Roman", serif; background: #0f172a; color: #e5e7eb; }
     main { max-width: 40rem; margin: 0 auto; padding: 1.25rem 1rem 2rem; }
@@ -50,6 +96,8 @@ function page(opts: {
     a { color: #6ee7b7; }
     ul { padding-left: 1.1rem; }
     li { margin: 0.45rem 0; }
+    h2 { font-size: 1.2rem; margin: 1.5rem 0 0.5rem; }
+    nav { margin-top: 2rem; font-size: 0.95rem; color: #94a3b8; }
   </style>
 </head>
 <body>
@@ -58,6 +106,7 @@ function page(opts: {
     <p>${esc(opts.sentence)}${source}</p>
     <p><a class="cta" href="${esc(opts.ctaHref)}">${esc(opts.cta)}</a></p>
     ${opts.extra || ''}
+    ${FOOTER}
   </main>
 </body>
 </html>
@@ -149,35 +198,115 @@ const OFFICIAL_SOURCE: Record<string, { href: string; name: string }> = {
     href: 'https://www.columbus.gov/files/sharedassets/city/v/13/building-and-zoning/fee-schedule/2026-combined-development-related-fee-schedule.pdf',
     name: 'Columbus 2026 combined development fee schedule',
   },
+  frisco: {
+    href: 'https://www.friscotexas.gov/DocumentCenter/View/864/Permit-Fee-Schedule-PDF',
+    name: 'City of Frisco permit fee schedule, effective October 1, 2026',
+  },
+  irving: {
+    href: 'https://irvingtx.gov/gov-rates-fees',
+    name: 'City of Irving rates and fees, Building Inspection fees',
+  },
+  richardson: {
+    href: 'https://library.municode.com/tx/richardson/codes/code_of_ordinances?nodeId=PTIICOOR_APXBMAFESC',
+    name: 'Richardson Code of Ordinances, Appendix B Master Fee Schedule',
+  },
 };
 
-const hubItems = METRO_LANDINGS.map((m) => {
-  const fact = scheduleFact(m);
-  const source = OFFICIAL_SOURCE[m.slug];
-  const cite = source ? ` <a href="${esc(source.href)}">${esc(source.name)}</a>` : '';
-  return `<li><a href="/${m.slug}-permit-fees">${esc(m.city)} commercial permit fees</a> — ${esc(fact)}${cite}</li>`;
+/** Lines read from the OFFICIAL_SOURCE document for that city. Each dollar is printed on that document. */
+const SCHEDULE_LINES: Record<string, string[]> = {
+  frisco: [
+    'Commercial building permit: 80% of the Table 1-A valuation fee.',
+    'Non-refundable application fee: $300.',
+    'Commercial reinspection: $75. That line is not the permit total.',
+  ],
+  irving: [
+    'Commercial building permit: $0.45 per square foot of the area of work, $1,200 minimum.',
+    'Plan review is additional: 25% of the permit fee, plus $3 per unit for multifamily and mixed use with residential.',
+    'Shell building: 50% of the commercial permit fee. Interior finish, repair, or remodel: 80%.',
+  ],
+  richardson: [
+    'New finished building, 0 to 2,500 sq. ft.: $1,200 minimum. 2,501 to 10,000 sq. ft.: $200 plus $0.40 per sq. ft.',
+    'Commercial additions, alterations, repairs, and remodels: 1% of market value, $225 minimum.',
+    'Re-inspection: $50.',
+  ],
+};
+
+const STATE_NAME: Record<string, string> = {
+  TX: 'Texas',
+  AZ: 'Arizona',
+  GA: 'Georgia',
+  VA: 'Virginia',
+  OH: 'Ohio',
+  OR: 'Oregon',
+};
+
+function stateName(code: string): string {
+  return STATE_NAME[code] || code;
+}
+
+const FEMA_MSC = 'https://msc.fema.gov/portal/home';
+const NWI_MAPPER = 'https://www.fws.gov/program/national-wetlands-inventory/wetlands-mapper';
+
+function checklist(city: string): string {
+  return `<h2>Before you price a site in ${esc(city)}</h2>
+<ol>
+<li>Confirm the parcel is inside ${esc(city)}, not the county or a neighboring city. The Authority Having Jurisdiction sets the fee schedule.</li>
+<li>Find the basis the schedule uses (valuation, floor area, or a flat line) and the number you will enter for it.</li>
+<li>Read plan review and trade inspections as their own lines. Many schedules bill them on top of the building permit.</li>
+<li>Check the flood zone for the parcel on the <a href="${FEMA_MSC}">FEMA Flood Map Service Center</a>.</li>
+<li>Check mapped wetlands on the <a href="${NWI_MAPPER}">USFWS National Wetlands Inventory mapper</a>.</li>
+<li>Ask the city and the utility whether impact, water, or wastewater fees are a separate line.</li>
+</ol>`;
+}
+
+function lookupBlurb(city: string): string {
+  return `<h2>What a free ${esc(city)} lookup returns</h2>
+<p>Enter a commercial address in ${esc(city)}. The free preview returns a bid-or-walk stamp, one permit sequence, and Source or Unverified on every line. No card. Estimator / Permit Runner ($79/mo) adds the forwardable Bid Risk Receipt, the full punch list with an owner and a due window on each item, and Saved Jobs. See <a href="/how-it-works">how it works</a>, the <a href="/sample-report">sample report</a>, and <a href="/pricing">pricing</a>.</p>`;
+}
+
+const STATES = [...new Set(METRO_LANDINGS.map((m) => m.state))];
+
+const hubSections = STATES.map((st) => {
+  const items = METRO_LANDINGS.filter((m) => m.state === st)
+    .map((m) => {
+      const fact = scheduleFact(m);
+      const source = OFFICIAL_SOURCE[m.slug];
+      const cite = source ? ` <a href="${esc(source.href)}">${esc(source.name)}</a>` : '';
+      return `<li><a href="/${m.slug}-permit-fees">${esc(m.city)} commercial permit fees</a> — ${esc(fact)}${cite}</li>`;
+    })
+    .join('\n');
+  return `<h2>${esc(stateName(st))}</h2>\n<ul>\n${items}\n</ul>`;
 }).join('\n');
 
 writeFileSync(
   resolve(seoDir, 'permit-fees.html'),
   page({
-    title: 'Permit fees by city | Reg Guard',
+    title: 'Commercial permit fees by city | Reg Guard',
     description:
-      'One line per city: the city name, the schedule fact that page states, and the link. A dollar is printed only when the cited schedule states it. Planning aid. Source or Unverified.',
+      'Commercial permit fee schedules by city in Texas, Arizona, Georgia, Virginia, Ohio, and Oregon, each linked to the official schedule. Source or Unverified.',
     canonical: `${host}/permit-fees`,
-    h1: 'Permit fees by city',
+    h1: 'Commercial permit fees by city',
     sentence:
       'This index links each city page. The city page states the schedule fact. When that page cites an official schedule, this index links that schedule too. If the schedule uses valuation or floor area, the city page says so and does not state a permit total. Planning aid. Source or Unverified.',
     cta: 'Run a free site lookup',
     ctaHref: '/#free-trial-form',
-    extra: `<ul>\n${hubItems}\n</ul>`,
+    head: breadcrumbs([
+      ['Reg Guard', '/'],
+      ['Permit fees by city', '/permit-fees'],
+    ]),
+    extra: `<h2>How to read a city line</h2>
+<p>Most commercial schedules price the building permit from project valuation or floor area. A dollar on this page is a flat line the schedule itself prints, such as a minimum, an application fee, or a reinspection. It is never a permit total. Open the city page for the checklist, then confirm the line on the official schedule before bid or filing.</p>
+${hubSections}`,
   })
 );
 
 for (const m of METRO_LANDINGS) {
   const fact = scheduleFact(m);
   const title = `${m.city} commercial permit fee schedule | ${m.city} commercial permit fees`;
-  const description = `${m.city} commercial permit fee schedule. ${fact} Planning aid. Source or Unverified.`;
+  const description = metaDescription(
+    `${m.city} commercial permit fee schedule. ${fact} Planning aid. Source or Unverified.`,
+    `${m.city} commercial permit fee schedule: the cited line, what it does not state, and what to confirm before bid. Planning aid. Source or Unverified.`
+  );
   const siblings = twoSiblings(m.slug);
   const related = [
     `<li><a href="/permit-fees">Permit fees by city</a></li>`,
@@ -185,6 +314,13 @@ for (const m of METRO_LANDINGS) {
       (s) => `<li><a href="/${s.slug}-permit-fees">${esc(s.city)} commercial permit fees</a></li>`
     ),
   ];
+  for (const city of METRO_LANDINGS) {
+    if (city.state !== m.state || city.slug === m.slug) continue;
+    if (related.some((row) => row.includes(`/${city.slug}-permit-fees`))) continue;
+    related.push(
+      `<li><a href="/${city.slug}-permit-fees">${esc(city.city)} commercial permit fees</a></li>`
+    );
+  }
   if (FIRST_SLICE.includes(m.slug)) {
     for (const slug of FIRST_SLICE) {
       if (slug === m.slug) continue;
@@ -216,15 +352,53 @@ for (const m of METRO_LANDINGS) {
       sentence: `Permit fee schedule ${m.city}: ${fact} Planning aid. Source or Unverified. Not a quote or a filing.`,
       cta: `Run a free ${m.city} site lookup`,
       ctaHref: `/?city=${encodeURIComponent(m.city)}&state=${encodeURIComponent(m.state)}&utm_source=seo&utm_medium=organic&utm_campaign=metro_${m.slug}#free-trial-form`,
-      extra: `<ul>\n${related.join('\n')}\n</ul>`,
+      head: breadcrumbs([
+        ['Reg Guard', '/'],
+        ['Permit fees by city', '/permit-fees'],
+        [`${m.city} commercial permit fees`, `/${m.slug}-permit-fees`],
+      ]),
+      extra: [
+        SCHEDULE_LINES[m.slug]
+          ? `<h2>What the ${esc(m.city)} schedule states</h2>\n<ul>\n${SCHEDULE_LINES[m.slug]
+              .map((line) => `<li>${esc(line)} Source.</li>`)
+              .join('\n')}\n</ul>`
+          : '',
+        checklist(m.city),
+        lookupBlurb(m.city),
+        `<h2>More ${esc(stateName(m.state))} city pages</h2>\n<ul>\n${related.join('\n')}\n</ul>`,
+      ]
+        .filter(Boolean)
+        .join('\n'),
       source: OFFICIAL_SOURCE[m.slug],
     })
   );
 }
 
+/** Hand-written pages keep their copy; the shared footer links every crawlable page. */
+const HAND_PAGES = [
+  'pricing',
+  'how-it-works',
+  'sample-report',
+  'methodology',
+  'guarantee',
+  'affiliate',
+  'data-center',
+  'install',
+];
+for (const slug of HAND_PAGES) {
+  const file = resolve(seoDir, `${slug}.html`);
+  let html = readFileSync(file, 'utf8');
+  if (html.includes('<!--rg-footer-->')) {
+    html = html.replace(/<!--rg-footer-->[\s\S]*?<!--\/rg-footer-->/, FOOTER);
+  } else {
+    html = html.replace('</main>', `  ${FOOTER}\n  </main>`);
+  }
+  writeFileSync(file, html);
+}
+
 const indexPath = resolve(root, 'index.html');
 let index = readFileSync(indexPath, 'utf8');
-const nav = `<div id="root"><nav id="rg-city-nav"><p><a href="/permit-fees">Permit fees by city</a>. Planning aid. Source or Unverified.</p><ul>${METRO_LANDINGS.map((m) => `<li><a href="/${m.slug}-permit-fees">${esc(m.city)}, ${esc(m.state)}</a></li>`).join('')}</ul></nav></div>`;
+const nav = `<div id="root"><nav id="rg-city-nav"><h1>Reg Guard (RegGuard): bid or walk before you price a commercial site</h1><p><a href="/permit-fees">Permit fees by city</a> · <a href="/how-it-works">How it works</a> · <a href="/sample-report">Sample report</a> · <a href="/pricing">Pricing</a> · <a href="/data-center">Data center diligence</a>. Planning aid. Source or Unverified.</p><ul>${METRO_LANDINGS.map((m) => `<li><a href="/${m.slug}-permit-fees">${esc(m.city)}, ${esc(m.state)}</a></li>`).join('')}</ul></nav></div>`;
 if (index.includes('id="rg-city-nav"')) {
   index = index.replace(/<div id="root">[\s\S]*?<\/nav><\/div>/, nav);
 } else {
@@ -232,7 +406,7 @@ if (index.includes('id="rg-city-nav"')) {
 }
 writeFileSync(indexPath, index);
 
-const today = '2026-12-17';
+const today = '2026-12-18';
 const locs = [
   ['/', '1.0'],
   ['/pricing', '0.7'],
