@@ -61,6 +61,9 @@ def urls_from_paths(paths: list[str]) -> list[str]:
         if s.endswith("frontend/public/terms/index.html"):
             out.append(f"{BASE}/terms")
             continue
+        if s.endswith("frontend/public/ai/llms.txt"):
+            out.append(f"{BASE}/llms.txt")
+            continue
         if KEY_RE.match(name):
             # Key rotated: notify core coverage set once.
             out.extend(
@@ -139,6 +142,7 @@ def main() -> None:
             or norm.endswith("frontend/public/sitemap.xml")
             or norm.endswith("frontend/public/privacy/index.html")
             or norm.endswith("frontend/public/terms/index.html")
+            or norm.endswith("frontend/public/ai/llms.txt")
             or KEY_RE.match(Path(norm).name or "")
         ):
             interesting.append(p)

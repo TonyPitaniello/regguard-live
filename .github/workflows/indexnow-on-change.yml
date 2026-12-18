@@ -1,4 +1,4 @@
-# Notify IndexNow only when SEO city HTML, sitemap, or the IndexNow key file changes.
+# Notify IndexNow only when SEO HTML, llms.txt, the sitemap, or the IndexNow key file changes.
 # Does not spam unchanged URLs.
 
 name: IndexNow on change
@@ -8,6 +8,7 @@ on:
     branches: [main]
     paths:
       - "frontend/public/seo/**"
+      - "frontend/public/ai/llms.txt"
       - "frontend/public/sitemap.xml"
       - "frontend/public/*.txt"
       - "scripts/indexnow_notify.py"
