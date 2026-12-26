@@ -69,7 +69,7 @@ function read(rel: string) {
 
 {
   const main = read('main.tsx');
-    assert(main.includes('launch-20261226-pricing-dallas'), 'BUILD bumped for pricing buttons and Dallas fees');
+    assert(main.includes('launch-20261226-seo-geo'), 'BUILD bumped for search and answer-engine citation');
   const orders = read('pages/OrdersPage.tsx');
   assert(
     orders.includes('Estimator / Permit Runner is active on this email.'),
@@ -177,7 +177,17 @@ function read(rel: string) {
   assert(dallasPage.includes('Dallas AHJ'), 'Dallas page answers the AHJ search');
   assert(dallasPage.includes('Table A-III'), 'Dallas page quotes the new commercial construction table');
   assert(dallasPage.includes('Valuation from $0 to $2,000 is $75'), 'Dallas page prints the stated $0 to $2,000 commercial line');
+  assert(dallasPage.includes('valuation × 0.0095 + $100'), 'Dallas page quotes the stated Table A-III formula');
+  assert(dallasPage.includes('How much does a commercial permit cost in Dallas?'), 'Dallas page answers the fee question');
   assert(dallasPage.includes('does not state a permit total'), 'Dallas page still refuses a permit total');
+  assert(llms.includes('How much does a commercial permit cost in Dallas?'), 'llms.txt answers the Dallas fee question');
+  assert(llms.includes('$0.046 per sq. ft.'), 'llms.txt quotes the stated Dallas plan-review line');
+  const robots = readFileSync(join(here, '../public/robots.txt'), 'utf8');
+  assert(robots.includes('GPTBot'), 'robots.txt names GPTBot');
+  assert(robots.includes('llms.txt'), 'robots.txt points at the citation file');
+  const home = readFileSync(join(here, '../index.html'), 'utf8');
+  assert(home.includes('HOLD, CAUTION, or CLEAR before you price the site'), 'homepage noscript leads with the product stamp');
+  assert(home.includes('launch-20261226-seo-geo'), 'homepage BUILD matches the citation ship');
   const vercel = readFileSync(join(here, '../../vercel.json'), 'utf8');
   assert(vercel.includes('"/llms.txt"'), 'llms.txt is served at the site root');
 }

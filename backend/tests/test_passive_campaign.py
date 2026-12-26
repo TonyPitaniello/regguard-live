@@ -71,6 +71,8 @@ def test_metros_cover_city_packs():
     robots = robots_txt()
     assert "Sitemap:" in robots
     assert "Disallow: /admin" in robots
+    assert "GPTBot" in robots
+    assert "llms.txt" in robots
     from pathlib import Path
 
     public = Path(__file__).resolve().parents[2] / "frontend" / "public" / "sitemap.xml"

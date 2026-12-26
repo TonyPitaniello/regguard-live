@@ -97,6 +97,7 @@ function page(opts: {
     ul { padding-left: 1.1rem; }
     li { margin: 0.45rem 0; }
     h2 { font-size: 1.2rem; margin: 1.5rem 0 0.5rem; }
+    h3 { font-size: 1.05rem; margin: 1rem 0 0.35rem; }
     nav { margin-top: 2rem; font-size: 0.95rem; color: #94a3b8; }
   </style>
 </head>
@@ -244,11 +245,30 @@ const OFFICIAL_SOURCE: Record<string, { href: string; name: string }> = {
 const SCHEDULE_LINES: Record<string, string[]> = {
   dallas: [
     'Table A-III, new commercial construction, valuation $0 to $2,000: $75.',
-    'Higher Table A-III brackets are formulas. They are not a permit total.',
+    'Table A-III, $2,000 to $25,000: valuation × 0.0095 + $100.',
+    'Table A-III, $25,001 to $60,000: valuation × 0.0075 + $100.',
+    'Table A-III, $60,001 to $200,000: valuation × 0.027665 + $350.',
+    'Table A-III, $200,001 to $900,000: valuation × 0.006325 + $400.',
+    'Table A-III, $900,001 to $1,500,000: valuation × 0.003895 + $500.',
+    'Table A-III, $1,500,001 to $2,500,000: valuation × 0.003862 + $700.',
+    'Table A-III, $2,500,001 to $5,000,000: valuation × 0.003630 + $850.',
+    'Table A-III, $5,000,000 to $10,000,000: valuation × 0.005095 + $1,100.',
+    'Table A-III, $10,000,000 or more: valuation × 0.002527 + $1,300.',
+    'Table A-III minimum inspection: 1 trade $125; 9 or more trades $1,125.',
     'Commercial plan review: $0.046 per sq. ft. or $577, whichever is greater.',
     'Additional inspection service fee: $125 per trade inspection.',
     'Commercial alterations or repairs minimum: $175.',
     'Permit fee technology: $15 per document submitted.',
+    'Those lines are not a permit total, and they are not added together.',
+  ],
+  'fort-worth': [
+    'Table 1-B permit application fee, excluding signs: $33.08.',
+    'Table 1-B technology fee: $16.87.',
+    'Table 1-B plan review deposit, circulation required: $291.00. No circulation: $113.00. Those deposits are not a permit total.',
+    'Table 1-C-1, use groups A, B, E, H, I, and M, new construction or addition, 0 to 30 sq. ft.: $102.00.',
+    'Higher Table 1-C-1 brackets are formulas. They are not a permit total.',
+    'Reinspection fee: $66.15.',
+    'Those lines are not a permit total, and they are not added together.',
   ],
   frisco: [
     'Commercial building permit: 80% of the Table 1-A valuation fee.',
@@ -332,9 +352,27 @@ function cityFaq(m: (typeof METRO_LANDINGS)[number], fact: string): string {
           text: `${ahj} is the Authority Having Jurisdiction when the parcel is inside ${m.city}. Confirm the parcel is not in the county or a neighboring city before you price the bid.`,
         },
       },
+      {
+        '@type': 'Question',
+        name: `How much does a commercial permit cost in ${m.city}?`,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: /permit total/i.test(fact) ? fact : `${fact} This page does not state a permit total.`,
+        },
+      },
     ],
   };
   return `<script type="application/ld+json">${JSON.stringify(ld)}</script>`;
+}
+
+function visibleFaq(m: (typeof METRO_LANDINGS)[number], fact: string): string {
+  return `<h2>Questions estimators ask</h2>
+<h3>How much does a commercial permit cost in ${esc(m.city)}?</h3>
+<p>${esc(/permit total/i.test(fact) ? fact : `${fact} This page does not state a permit total.`)}</p>
+<h3>What does the ${esc(m.city)} commercial permit fee schedule state?</h3>
+<p>${esc(fact)}</p>
+<h3>Which AHJ owns a commercial site in ${esc(m.city)}?</h3>
+<p>${esc(ahjName(m))} is the Authority Having Jurisdiction when the parcel is inside ${esc(m.city)}. Confirm the parcel is not in the county or a neighboring city before you price the bid.</p>`;
 }
 
 const STATES = [...new Set(METRO_LANDINGS.map((m) => m.state))];
@@ -438,6 +476,7 @@ for (const m of METRO_LANDINGS) {
               .join('\n')}\n</ul>`
           : '',
         checklist(m.city),
+        visibleFaq(m, fact),
         lookupBlurb(m.city),
         `<h2>More ${esc(stateName(m.state))} city pages</h2>\n<ul>\n${related.join('\n')}\n</ul>`,
       ]
@@ -472,7 +511,7 @@ for (const slug of HAND_PAGES) {
 
 const indexPath = resolve(root, 'index.html');
 let index = readFileSync(indexPath, 'utf8');
-const nav = `<div id="root"><nav id="rg-city-nav"><h1>Reg Guard (RegGuard): bid or walk before you price a commercial site</h1><p><a href="/permit-fees">Permit fees by city</a> · <a href="/how-it-works">How it works</a> · <a href="/sample-report">Sample report</a> · <a href="/pricing">Pricing</a> · <a href="/data-center">Data center diligence</a>. Planning aid. Source or Unverified.</p><ul>${METRO_LANDINGS.map((m) => `<li><a href="/${m.slug}-permit-fees">${esc(m.city)}, ${esc(m.state)}</a></li>`).join('')}</ul></nav></div>`;
+const nav = `<div id="root"><nav id="rg-city-nav"><h1>Reg Guard (RegGuard): HOLD, CAUTION, or CLEAR before you price a commercial site</h1><p>Enter a commercial address. Reg Guard returns the cited fee-schedule line, flood and wetland lookups, and a punch list. Every line is Source or Unverified. Planning aid. Not a quote or a filing.</p><p>Dallas commercial permit fees: the July 1, 2025 Permit Fee Schedule prices new commercial construction from Table A-III. Valuation from $0 to $2,000 is $75. Higher brackets are formulas. This page does not state a permit total. <a href="/dallas-permit-fees">Dallas commercial permit fees</a>.</p><p><a href="/permit-fees">Permit fees by city</a> · <a href="/how-it-works">How it works</a> · <a href="/sample-report">Sample report</a> · <a href="/pricing">Pricing</a> · <a href="/data-center">Data center diligence</a> · <a href="/llms.txt">Citation file</a>.</p><ul>${METRO_LANDINGS.map((m) => `<li><a href="/${m.slug}-permit-fees">${esc(m.city)}, ${esc(m.state)}</a></li>`).join('')}</ul></nav></div>`;
 if (index.includes('id="rg-city-nav"')) {
   index = index.replace(/<div id="root">[\s\S]*?<\/nav><\/div>/, nav);
 } else {

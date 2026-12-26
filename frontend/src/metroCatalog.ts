@@ -66,7 +66,8 @@ export const METRO_LANDINGS: MetroLanding[] = [
       'Do not copy a Plano fee line onto a Frisco bid',
       'Forward the receipt. Sharing the free page does not unlock the punch',
     ],
-    feeNote: 'Confirm the bracket on the City of Frisco consolidated fee schedule before bid or filing.',
+    feeNote:
+      'Commercial building permit: 80% of the Table 1-A valuation fee. Non-refundable application fee: $300. Commercial reinspection: $75. That line is not the permit total.',
   },
   {
     slug: 'fort-worth',
@@ -79,7 +80,8 @@ export const METRO_LANDINGS: MetroLanding[] = [
       'Source or Unverified on every line',
       'Forward the receipt to your GC — planning aid, not a quote',
     ],
-    feeNote: 'Ordinance 26-28781 states the Table 1-B deposits. Those lines are not a permit total, and they are not added together.',
+    feeNote:
+      'Ordinance 26-28781 Table 1-B states the $33.08 permit application fee and the $16.87 technology fee. Table 1-C-1 states $102.00 for 0 to 30 sq. ft. in use groups A, B, E, H, I, and M. Those lines are not a permit total, and they are not added together.',
   },
   {
     slug: 'round-rock',
@@ -118,7 +120,8 @@ export const METRO_LANDINGS: MetroLanding[] = [
       'Do not copy a Dallas or Plano fee line onto an Irving bid',
       'Forward the receipt. Sharing the free page does not unlock the punch',
     ],
-    feeNote: 'Confirm the square footage and plan-review line on the City of Irving rates page before filing.',
+    feeNote:
+      'Commercial building permit: $0.45 per square foot of the area of work, $1,200 minimum. Plan review is additional: 25% of the permit fee, plus $3 per unit for multifamily and mixed use with residential.',
   },
   {
     slug: 'garland',
@@ -157,7 +160,8 @@ export const METRO_LANDINGS: MetroLanding[] = [
       'Source or Unverified on every line',
       'Forward the receipt to the GC. The punch the GC can keep stays on Estimator',
     ],
-    feeNote: 'Open the permit fee schedule PDF on the Richardson Building Inspection forms page before bid or filing.',
+    feeNote:
+      'New finished building, 0 to 2,500 sq. ft.: $1,200 minimum. 2,501 to 10,000 sq. ft.: $200 plus $0.40 per sq. ft. Commercial additions, alterations, repairs, and remodels: 1% of market value, $225 minimum. Re-inspection: $50.',
   },
   {
     slug: 'carrollton',
