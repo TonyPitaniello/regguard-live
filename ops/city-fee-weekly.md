@@ -19,7 +19,7 @@ Rotation, two cities a week: Dallas, Plano, Austin, Round Rock, Fort Worth, Fris
 
 ## Official URLs
 
-- Dallas: https://dallascityhall.com/departments/sustainabledevelopment/buildinginspection/DCH%20documents/feesummary_725.pdf
+- Dallas: https://dallascityhall.com/departments/sustainabledevelopment/buildinginspection/DCH%20documents/DSDFees%20%281%29.pdf
 - Plano: https://content.civicplus.com/api/assets/465fd3b7-2f75-4bb6-9044-6a62da9fd3ba
 - Austin portal: https://www.austintexas.gov/development-services/fees
 - Austin commercial schedule: https://austin.widen.net/s/jwhpzhhrnp/fees_commercial

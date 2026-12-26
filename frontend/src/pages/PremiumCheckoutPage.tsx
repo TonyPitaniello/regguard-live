@@ -103,10 +103,13 @@ export default function PremiumCheckoutPage() {
     fetch(backendUrl('/health'))
       .then((res) => res.json())
       .then((data) => {
-        if (!cancelled) setCardCheckout(data?.card_checkout === 'live' ? 'live' : 'test');
+        if (cancelled) return;
+        if (data?.card_checkout === 'live') setCardCheckout('live');
+        else if (data?.card_checkout === 'test') setCardCheckout('test');
+        else setCardCheckout('unknown');
       })
       .catch(() => {
-        if (!cancelled) setCardCheckout('test');
+        if (!cancelled) setCardCheckout('unknown');
       });
     return () => {
       cancelled = true;
@@ -390,10 +393,12 @@ function PaymentForm({
       .then((res) => res.json())
       .then((data) => {
         if (cancelled) return;
-        setCardCheckout(data?.card_checkout === 'live' ? 'live' : 'test');
+        if (data?.card_checkout === 'live') setCardCheckout('live');
+        else if (data?.card_checkout === 'test') setCardCheckout('test');
+        else setCardCheckout('unknown');
       })
       .catch(() => {
-        if (!cancelled) setCardCheckout('test');
+        if (!cancelled) setCardCheckout('unknown');
       });
     return () => {
       cancelled = true;
@@ -489,15 +494,21 @@ function PaymentForm({
       }
       // Test key: open only Stripe's own test checkout so a fake card can be entered.
       // A non-test URL while the key is test would be a real charge, so it stays closed.
-      if (cardCheckout !== 'live') {
+      if (cardCheckout === 'test') {
         if (!stripeHost || !testSession) {
           throw new Error(
             'This page only opens a Stripe test card while checkout is in test mode. A real card is not charged.'
           );
         }
-      } else if (!stripeHost || testSession) {
+      } else if (cardCheckout === 'live') {
+        if (!stripeHost || testSession) {
+          throw new Error(
+            'Checkout did not return a live Stripe session. Email support@regguardagent.com.'
+          );
+        }
+      } else if (!stripeHost) {
         throw new Error(
-          'Checkout did not return a live Stripe session. Email support@regguardagent.com.'
+          'Checkout did not return a Stripe session. Email support@regguardagent.com.'
         );
       }
       window.location.href = url;
@@ -513,7 +524,15 @@ function PaymentForm({
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       <div className="rounded-lg border border-amber-500/40 bg-amber-500/10 p-4 text-sm text-amber-50">
-        {cardCheckout === 'live' ? (
+        {cardCheckout === 'test' ? (
+          <>
+            <p className="font-bold">Stripe test card</p>
+            <p className="mt-1 text-amber-100/90">
+              This opens Stripe’s test checkout for {tierPrice}. Use card 4242 4242 4242 4242, any
+              future expiry, any CVC, and any ZIP. A real card is not charged.
+            </p>
+          </>
+        ) : cardCheckout === 'live' ? (
           <>
             <p className="font-bold">Checkout charges {tierPrice}</p>
             <p className="mt-1 text-amber-100/90">
@@ -522,10 +541,9 @@ function PaymentForm({
           </>
         ) : (
           <>
-            <p className="font-bold">Stripe test card</p>
+            <p className="font-bold">Checkout charges {tierPrice}</p>
             <p className="mt-1 text-amber-100/90">
-              This opens Stripe’s test checkout for {tierPrice}. Use card 4242 4242 4242 4242, any
-              future expiry, any CVC, and any ZIP. A real card is not charged.
+              Continuing opens Stripe for {tierPrice}. Reg Guard does not store the card.
             </p>
           </>
         )}
@@ -596,22 +614,22 @@ function PaymentForm({
       )}
 
       <div className="bg-slate-800/50 border border-purple-500/10 rounded-lg p-4 text-sm text-gray-400">
-        {cardCheckout === 'live'
-          ? `Reg Guard does not collect or store card numbers. Continuing opens Stripe for ${tierPrice}. By continuing you agree to our Terms of Service.`
-          : `Reg Guard does not collect or store card numbers. Continuing opens Stripe’s test checkout for ${tierPrice}. Use 4242 4242 4242 4242. A real card is not charged.`}
+        {cardCheckout === 'test'
+          ? `Reg Guard does not collect or store card numbers. Continuing opens Stripe’s test checkout for ${tierPrice}. Use 4242 4242 4242 4242. A real card is not charged.`
+          : `Reg Guard does not collect or store card numbers. Continuing opens Stripe for ${tierPrice}. By continuing you agree to our Terms of Service.`}
       </div>
 
       <button
         type="submit"
-        disabled={loading || cardCheckout === 'unknown'}
+        disabled={loading}
         className="w-full px-6 py-4 bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white font-bold text-lg rounded-lg transition disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
       >
         {loading && <Loader className="w-5 h-5 animate-spin" />}
-        {loading || cardCheckout === 'unknown'
-          ? 'Checking checkout…'
-          : cardCheckout === 'live'
-            ? `Continue to checkout — ${tierPrice}`
-            : `Continue with a test card — ${tierPrice}`}
+        {loading
+          ? 'Opening checkout…'
+          : cardCheckout === 'test'
+            ? `Continue with a test card — ${tierPrice}`
+            : `Continue to checkout — ${tierPrice}`}
       </button>
     </form>
   );

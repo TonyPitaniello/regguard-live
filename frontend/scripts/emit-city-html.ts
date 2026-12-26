@@ -171,8 +171,8 @@ const FIRST_SLICE = ['dallas', 'plano', 'austin', 'round-rock'];
 
 const OFFICIAL_SOURCE: Record<string, { href: string; name: string }> = {
   dallas: {
-    href: 'https://dallascityhall.com/departments/sustainabledevelopment/buildinginspection/DCH%20documents/feesummary_725.pdf',
-    name: 'Dallas fee summary, effective July 1, 2025',
+    href: 'https://dallascityhall.com/departments/sustainabledevelopment/buildinginspection/DCH%20documents/DSDFees%20%281%29.pdf',
+    name: 'Dallas Permit Fee Schedule, effective July 1, 2025',
   },
   plano: {
     href: 'https://content.civicplus.com/api/assets/465fd3b7-2f75-4bb6-9044-6a62da9fd3ba',
@@ -210,10 +210,46 @@ const OFFICIAL_SOURCE: Record<string, { href: string; name: string }> = {
     href: 'https://library.municode.com/tx/richardson/codes/code_of_ordinances?nodeId=PTIICOOR_APXBMAFESC',
     name: 'Richardson Code of Ordinances, Appendix B Master Fee Schedule',
   },
+  'fort-worth': {
+    href: 'https://www.fortworthtexas.gov/files/assets/public/v/11/development-services/documents/resources-applications-forms-videos/f/fee-schedule-oct-2026.pdf',
+    name: 'Fort Worth fee schedule, effective Oct 1, 2026',
+  },
+  'san-antonio': {
+    href: 'https://docsonline.sanantonio.gov/DSDUploads/CurrentFeeSchedule.pdf',
+    name: 'City of San Antonio FY 2027 Development Fee Schedule, revised October 2026',
+  },
+  mesa: {
+    href: 'https://www.mesaaz.gov/files/assets/public/v/7/government/omb/fees-charges/development-services-fees.pdf',
+    name: 'Mesa development services fees',
+  },
+  hillsboro: {
+    href: 'https://www.hillsboro-oregon.gov/home/showpublisheddocument/30163/638378997346170000',
+    name: 'Hillsboro fee schedule',
+  },
+  'loudoun-county': {
+    href: 'https://www.loudoun.gov/DocumentCenter/View/170206/Fee-Schedule_2022-Update',
+    name: 'Loudoun County fee schedule',
+  },
+  'prince-william-county': {
+    href: 'https://www.pwcva.gov/assets/2021-04/12288.pdf',
+    name: 'Prince William County fee schedule',
+  },
+  'new-albany': {
+    href: 'https://newalbanyohio.org/wp-content/uploads/2026/10/Commercial-Fees-Schedule.pdf',
+    name: 'New Albany commercial fees schedule',
+  },
 };
 
 /** Lines read from the OFFICIAL_SOURCE document for that city. Each dollar is printed on that document. */
 const SCHEDULE_LINES: Record<string, string[]> = {
+  dallas: [
+    'Table A-III, new commercial construction, valuation $0 to $2,000: $75.',
+    'Higher Table A-III brackets are formulas. They are not a permit total.',
+    'Commercial plan review: $0.046 per sq. ft. or $577, whichever is greater.',
+    'Additional inspection service fee: $125 per trade inspection.',
+    'Commercial alterations or repairs minimum: $175.',
+    'Permit fee technology: $15 per document submitted.',
+  ],
   frisco: [
     'Commercial building permit: 80% of the Table 1-A valuation fee.',
     'Non-refundable application fee: $300.',
@@ -260,8 +296,45 @@ function checklist(city: string): string {
 }
 
 function lookupBlurb(city: string): string {
-  return `<h2>What a free ${esc(city)} lookup returns</h2>
-<p>Enter a commercial address in ${esc(city)}. The free preview returns a bid-or-walk stamp, one permit sequence, and Source or Unverified on every line. No card. Estimator / Permit Runner ($79/mo) adds the forwardable Bid Risk Receipt, the full punch list with an owner and a due window on each item, and Saved Jobs. See <a href="/how-it-works">how it works</a>, the <a href="/sample-report">sample report</a>, and <a href="/pricing">pricing</a>.</p>`;
+  return `<h2>Estimator next step</h2>
+<p>Run the free address lookup for a live bid in ${esc(city)}. The free preview returns HOLD, CAUTION, or CLEAR, one permit sequence, and Source or Unverified on every line. No card. Estimator / Permit Runner ($79/mo) adds the forwardable Bid Risk Receipt the GC can keep, the unlocked punch list, and Saved Jobs. See <a href="/how-it-works">how it works</a>, the <a href="/sample-report">sample report</a>, and <a href="/pricing">pricing</a>.</p>`;
+}
+
+function ahjName(m: (typeof METRO_LANDINGS)[number]): string {
+  if (/county/i.test(m.city)) return m.city;
+  return `City of ${m.city}`;
+}
+
+function cityFaq(m: (typeof METRO_LANDINGS)[number], fact: string): string {
+  const ahj = ahjName(m);
+  const ld = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: `What does the ${m.city} commercial permit fee schedule state?`,
+        acceptedAnswer: { '@type': 'Answer', text: fact },
+      },
+      {
+        '@type': 'Question',
+        name: `What is the ${m.city} building permit checklist for a contractor?`,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: `Confirm the parcel is inside ${m.city}, read the official fee schedule, check flood and wetlands, and ask whether impact or utility fees are a separate line. Then run the free address lookup for a live bid. This page does not state a permit total.`,
+        },
+      },
+      {
+        '@type': 'Question',
+        name: `Which AHJ owns a commercial site in ${m.city}?`,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: `${ahj} is the Authority Having Jurisdiction when the parcel is inside ${m.city}. Confirm the parcel is not in the county or a neighboring city before you price the bid.`,
+        },
+      },
+    ],
+  };
+  return `<script type="application/ld+json">${JSON.stringify(ld)}</script>`;
 }
 
 const STATES = [...new Set(METRO_LANDINGS.map((m) => m.state))];
@@ -350,14 +423,15 @@ for (const m of METRO_LANDINGS) {
       canonical: `${host}/${m.slug}-permit-fees`,
       h1: `${m.city} commercial permit fees`,
       sentence: `Permit fee schedule ${m.city}: ${fact} Planning aid. Source or Unverified. Not a quote or a filing.`,
-      cta: `Run a free ${m.city} site lookup`,
-      ctaHref: `/?city=${encodeURIComponent(m.city)}&state=${encodeURIComponent(m.state)}&utm_source=seo&utm_medium=organic&utm_campaign=metro_${m.slug}#free-trial-form`,
-      head: breadcrumbs([
+      cta: `Run the free address lookup for a live ${m.city} bid`,
+      ctaHref: `/?city=${encodeURIComponent(m.city)}&state=${encodeURIComponent(m.state)}&utm_source=seo&utm_medium=organic&utm_campaign=metro_${m.slug}&utm_content=city_seo#free-trial-form`,
+      head: `${breadcrumbs([
         ['Reg Guard', '/'],
         ['Permit fees by city', '/permit-fees'],
         [`${m.city} commercial permit fees`, `/${m.slug}-permit-fees`],
-      ]),
+      ])}\n  ${cityFaq(m, fact)}`,
       extra: [
+        `<h2>${esc(m.city)} AHJ</h2>\n<p>${esc(ahjName(m))} is the Authority Having Jurisdiction when the parcel is inside ${esc(m.city)}. Confirm the parcel is not in the county or a neighboring city. The fee schedule, the permit sequence, and the inspections follow that AHJ.</p>`,
         SCHEDULE_LINES[m.slug]
           ? `<h2>What the ${esc(m.city)} schedule states</h2>\n<ul>\n${SCHEDULE_LINES[m.slug]
               .map((line) => `<li>${esc(line)} Source.</li>`)
@@ -406,7 +480,7 @@ if (index.includes('id="rg-city-nav"')) {
 }
 writeFileSync(indexPath, index);
 
-const today = '2026-12-18';
+const today = '2026-12-26';
 const locs = [
   ['/', '1.0'],
   ['/pricing', '0.7'],

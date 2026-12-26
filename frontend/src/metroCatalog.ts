@@ -35,10 +35,11 @@ export const METRO_LANDINGS: MetroLanding[] = [
     headline: 'Bid-day CYA for Dallas commercial / industrial bids',
     bullets: [
       'DallasNow record type is Commercial New Construction or an alteration.',
-      'The July 1, 2025 fee summary states $175 and $125. It does not state a new-construction permit total.',
+      'The July 1, 2025 Permit Fee Schedule prices new commercial construction from Table A-III. Valuation from $0 to $2,000 is $75. Higher brackets are formulas.',
       'Forward the receipt. The punch the GC can keep stays on Estimator ($79/mo). No schedule states a contingency percent for this address.',
     ],
-    feeNote: 'The July 1, 2025 fee summary states $175 and $125. It does not state a new-construction permit total.',
+    feeNote:
+      'The July 1, 2025 Permit Fee Schedule prices new commercial construction from Table A-III. Valuation from $0 to $2,000 is $75. Higher brackets are formulas. This page does not state a permit total.',
   },
   {
     slug: 'austin',

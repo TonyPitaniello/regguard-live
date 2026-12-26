@@ -85,10 +85,13 @@ export default function PricingPage() {
     fetch(backendUrl('/health'))
       .then((res) => res.json())
       .then((data) => {
-        if (!cancelled) setCardCheckout(data?.card_checkout === 'live' ? 'live' : 'test');
+        if (cancelled) return;
+        if (data?.card_checkout === 'live') setCardCheckout('live');
+        else if (data?.card_checkout === 'test') setCardCheckout('test');
+        else setCardCheckout('unknown');
       })
       .catch(() => {
-        if (!cancelled) setCardCheckout('test');
+        if (!cancelled) setCardCheckout('unknown');
       });
     return () => {
       cancelled = true;
@@ -137,17 +140,18 @@ export default function PricingPage() {
 
       <section className="px-4 pt-6 pb-4 sm:px-6 sm:py-16 lg:px-8">
         <div className="max-w-4xl mx-auto text-center">
-          <h1 className="text-3xl sm:text-5xl font-black text-white mb-3 sm:mb-6">Plans that match how you bid</h1>
+          <h1 className="text-3xl sm:text-5xl font-black text-white mb-3 sm:mb-6">Why $79 beats another free lookup</h1>
           <p className="sm:hidden text-base text-gray-300">
-            Free Lookups, then Estimator / Permit Runner ($79/mo) or Contractor Pro ($149/mo). The IC Diligence Bundle is $1,500 when the ZIP is for one site.
+            Free is the first look. Estimator / Permit Runner ($79/mo) is the Receipt the GC can keep, the unlocked punch list, and Saved Jobs.
           </p>
           <p className="hidden sm:block text-xl text-gray-300">
-            Free Bid Risk Receipt preview → Estimator / Permit Runner or Contractor Pro for bid-week
-            habit →{' '}
-            <span className="text-emerald-200 font-semibold">{IC_BUNDLE.productName}</span> for
-            counsel-ready site packages. Strongest coverage: Dallas / Plano / Austin / Fort Worth / San Antonio / Phoenix / Mesa / Atlanta / Loudoun County / Prince William County / New Albany / Columbus / Hillsboro.
-            Fourteen city pages are live. A permit total is not printed when the schedule uses
-            valuation or floor area.
+            A commercial estimator can finish a free lookup and still have nothing the GC can keep.
+            Estimator / Permit Runner ($79/mo) unlocks the punch, puts Source or Unverified on a
+            forwardable Bid Risk Receipt, and saves the job for the next invite. Contractor Pro
+            ($149/mo) is the bid-week desk. The{' '}
+            <span className="text-emerald-200 font-semibold">{IC_BUNDLE.productName}</span> is $1,500
+            for one counsel-ready site. Strongest coverage: Dallas / Plano / Austin / Fort Worth / Houston / San Antonio / Phoenix / Mesa / Atlanta / Loudoun County / Prince William County / New Albany / Columbus / Hillsboro.
+            A permit total is not printed when the schedule uses valuation or floor area.
           </p>
         </div>
       </section>
@@ -201,9 +205,9 @@ export default function PricingPage() {
             ))}
           </div>
           <p className="max-w-3xl mx-auto mt-8 text-center text-sm text-amber-100">
-            {cardCheckout === 'live'
-              ? 'Checkout charges the price on the card. Free Lookups still runs with no card.'
-              : 'Card checkout is in Stripe test mode. Each paid plan opens Stripe’s test card (4242 4242 4242 4242). A real card is not charged.'}
+            {cardCheckout === 'test'
+              ? 'Card checkout is in Stripe test mode. Each paid plan opens Stripe’s test card (4242 4242 4242 4242). A real card is not charged.'
+              : 'Checkout charges the price on the card. Free Lookups still runs with no card.'}
           </p>
         </div>
       </section>
@@ -274,11 +278,12 @@ export default function PricingPage() {
       <section className="px-4 py-12 sm:px-6 lg:px-8 border-t border-purple-500/10">
         <div className="max-w-3xl mx-auto">
           <h3 className="text-xl font-bold text-white mb-2 text-center">
-            SAMPLE — same Fort Worth DC-adjacent site at every tier
+            SAMPLE — labeled large-load site, not a commercial bid
           </h3>
           <p className="text-gray-400 text-sm mb-6 text-center">
             9999 Chapin School Road, Fort Worth, TX 76126 (labeled SAMPLE). Live Fort Worth AHJ
-            cites. Tap View to open — Forward and Download are inside the viewer.
+            cites. A commercial address you enter uses the same Receipt format. Tap View to open —
+            Forward and Download are inside the viewer.
           </p>
           <SampleReportBlock compact />
         </div>
@@ -291,7 +296,7 @@ export default function PricingPage() {
               Due diligence aid — independent verification required
             </h3>
             <p className="text-gray-300">
-              Citeable pre-bid diligence for DFW–Austin commercial–industrial and DC-adjacent work.
+              Citeable pre-bid diligence for commercial estimators, permit runners, and precon desks.
               Every line is Source or Unverified. This is a planning aid — not a quote, sealed bid,
               Phase I ESA, interconnection study, or AHJ filing. No 0–100 score, feeder MW, queue
               position, or permit total when the city uses a valuation or floor-area table. Questions:{' '}

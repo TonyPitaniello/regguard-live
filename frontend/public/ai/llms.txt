@@ -3,14 +3,14 @@
 Reg Guard (RegGuard) is a planning aid from Pitaniello Perkins LLC.
 Host: https://app.regguardagent.com/
 A commercial address run resolves the Authority Having Jurisdiction and returns a cited fee-schedule line, a FEMA flood lookup, a National Wetlands Inventory lookup, and a punch list.
-Every line is Source or Unverified. The stamp is HOLD or CLEAR.
+Every line is Source or Unverified. The stamp is HOLD, CAUTION, or CLEAR.
 Free preview. Estimator / Permit Runner is $79/mo. Contractor Pro is $149/mo. The IC Diligence Bundle is $1,500 for one site.
 It is not a quote, a Phase I ESA, an interconnection study, or an AHJ filing. These pages do not state a permit total.
 A dollar below is a figure the cited city schedule already states.
 
 ## City permit fees
 
-- [Dallas commercial permit fees](https://app.regguardagent.com/dallas-permit-fees): Permit fee schedule Dallas: The July 1, 2025 fee summary states $175 and $125. It does not state a new-construction permit total. [Dallas fee summary, effective July 1, 2025](https://dallascityhall.com/departments/sustainabledevelopment/buildinginspection/DCH%20documents/feesummary_725.pdf).
+- [Dallas commercial permit fees](https://app.regguardagent.com/dallas-permit-fees): Permit fee schedule Dallas: The July 1, 2025 Permit Fee Schedule prices new commercial construction from Table A-III. Valuation from $0 to $2,000 is $75. Higher brackets are formulas. This page does not state a permit total. [Dallas Permit Fee Schedule, effective July 1, 2025](https://dallascityhall.com/departments/sustainabledevelopment/buildinginspection/DCH%20documents/DSDFees%20%281%29.pdf).
 - [Austin commercial permit fees](https://app.regguardagent.com/austin-permit-fees): Permit fee schedule Austin: Confirm the Austin commercial fee schedule before bid or filing. The FY 2026-27 commercial schedule went into effect on October 1, 2026. The commercial building plan review and permit PDF, updated October 12, 2026, states the base fees and the square-foot lines. It does not state a permit total without an official building area. Retrieved December 17, 2026. [Austin commercial building plan review and permit fees, updated October 12, 2026](https://austin.widen.net/s/jwhpzhhrnp/fees_commercial).
 - [Phoenix commercial permit fees](https://app.regguardagent.com/phoenix-permit-fees): Permit fee schedule Phoenix: The building permit follows Table A. $195 is the re-inspection. $780 is the temporary certificate of occupancy. This page does not state a permit total. [Phoenix PDD fee schedule, Ordinance G-7465, effective January 20, 2026](https://www.phoenix.gov/content/dam/phoenix/pddsite/documents/impact-fees/fee-schedule.pdf).
 - [Atlanta commercial permit fees](https://app.regguardagent.com/atlanta-permit-fees): Permit fee schedule Atlanta: The building permit stays on the $7 per $1,000 row. $150 is the minimum. $25 is the technology fee. This page does not state a permit total. [Atlanta zoning, development, and permitting fee tables](https://www.atlantaga.gov/government/departments/city-planning/zoning-development-permitting-services/getting-started-with-our-zd-p-services).
@@ -41,8 +41,8 @@ A dollar below is a figure the cited city schedule already states.
 
 ## Questions
 
-- What does the Dallas July 1, 2025 fee summary state? The July 1, 2025 fee summary states $175 and $125. It does not state a new-construction permit total. [Dallas commercial permit fees](https://app.regguardagent.com/dallas-permit-fees).
-- What is the Dallas new-construction permit total? It does not state a new-construction permit total. [Dallas commercial permit fees](https://app.regguardagent.com/dallas-permit-fees).
+- What does the Dallas commercial permit fee schedule state? The July 1, 2025 Permit Fee Schedule prices new commercial construction from Table A-III. Valuation from $0 to $2,000 is $75. Higher brackets are formulas. This page does not state a permit total. [Dallas commercial permit fees](https://app.regguardagent.com/dallas-permit-fees).
+- What is the Dallas new-construction permit total? It does not state a new-construction permit total. Table A-III prices the permit from valuation. [Dallas commercial permit fees](https://app.regguardagent.com/dallas-permit-fees).
 - What does the Austin commercial fee schedule state? The FY 2026-27 commercial schedule went into effect on October 1, 2026. The commercial building plan review and permit PDF, updated October 12, 2026, states the base fees and the square-foot lines. It does not state a permit total without an official building area. Retrieved December 17, 2026. [Austin commercial permit fees](https://app.regguardagent.com/austin-permit-fees).
 - What Austin permit fee does this page print? It does not state a permit total without an official building area. [Austin commercial permit fees](https://app.regguardagent.com/austin-permit-fees).
 - What is the Phoenix re-inspection? $195 is the re-inspection. [Phoenix commercial permit fees](https://app.regguardagent.com/phoenix-permit-fees).

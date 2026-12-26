@@ -69,7 +69,7 @@ function read(rel: string) {
 
 {
   const main = read('main.tsx');
-    assert(main.includes('launch-20261218-inbound'), 'BUILD bumped for the inbound publish');
+    assert(main.includes('launch-20261226-pricing-dallas'), 'BUILD bumped for pricing buttons and Dallas fees');
   const orders = read('pages/OrdersPage.tsx');
   assert(
     orders.includes('Estimator / Permit Runner is active on this email.'),
@@ -85,8 +85,16 @@ function read(rel: string) {
   assert(checkout.includes('Continue with a test card'), 'test mode opens the Stripe test card');
   assert(checkout.includes('4242 4242 4242 4242'), 'the Stripe test card number is shown');
   assert(checkout.includes('A real card is not charged'), 'test mode says a real card is not charged');
+  assert(checkout.includes("cardCheckout === 'test'"), 'test-mode copy is gated on explicit test health');
+  assert(!checkout.includes("setCardCheckout('test');\n      })\n      .catch"), 'unknown health is not treated as test');
   const pricing = read('pages/PricingPage.tsx');
-  assert(pricing.includes('Stripe test mode'), 'pricing says checkout is test mode');
+  assert(pricing.includes('Stripe test mode'), 'pricing still has test-mode copy for actual test keys');
+  assert(pricing.includes("cardCheckout === 'test'"), 'pricing test copy is gated on explicit test health');
+  const staticPricing = readFileSync(join(here, '../public/seo/pricing.html'), 'utf8');
+  assert(staticPricing.includes('/checkout/partner'), 'static pricing starts Estimator checkout');
+  assert(staticPricing.includes('/checkout/contractor_pro'), 'static pricing starts Pro checkout');
+  assert(staticPricing.includes('/checkout/ic_project'), 'static pricing starts the IC bundle');
+  assert(staticPricing.includes('free-trial-form'), 'static pricing starts the free lookup');
 }
 
 {
@@ -163,6 +171,13 @@ function read(rel: string) {
   assert(!/site checklist before bid/i.test(llms), 'llms.txt does not carry the checklist sentence');
   const austin = llms.split('\n').find((line) => line.includes('/austin-permit-fees'));
   assert(austin && !austin.includes('$'), 'the Austin line states no dollar');
+  assert(llms.includes('HOLD, CAUTION, or CLEAR'), 'llms.txt uses the live stamp vocabulary');
+  const dallasPage = readFileSync(join(here, '../public/seo/dallas-permit-fees.html'), 'utf8');
+  assert(dallasPage.includes('Run the free address lookup for a live Dallas bid'), 'Dallas page has the estimator next step');
+  assert(dallasPage.includes('Dallas AHJ'), 'Dallas page answers the AHJ search');
+  assert(dallasPage.includes('Table A-III'), 'Dallas page quotes the new commercial construction table');
+  assert(dallasPage.includes('Valuation from $0 to $2,000 is $75'), 'Dallas page prints the stated $0 to $2,000 commercial line');
+  assert(dallasPage.includes('does not state a permit total'), 'Dallas page still refuses a permit total');
   const vercel = readFileSync(join(here, '../../vercel.json'), 'utf8');
   assert(vercel.includes('"/llms.txt"'), 'llms.txt is served at the site root');
 }
