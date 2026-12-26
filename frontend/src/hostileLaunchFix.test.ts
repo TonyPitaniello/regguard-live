@@ -69,7 +69,7 @@ function read(rel: string) {
 
 {
   const main = read('main.tsx');
-    assert(main.includes('launch-20261226-seo-geo'), 'BUILD bumped for search and answer-engine citation');
+    assert(main.includes('launch-20261226-seo-title'), 'BUILD bumped for search and answer-engine citation');
   const orders = read('pages/OrdersPage.tsx');
   assert(
     orders.includes('Estimator / Permit Runner is active on this email.'),
@@ -187,7 +187,9 @@ function read(rel: string) {
   assert(robots.includes('llms.txt'), 'robots.txt points at the citation file');
   const home = readFileSync(join(here, '../index.html'), 'utf8');
   assert(home.includes('HOLD, CAUTION, or CLEAR before you price the site'), 'homepage noscript leads with the product stamp');
-  assert(home.includes('launch-20261226-seo-geo'), 'homepage BUILD matches the citation ship');
+  assert(home.includes('launch-20261226-seo-title'), 'homepage BUILD matches the citation ship');
+  const copy = read('productCopy.ts');
+  assert(copy.includes("seoTitle: 'Reg Guard — HOLD, CAUTION, or CLEAR before you price the site'"), 'JS homepage title matches the crawlable stamp');
   const vercel = readFileSync(join(here, '../../vercel.json'), 'utf8');
   assert(vercel.includes('"/llms.txt"'), 'llms.txt is served at the site root');
 }
