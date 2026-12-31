@@ -1,6 +1,10 @@
 {
   "buildCommand": "cd frontend && npm install --legacy-peer-deps && npm run build",
   "outputDirectory": "frontend/dist",
+  "redirects": [
+    { "source": "/seo/:slug(permit-fees|plano-permit-fees|dallas-permit-fees|austin-permit-fees|frisco-permit-fees|fort-worth-permit-fees|round-rock-permit-fees|arlington-permit-fees|irving-permit-fees|garland-permit-fees|mckinney-permit-fees|richardson-permit-fees|carrollton-permit-fees|houston-permit-fees|san-antonio-permit-fees|phoenix-permit-fees|mesa-permit-fees|atlanta-permit-fees|loudoun-county-permit-fees|prince-william-county-permit-fees|new-albany-permit-fees|columbus-permit-fees|hillsboro-permit-fees|pricing|how-it-works|methodology|sample-report|affiliate|guarantee|data-center|install).html", "destination": "/:slug", "permanent": true },
+    { "source": "/:slug(permit-fees|plano-permit-fees|dallas-permit-fees|austin-permit-fees|frisco-permit-fees|fort-worth-permit-fees|round-rock-permit-fees|arlington-permit-fees|irving-permit-fees|garland-permit-fees|mckinney-permit-fees|richardson-permit-fees|carrollton-permit-fees|houston-permit-fees|san-antonio-permit-fees|phoenix-permit-fees|mesa-permit-fees|atlanta-permit-fees|loudoun-county-permit-fees|prince-william-county-permit-fees|new-albany-permit-fees|columbus-permit-fees|hillsboro-permit-fees|pricing|how-it-works|methodology|sample-report|affiliate|guarantee|data-center|install)/", "destination": "/:slug", "permanent": true }
+  ],
   "rewrites": [
     {
       "source": "/sitemap.xml",

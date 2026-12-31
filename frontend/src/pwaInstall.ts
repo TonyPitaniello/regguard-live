@@ -19,7 +19,7 @@ const BOOT_OK_KEY = 'rg_boot_ok';
 const APP_ORIGIN = 'https://app.regguardagent.com';
 const SHARE_TITLE = 'Reg Guard';
 const SHARE_TEXT =
-  'HOLD or walk before you price the site. Open the Bid Risk Receipt, then run your own address.';
+  'HOLD, CAUTION, or CLEAR before you price the site. Open the Bid Risk Receipt, then run your own address.';
 
 function notify() {
   listeners.forEach((fn) => {

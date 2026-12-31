@@ -1,4 +1,4 @@
-# Notify IndexNow only when SEO HTML, llms.txt, the sitemap, or the IndexNow key file changes.
+# Notify IndexNow only when the homepage, SEO HTML, llms.txt, the sitemap, or the IndexNow key file changes.
 # Does not spam unchanged URLs.
 
 name: IndexNow on change
@@ -7,6 +7,7 @@ on:
   push:
     branches: [main]
     paths:
+      - "frontend/index.html"
       - "frontend/public/seo/**"
       - "frontend/public/ai/llms.txt"
       - "frontend/public/sitemap.xml"
@@ -60,7 +61,7 @@ jobs:
       - name: Notify IndexNow
         if: steps.diff.outputs.mode == 'diff'
         run: |
-          python3 scripts/indexnow_notify.py --from-git-diff "${{ steps.diff.outputs.before }}" "${{ steps.diff.outputs.after }}"
+          python3 scripts/indexnow_notify.py --wait-for-deploy --from-git-diff "${{ steps.diff.outputs.before }}" "${{ steps.diff.outputs.after }}"
 
       - name: Notify IndexNow (forced core set)
         if: steps.diff.outputs.mode == 'force'

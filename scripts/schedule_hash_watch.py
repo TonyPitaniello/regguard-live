@@ -166,7 +166,7 @@ def main() -> int:
         "Baseline was **not** updated. Re-run with `--accept-baseline` after review/ship.",
         "Next human/agent step after review:",
         "1. Open the cited URL and confirm what changed.",
-        "2. Update `feeNote` only with figures the schedule states.",
+        "2. Update `frontend/scripts/city-schedules.json` (and `feeNote`) only with figures the schedule states.",
         "3. Run `npx tsx frontend/scripts/emit-city-html.ts`.",
         "4. Commit city/sitemap/BUILD only, push, confirm `?forceclear=1`.",
         "5. Commit updated `ops/schedule-hashes.json` via `--accept-baseline`.",

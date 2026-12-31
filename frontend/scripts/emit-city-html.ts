@@ -1,15 +1,49 @@
 /**
  * City pages Google can quote without running JavaScript.
- * Sentences come from metroCatalog feeNote. No new dollars.
+ * Figures come from city-schedules.json, transcribed from each official schedule.
+ * Never compute a figure here.
  */
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { METRO_LANDINGS } from '../src/metroCatalog';
+import { METRO_LANDINGS, type MetroLanding } from '../src/metroCatalog';
+
+type Source = { href: string; name: string };
+type Faq = { q: string; a: string };
+type Schedule = {
+  source: Source;
+  extraSources: Source[];
+  checked: string;
+  basis: string;
+  headline: string;
+  summary: string;
+  meta: string;
+  upcoming?: string;
+  table: { caption: string; columns: string[]; rows: string[][] };
+  other: string[];
+  notes: string[];
+  faq: Faq[];
+};
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const seoDir = resolve(root, 'public/seo');
 const host = 'https://app.regguardagent.com';
+const today = new Date().toISOString().slice(0, 10);
+
+const SCHEDULES: Record<string, Schedule> = JSON.parse(
+  readFileSync(resolve(root, 'scripts/city-schedules.json'), 'utf8')
+);
+
+/** Cities whose schedule could not be opened. The page stays reachable but out of search. */
+const UNVERIFIED_SOURCE: Record<string, Source> = {
+  garland: { href: 'https://www.garlandtx.gov/2152/Building-Permit', name: 'City of Garland Building Permit page' },
+};
+
+/** Hand-written pages with nothing for a searcher yet. */
+const NOINDEX_HAND_PAGES = ['affiliate'];
+
+const FEMA_MSC = 'https://msc.fema.gov/portal/home';
+const NWI_MAPPER = 'https://www.fws.gov/program/national-wetlands-inventory/wetlands-mapper';
 
 function esc(value: string): string {
   return value
@@ -19,20 +53,23 @@ function esc(value: string): string {
     .replace(/"/g, '&quot;');
 }
 
-/** Bing flags descriptions over 160 characters. Cut at a sentence, never mid-word. */
-function metaDescription(text: string, fallback: string): string {
-  const clean = text.replace(/\s+/g, ' ').trim();
-  if (clean.length <= 160) return clean;
-  let out = '';
-  for (const s of clean.split(/(?<=\.)\s+/)) {
-    const next = out ? `${out} ${s}` : s;
-    if (next.length > 160) break;
-    out = next;
-  }
-  return out.length >= 70 ? out : fallback;
+function longDate(iso: string): string {
+  return new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+    timeZone: 'UTC',
+  });
 }
 
+const link = (s: Source) => `<a href="${esc(s.href)}">${esc(s.name)}</a>`;
+const cityPath = (m: MetroLanding) => `/${m.slug}-permit-fees`;
+const cityLink = (m: MetroLanding, label = `${m.city} commercial permit fees`) =>
+  `<a href="${cityPath(m)}">${esc(label)}</a>`;
+const list = (items: string[]) => `<ul>\n${items.map((i) => `<li>${esc(i)}</li>`).join('\n')}\n</ul>`;
+
 const FOOTER_LINKS: [string, string][] = [
+  ['/', 'Reg Guard home'],
   ['/permit-fees', 'Permit fees by city'],
   ['/how-it-works', 'How it works'],
   ['/sample-report', 'Sample report'],
@@ -40,18 +77,19 @@ const FOOTER_LINKS: [string, string][] = [
   ['/methodology', 'Methodology'],
   ['/data-center', 'Data center diligence'],
   ['/guarantee', 'Refund cases'],
-  ['/affiliate', 'Share links'],
   ['/terms', 'Terms'],
   ['/privacy', 'Privacy'],
 ];
 
 const FOOTER = `<!--rg-footer--><nav aria-label="Reg Guard pages"><p>${FOOTER_LINKS.map(
   ([href, label]) => `<a href="${href}">${esc(label)}</a>`
-).join(' · ')}</p><p>Reg Guard (RegGuard) is a planning aid from Pitaniello Perkins LLC. Every line is labeled Source or Unverified. Not a quote, a filing, or legal advice.</p></nav><!--/rg-footer-->`;
+).join(' · ')}</p><p>Reg Guard (RegGuard) is a planning aid from Pitaniello Perkins LLC. Every line is labeled Source or Unverified. Not a quote, a filing, or legal advice. Corrections: <a href="mailto:support@regguardagent.com">support@regguardagent.com</a>.</p></nav><!--/rg-footer-->`;
+
+const ld = (data: object) =>
+  `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', ...data }).replace(/</g, '\\u003c')}</script>`;
 
 function breadcrumbs(items: [string, string][]): string {
-  const ld = {
-    '@context': 'https://schema.org',
+  return ld({
     '@type': 'BreadcrumbList',
     itemListElement: items.map(([name, path], i) => ({
       '@type': 'ListItem',
@@ -59,25 +97,44 @@ function breadcrumbs(items: [string, string][]): string {
       name,
       item: `${host}${path}`,
     })),
-  };
-  return `<script type="application/ld+json">${JSON.stringify(ld)}</script>`;
+  });
+}
+
+function faqLd(items: Faq[]): string {
+  return ld({
+    '@type': 'FAQPage',
+    mainEntity: items.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  });
+}
+
+const faqHtml = (items: Faq[]) => items.map((f) => `<h3>${esc(f.q)}</h3>\n<p>${esc(f.a)}</p>`).join('\n');
+
+function table(caption: string, columns: string[], rows: string[][]): string {
+  return `<div class="scroll"><table>
+<caption>${esc(caption)}</caption>
+<thead><tr>${columns.map((c) => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead>
+<tbody>
+${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('\n')}
+</tbody>
+</table></div>`;
 }
 
 function page(opts: {
   title: string;
   description: string;
-  canonical: string;
+  path: string;
   h1: string;
-  sentence: string;
+  lead: string;
   cta: string;
   ctaHref: string;
-  extra?: string;
-  source?: { href: string; name: string };
+  body: string;
   head?: string;
+  noindex?: boolean;
 }): string {
-  const source = opts.source
-    ? ` <a href="${esc(opts.source.href)}">${esc(opts.source.name)}</a>`
-    : '';
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -85,207 +142,47 @@ function page(opts: {
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>${esc(opts.title)}</title>
   <meta name="description" content="${esc(opts.description)}" />
-  <link rel="canonical" href="${esc(opts.canonical)}" />
+  ${opts.noindex ? '<meta name="robots" content="noindex, follow" />\n  ' : ''}<link rel="canonical" href="${host}${opts.path}" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Reg Guard" />
+  <meta property="og:title" content="${esc(opts.title)}" />
+  <meta property="og:description" content="${esc(opts.description)}" />
+  <meta property="og:url" content="${host}${opts.path}" />
+  <link rel="icon" type="image/png" href="/icons/favicon-32.png" />
   ${opts.head || ''}
   <style>
     body { margin: 0; font-family: Georgia, "Times New Roman", serif; background: #0f172a; color: #e5e7eb; }
-    main { max-width: 40rem; margin: 0 auto; padding: 1.25rem 1rem 2rem; }
+    main { max-width: 48rem; margin: 0 auto; padding: 1.25rem 1rem 2rem; }
     h1 { font-size: 1.75rem; line-height: 1.2; margin: 0 0 0.75rem; }
-    p { font-size: 1.05rem; line-height: 1.45; }
+    p, li { font-size: 1.05rem; line-height: 1.45; }
     a.cta { display: inline-block; margin-top: 0.5rem; background: #059669; color: #fff; text-decoration: none; font-weight: 700; padding: 0.8rem 1rem; border-radius: 0.6rem; }
     a { color: #6ee7b7; }
     ul { padding-left: 1.1rem; }
     li { margin: 0.45rem 0; }
-    h2 { font-size: 1.2rem; margin: 1.5rem 0 0.5rem; }
+    h2 { font-size: 1.25rem; margin: 1.75rem 0 0.5rem; }
     h3 { font-size: 1.05rem; margin: 1rem 0 0.35rem; }
+    .meta { color: #94a3b8; font-size: 0.95rem; }
+    .notice { border-left: 3px solid #fbbf24; padding-left: 0.75rem; }
+    .scroll { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; font-family: system-ui, sans-serif; font-size: 0.92rem; }
+    caption { text-align: left; font-weight: 700; padding-bottom: 0.5rem; }
+    th, td { text-align: left; vertical-align: top; padding: 0.45rem 0.6rem; border-bottom: 1px solid #334155; }
+    th { background: #1e293b; }
     nav { margin-top: 2rem; font-size: 0.95rem; color: #94a3b8; }
   </style>
 </head>
 <body>
   <main>
     <h1>${esc(opts.h1)}</h1>
-    <p>${esc(opts.sentence)}${source}</p>
+    <p>${esc(opts.lead)}</p>
+    ${opts.body}
     <p><a class="cta" href="${esc(opts.ctaHref)}">${esc(opts.cta)}</a></p>
-    ${opts.extra || ''}
     ${FOOTER}
   </main>
 </body>
 </html>
 `;
 }
-
-/** Schedule sentence already on the city record. No new dollars. */
-function scheduleFact(m: (typeof METRO_LANDINGS)[number]): string {
-  const kept = m.feeNote
-    .split(/(?<=\.)\s+/)
-    .filter((s) => !/for this address/i.test(s))
-    .join(' ')
-    .trim();
-  let fact =
-    /\$|confirm|open the/i.test(kept)
-      ? kept
-      : `Confirm the ${m.city} commercial fee schedule before bid or filing. ${kept}`;
-  if (!/permit total/i.test(fact)) {
-    fact = `${fact} This page does not state a permit total.`;
-  }
-  return fact.replace(/\s+/g, ' ').trim();
-}
-
-function twoSiblings(slug: string): (typeof METRO_LANDINGS)[number][] {
-  const prefer = [
-    'dallas',
-    'plano',
-    'austin',
-    'phoenix',
-    'atlanta',
-    'columbus',
-    'fort-worth',
-    'san-antonio',
-    'mesa',
-    'hillsboro',
-  ];
-  const out: (typeof METRO_LANDINGS)[number][] = [];
-  for (const s of prefer) {
-    if (s === slug) continue;
-    const found = METRO_LANDINGS.find((x) => x.slug === s);
-    if (found) out.push(found);
-    if (out.length === 2) break;
-  }
-  return out;
-}
-
-const DISCOVERED_SLUGS = [
-  'arlington',
-  'carrollton',
-  'frisco',
-  'garland',
-  'houston',
-  'irving',
-  'mckinney',
-  'richardson',
-  'round-rock',
-];
-
-mkdirSync(seoDir, { recursive: true });
-
-const FIRST_SLICE = ['dallas', 'plano', 'austin', 'round-rock'];
-
-const OFFICIAL_SOURCE: Record<string, { href: string; name: string }> = {
-  dallas: {
-    href: 'https://dallascityhall.com/departments/sustainabledevelopment/buildinginspection/DCH%20documents/DSDFees%20%281%29.pdf',
-    name: 'Dallas Permit Fee Schedule, effective July 1, 2025',
-  },
-  plano: {
-    href: 'https://content.civicplus.com/api/assets/465fd3b7-2f75-4bb6-9044-6a62da9fd3ba',
-    name: 'Plano Ordinance 2025-11-4, effective January 2, 2026',
-  },
-  austin: {
-    href: 'https://austin.widen.net/s/jwhpzhhrnp/fees_commercial',
-    name: 'Austin commercial building plan review and permit fees, updated October 12, 2026',
-  },
-  'round-rock': {
-    href: 'https://www.roundrocktexas.gov/wp-content/uploads/2025/11/pds-fees-summary.pdf',
-    name: 'Round Rock Planning and Development Fees Summary',
-  },
-  phoenix: {
-    href: 'https://www.phoenix.gov/content/dam/phoenix/pddsite/documents/impact-fees/fee-schedule.pdf',
-    name: 'Phoenix PDD fee schedule, Ordinance G-7465, effective January 20, 2026',
-  },
-  atlanta: {
-    href: 'https://www.atlantaga.gov/government/departments/city-planning/zoning-development-permitting-services/getting-started-with-our-zd-p-services',
-    name: 'Atlanta zoning, development, and permitting fee tables',
-  },
-  columbus: {
-    href: 'https://www.columbus.gov/files/sharedassets/city/v/13/building-and-zoning/fee-schedule/2026-combined-development-related-fee-schedule.pdf',
-    name: 'Columbus 2026 combined development fee schedule',
-  },
-  frisco: {
-    href: 'https://www.friscotexas.gov/DocumentCenter/View/864/Permit-Fee-Schedule-PDF',
-    name: 'City of Frisco permit fee schedule, effective October 1, 2026',
-  },
-  irving: {
-    href: 'https://irvingtx.gov/gov-rates-fees',
-    name: 'City of Irving rates and fees, Building Inspection fees',
-  },
-  richardson: {
-    href: 'https://library.municode.com/tx/richardson/codes/code_of_ordinances?nodeId=PTIICOOR_APXBMAFESC',
-    name: 'Richardson Code of Ordinances, Appendix B Master Fee Schedule',
-  },
-  'fort-worth': {
-    href: 'https://www.fortworthtexas.gov/files/assets/public/v/11/development-services/documents/resources-applications-forms-videos/f/fee-schedule-oct-2026.pdf',
-    name: 'Fort Worth fee schedule, effective Oct 1, 2026',
-  },
-  'san-antonio': {
-    href: 'https://docsonline.sanantonio.gov/DSDUploads/CurrentFeeSchedule.pdf',
-    name: 'City of San Antonio FY 2027 Development Fee Schedule, revised October 2026',
-  },
-  mesa: {
-    href: 'https://www.mesaaz.gov/files/assets/public/v/7/government/omb/fees-charges/development-services-fees.pdf',
-    name: 'Mesa development services fees',
-  },
-  hillsboro: {
-    href: 'https://www.hillsboro-oregon.gov/home/showpublisheddocument/30163/638378997346170000',
-    name: 'Hillsboro fee schedule',
-  },
-  'loudoun-county': {
-    href: 'https://www.loudoun.gov/DocumentCenter/View/170206/Fee-Schedule_2022-Update',
-    name: 'Loudoun County fee schedule',
-  },
-  'prince-william-county': {
-    href: 'https://www.pwcva.gov/assets/2021-04/12288.pdf',
-    name: 'Prince William County fee schedule',
-  },
-  'new-albany': {
-    href: 'https://newalbanyohio.org/wp-content/uploads/2026/10/Commercial-Fees-Schedule.pdf',
-    name: 'New Albany commercial fees schedule',
-  },
-};
-
-/** Lines read from the OFFICIAL_SOURCE document for that city. Each dollar is printed on that document. */
-const SCHEDULE_LINES: Record<string, string[]> = {
-  dallas: [
-    'Table A-III, new commercial construction, valuation $0 to $2,000: $75.',
-    'Table A-III, $2,000 to $25,000: valuation × 0.0095 + $100.',
-    'Table A-III, $25,001 to $60,000: valuation × 0.0075 + $100.',
-    'Table A-III, $60,001 to $200,000: valuation × 0.027665 + $350.',
-    'Table A-III, $200,001 to $900,000: valuation × 0.006325 + $400.',
-    'Table A-III, $900,001 to $1,500,000: valuation × 0.003895 + $500.',
-    'Table A-III, $1,500,001 to $2,500,000: valuation × 0.003862 + $700.',
-    'Table A-III, $2,500,001 to $5,000,000: valuation × 0.003630 + $850.',
-    'Table A-III, $5,000,000 to $10,000,000: valuation × 0.005095 + $1,100.',
-    'Table A-III, $10,000,000 or more: valuation × 0.002527 + $1,300.',
-    'Table A-III minimum inspection: 1 trade $125; 9 or more trades $1,125.',
-    'Commercial plan review: $0.046 per sq. ft. or $577, whichever is greater.',
-    'Additional inspection service fee: $125 per trade inspection.',
-    'Commercial alterations or repairs minimum: $175.',
-    'Permit fee technology: $15 per document submitted.',
-    'Those lines are not a permit total, and they are not added together.',
-  ],
-  'fort-worth': [
-    'Table 1-B permit application fee, excluding signs: $33.08.',
-    'Table 1-B technology fee: $16.87.',
-    'Table 1-B plan review deposit, circulation required: $291.00. No circulation: $113.00. Those deposits are not a permit total.',
-    'Table 1-C-1, use groups A, B, E, H, I, and M, new construction or addition, 0 to 30 sq. ft.: $102.00.',
-    'Higher Table 1-C-1 brackets are formulas. They are not a permit total.',
-    'Reinspection fee: $66.15.',
-    'Those lines are not a permit total, and they are not added together.',
-  ],
-  frisco: [
-    'Commercial building permit: 80% of the Table 1-A valuation fee.',
-    'Non-refundable application fee: $300.',
-    'Commercial reinspection: $75. That line is not the permit total.',
-  ],
-  irving: [
-    'Commercial building permit: $0.45 per square foot of the area of work, $1,200 minimum.',
-    'Plan review is additional: 25% of the permit fee, plus $3 per unit for multifamily and mixed use with residential.',
-    'Shell building: 50% of the commercial permit fee. Interior finish, repair, or remodel: 80%.',
-  ],
-  richardson: [
-    'New finished building, 0 to 2,500 sq. ft.: $1,200 minimum. 2,501 to 10,000 sq. ft.: $200 plus $0.40 per sq. ft.',
-    'Commercial additions, alterations, repairs, and remodels: 1% of market value, $225 minimum.',
-    'Re-inspection: $50.',
-  ],
-};
 
 const STATE_NAME: Record<string, string> = {
   TX: 'Texas',
@@ -296,255 +193,271 @@ const STATE_NAME: Record<string, string> = {
   OR: 'Oregon',
 };
 
-function stateName(code: string): string {
-  return STATE_NAME[code] || code;
+// Hand-edited pages: pass their paths, e.g. `npx tsx scripts/emit-city-html.ts /how-it-works`.
+const changed = new Set<string>(process.argv.slice(2));
+function emit(path: string, file: string, content: string) {
+  const before = existsSync(file) ? readFileSync(file, 'utf8') : '';
+  if (before !== content) {
+    changed.add(path);
+    writeFileSync(file, content);
+  }
 }
 
-const FEMA_MSC = 'https://msc.fema.gov/portal/home';
-const NWI_MAPPER = 'https://www.fws.gov/program/national-wetlands-inventory/wetlands-mapper';
+mkdirSync(seoDir, { recursive: true });
 
-function checklist(city: string): string {
-  return `<h2>Before you price a site in ${esc(city)}</h2>
-<ol>
-<li>Confirm the parcel is inside ${esc(city)}, not the county or a neighboring city. The Authority Having Jurisdiction sets the fee schedule.</li>
-<li>Find the basis the schedule uses (valuation, floor area, or a flat line) and the number you will enter for it.</li>
-<li>Read plan review and trade inspections as their own lines. Many schedules bill them on top of the building permit.</li>
-<li>Check the flood zone for the parcel on the <a href="${FEMA_MSC}">FEMA Flood Map Service Center</a>.</li>
-<li>Check mapped wetlands on the <a href="${NWI_MAPPER}">USFWS National Wetlands Inventory mapper</a>.</li>
-<li>Ask the city and the utility whether impact, water, or wastewater fees are a separate line.</li>
-</ol>`;
+const cited = METRO_LANDINGS.filter((m) => SCHEDULES[m.slug]);
+const latest = cited.map((m) => SCHEDULES[m.slug].checked).sort().pop() || today;
+
+function nearby(m: MetroLanding): MetroLanding[] {
+  const same = cited.filter((c) => c.state === m.state && c.slug !== m.slug);
+  if (same.length) return same;
+  return cited.filter((c) => ['phoenix', 'columbus', 'loudoun-county', 'atlanta', 'hillsboro'].includes(c.slug) && c.slug !== m.slug);
 }
 
-function lookupBlurb(city: string): string {
-  return `<h2>Estimator next step</h2>
-<p>Run the free address lookup for a live bid in ${esc(city)}. The free preview returns HOLD, CAUTION, or CLEAR, one permit sequence, and Source or Unverified on every line. No card. Estimator / Permit Runner ($79/mo) adds the forwardable Bid Risk Receipt the GC can keep, the unlocked punch list, and Saved Jobs. See <a href="/how-it-works">how it works</a>, the <a href="/sample-report">sample report</a>, and <a href="/pricing">pricing</a>.</p>`;
-}
+function cityPage(m: MetroLanding): string {
+  const path = cityPath(m);
+  const s = SCHEDULES[m.slug];
+  const ahj = /county/i.test(m.city) ? m.city : `City of ${m.city}`;
+  const cta = `Run the free address lookup for a live ${m.city} bid`;
+  const ctaHref = `/?city=${encodeURIComponent(m.city)}&state=${encodeURIComponent(m.state)}&utm_source=seo&utm_medium=organic&utm_campaign=metro_${m.slug}&utm_content=city_seo#free-trial-form`;
+  const peers = nearby(m);
+  const related = `<h2>${peers.some((p) => p.state === m.state) ? `Other ${STATE_NAME[m.state]} fee schedules` : 'Other fee schedules'}</h2>
+<p>${peers.map((p) => cityLink(p, p.city)).join(' · ')} · <a href="/permit-fees">Compare all cities</a></p>`;
+  const site = `<h2>${esc(m.city)} AHJ and site checks</h2>
+<p>The Authority Having Jurisdiction is ${esc(ahj)} when the parcel is inside its limits. Before you price the site, check the <a href="${FEMA_MSC}">FEMA flood map</a> and the <a href="${NWI_MAPPER}">USFWS wetlands mapper</a>, or let Reg Guard run both for one address.</p>`;
+  const crumbs = breadcrumbs([
+    ['Reg Guard', '/'],
+    ['Permit fees by city', '/permit-fees'],
+    [`${m.city} commercial permit fees`, path],
+  ]);
 
-function ahjName(m: (typeof METRO_LANDINGS)[number]): string {
-  if (/county/i.test(m.city)) return m.city;
-  return `City of ${m.city}`;
-}
+  if (!s) {
+    const src = UNVERIFIED_SOURCE[m.slug];
+    return page({
+      title: `${m.city}, ${m.state} commercial permit fees | Reg Guard`,
+      description: `Where to find the official ${m.city} commercial building permit fees. Reg Guard has not verified current figures for ${m.city}.`,
+      path,
+      h1: `${m.city} commercial permit fees`,
+      lead: `Unverified. Reg Guard has not confirmed current ${m.city} figures against the official schedule, so this page prints none.`,
+      cta,
+      ctaHref,
+      noindex: true,
+      body: `${src ? `<p>Official source: ${link(src)}</p>` : ''}\n${site}\n${related}`,
+    });
+  }
 
-function cityFaq(m: (typeof METRO_LANDINGS)[number], fact: string): string {
-  const ahj = ahjName(m);
-  const ld = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: [
-      {
-        '@type': 'Question',
-        name: `What does the ${m.city} commercial permit fee schedule state?`,
-        acceptedAnswer: { '@type': 'Answer', text: fact },
-      },
-      {
-        '@type': 'Question',
-        name: `What is the ${m.city} building permit checklist for a contractor?`,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: `Confirm the parcel is inside ${m.city}, read the official fee schedule, check flood and wetlands, and ask whether impact or utility fees are a separate line. Then run the free address lookup for a live bid. This page does not state a permit total.`,
-        },
-      },
-      {
-        '@type': 'Question',
-        name: `Which AHJ owns a commercial site in ${m.city}?`,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: `${ahj} is the Authority Having Jurisdiction when the parcel is inside ${m.city}. Confirm the parcel is not in the county or a neighboring city before you price the bid.`,
-        },
-      },
-      {
-        '@type': 'Question',
-        name: `How much does a commercial permit cost in ${m.city}?`,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: /permit total/i.test(fact) ? fact : `${fact} This page does not state a permit total.`,
-        },
-      },
-    ],
-  };
-  return `<script type="application/ld+json">${JSON.stringify(ld)}</script>`;
-}
-
-function visibleFaq(m: (typeof METRO_LANDINGS)[number], fact: string): string {
-  return `<h2>Questions estimators ask</h2>
-<h3>How much does a commercial permit cost in ${esc(m.city)}?</h3>
-<p>${esc(/permit total/i.test(fact) ? fact : `${fact} This page does not state a permit total.`)}</p>
-<h3>What does the ${esc(m.city)} commercial permit fee schedule state?</h3>
-<p>${esc(fact)}</p>
-<h3>Which AHJ owns a commercial site in ${esc(m.city)}?</h3>
-<p>${esc(ahjName(m))} is the Authority Having Jurisdiction when the parcel is inside ${esc(m.city)}. Confirm the parcel is not in the county or a neighboring city before you price the bid.</p>`;
-}
-
-const STATES = [...new Set(METRO_LANDINGS.map((m) => m.state))];
-
-const hubSections = STATES.map((st) => {
-  const items = METRO_LANDINGS.filter((m) => m.state === st)
-    .map((m) => {
-      const fact = scheduleFact(m);
-      const source = OFFICIAL_SOURCE[m.slug];
-      const cite = source ? ` <a href="${esc(source.href)}">${esc(source.name)}</a>` : '';
-      return `<li><a href="/${m.slug}-permit-fees">${esc(m.city)} commercial permit fees</a> — ${esc(fact)}${cite}</li>`;
-    })
+  const sources = [s.source, ...s.extraSources];
+  const body = [
+    `<p class="meta">Source: ${sources.map(link).join('; ')}. Checked <time datetime="${s.checked}">${longDate(s.checked)}</time>.</p>`,
+    s.upcoming ? `<p class="notice">${esc(s.upcoming)}</p>` : '',
+    `<h2>${esc(m.city)} commercial building permit fee table</h2>`,
+    table(s.table.caption, s.table.columns, s.table.rows.map((r) => r.map(esc))),
+    `<p class="meta">Each figure is copied from the official schedule. This page does not state a permit total or add lines together. Confirm with ${esc(ahj)} before you bid.</p>`,
+    `<h2>Other ${esc(m.city)} permit and inspection fees</h2>`,
+    list(s.other),
+    `<h2>How ${esc(m.city)} applies these fees</h2>`,
+    list(s.notes),
+    `<h2>Questions about ${esc(m.city)} permit fees</h2>`,
+    faqHtml(s.faq),
+    site,
+    related,
+  ]
+    .filter(Boolean)
     .join('\n');
-  return `<h2>${esc(stateName(st))}</h2>\n<ul>\n${items}\n</ul>`;
-}).join('\n');
 
-writeFileSync(
+  return page({
+    title: `${m.city}, ${m.state} commercial permit fee schedule | Reg Guard`,
+    description: s.meta,
+    path,
+    h1: `${m.city} commercial permit fees`,
+    lead: s.summary,
+    cta,
+    ctaHref,
+    head: [
+      crumbs,
+      ld({
+        '@type': 'WebPage',
+        name: `${m.city} commercial permit fees`,
+        url: `${host}${path}`,
+        dateModified: s.checked,
+        lastReviewed: s.checked,
+        publisher: { '@type': 'Organization', name: 'Pitaniello Perkins LLC', url: `${host}/` },
+        citation: sources.map((x) => ({ '@type': 'CreativeWork', name: x.name, url: x.href })),
+      }),
+      faqLd(s.faq),
+    ].join('\n  '),
+    body,
+  });
+}
+
+for (const m of METRO_LANDINGS) {
+  emit(cityPath(m), resolve(seoDir, `${m.slug}-permit-fees.html`), cityPage(m));
+}
+
+/* Hub: one comparison across every cited schedule. */
+const names = (pred: (s: Schedule) => boolean) =>
+  cited.filter((m) => pred(SCHEDULES[m.slug])).map((m) => m.city);
+const byValuation = names((s) => s.basis === 'Valuation');
+const byArea = names((s) => s.basis === 'Floor area');
+const joinNames = (a: string[]) => (a.length > 1 ? `${a.slice(0, -1).join(', ')}, and ${a[a.length - 1]}` : a.join(''));
+
+const hubFaq: Faq[] = [
+  {
+    q: 'How are commercial building permit fees calculated?',
+    a: `Most cities use either project valuation or floor area. Of the ${cited.length} schedules compared here, ${byValuation.length} use valuation (${joinNames(byValuation)}) and ${byArea.length} use floor area (${joinNames(byArea)}). Plan review, trade permits, and surcharges are often separate lines.`,
+  },
+  {
+    q: 'Is plan review included in the commercial building permit fee?',
+    a: 'It depends on the city. Arlington charges a non-refundable plan review fee of 35% of the building permit fee at submittal. Plano collects a 65% deposit that is applied to the total permit fee. McKinney charges a flat $200.00.',
+  },
+  {
+    q: 'How much does a commercial certificate of occupancy cost?',
+    a: 'It varies by city. Dallas lists $375 for a general certificate of occupancy, McKinney $100.00, and Carrollton $100.00. Atlanta charges $200 per floor for a new commercial building of 1-7 stories. Phoenix includes the certificate in the permit fee when it is issued at the end of construction.',
+  },
+  {
+    q: 'Do these figures include impact and utility fees?',
+    a: 'No. The comparison covers building permit lines. Impact, water, and wastewater fees are usually on separate schedules.',
+  },
+];
+
+const hubRows = cited.map((m) => {
+  const s = SCHEDULES[m.slug];
+  return [cityLink(m, `${m.city}, ${m.state}`), esc(s.basis), esc(s.headline), link({ href: s.source.href, name: 'Official schedule' })];
+});
+
+emit(
+  '/permit-fees',
   resolve(seoDir, 'permit-fees.html'),
   page({
-    title: 'Commercial permit fees by city | Reg Guard',
-    description:
-      'Commercial permit fee schedules by city in Texas, Arizona, Georgia, Virginia, Ohio, and Oregon, each linked to the official schedule. Source or Unverified.',
-    canonical: `${host}/permit-fees`,
+    title: `Commercial permit fees by city: ${cited.length} schedules compared | Reg Guard`,
+    description: `Compare commercial building permit fees in ${cited.length} cities and counties, including Dallas, Austin, Houston, Phoenix, and Atlanta, with official sources.`,
+    path: '/permit-fees',
     h1: 'Commercial permit fees by city',
-    sentence:
-      'This index links each city page. The city page states the schedule fact. When that page cites an official schedule, this index links that schedule too. If the schedule uses valuation or floor area, the city page says so and does not state a permit total. Planning aid. Source or Unverified.',
+    lead: `This comparison shows how ${cited.length} cities and counties price a commercial building permit. ${byValuation.length} use project valuation and ${byArea.length} use floor area. Every figure is copied from the official schedule linked in its row.`,
     cta: 'Run a free site lookup',
-    ctaHref: '/#free-trial-form',
-    head: breadcrumbs([
-      ['Reg Guard', '/'],
-      ['Permit fees by city', '/permit-fees'],
-    ]),
-    extra: `<h2>How to read a city line</h2>
-<p>Most commercial schedules price the building permit from project valuation or floor area. A dollar on this page is a flat line the schedule itself prints, such as a minimum, an application fee, or a reinspection. It is never a permit total. Open the city page for the checklist, then confirm the line on the official schedule before bid or filing.</p>
-${hubSections}`,
+    ctaHref: '/?utm_source=seo&utm_medium=organic&utm_campaign=permit_fees_hub#free-trial-form',
+    head: [
+      breadcrumbs([
+        ['Reg Guard', '/'],
+        ['Permit fees by city', '/permit-fees'],
+      ]),
+      ld({
+        '@type': 'ItemList',
+        name: 'Commercial permit fees by city',
+        itemListElement: cited.map((m, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          name: `${m.city} commercial permit fees`,
+          url: `${host}${cityPath(m)}`,
+        })),
+      }),
+      faqLd(hubFaq),
+    ].join('\n  '),
+    body: `<p class="meta">Schedules checked <time datetime="${latest}">${longDate(latest)}</time>.</p>
+${table('How each jurisdiction prices a commercial building permit', ['Jurisdiction', 'Basis', 'One line from the schedule', 'Source'], hubRows)}
+<p class="meta">Each row shows one line so you can see the structure. Open the city for the full table. This page does not state a permit total.</p>
+<h2>Questions about commercial permit fees</h2>
+${faqHtml(hubFaq)}
+<h2>Citing this comparison</h2>
+<p>You can cite or link this table. Please credit Reg Guard and link ${host}/permit-fees.</p>`,
   })
 );
 
-for (const m of METRO_LANDINGS) {
-  const fact = scheduleFact(m);
-  const title = `${m.city} commercial permit fee schedule | ${m.city} commercial permit fees`;
-  const description = metaDescription(
-    `${m.city} commercial permit fee schedule. ${fact} Planning aid. Source or Unverified.`,
-    `${m.city} commercial permit fee schedule: the cited line, what it does not state, and what to confirm before bid. Planning aid. Source or Unverified.`
-  );
-  const siblings = twoSiblings(m.slug);
-  const related = [
-    `<li><a href="/permit-fees">Permit fees by city</a></li>`,
-    ...siblings.map(
-      (s) => `<li><a href="/${s.slug}-permit-fees">${esc(s.city)} commercial permit fees</a></li>`
-    ),
-  ];
-  for (const city of METRO_LANDINGS) {
-    if (city.state !== m.state || city.slug === m.slug) continue;
-    if (related.some((row) => row.includes(`/${city.slug}-permit-fees`))) continue;
-    related.push(
-      `<li><a href="/${city.slug}-permit-fees">${esc(city.city)} commercial permit fees</a></li>`
-    );
-  }
-  if (FIRST_SLICE.includes(m.slug)) {
-    for (const slug of FIRST_SLICE) {
-      if (slug === m.slug) continue;
-      if (related.some((row) => row.includes(`/${slug}-permit-fees`))) continue;
-      const city = METRO_LANDINGS.find((x) => x.slug === slug);
-      if (!city) continue;
-      related.push(
-        `<li><a href="/${city.slug}-permit-fees">${esc(city.city)} commercial permit fees</a></li>`
-      );
-    }
-  }
-  if (m.slug === 'dallas' || m.slug === 'plano') {
-    for (const slug of DISCOVERED_SLUGS) {
-      if (related.some((row) => row.includes(`/${slug}-permit-fees`))) continue;
-      const city = METRO_LANDINGS.find((x) => x.slug === slug);
-      if (!city) continue;
-      related.push(
-        `<li><a href="/${city.slug}-permit-fees">${esc(city.city)} commercial permit fees</a></li>`
-      );
-    }
-  }
-  writeFileSync(
-    resolve(seoDir, `${m.slug}-permit-fees.html`),
-    page({
-      title,
-      description,
-      canonical: `${host}/${m.slug}-permit-fees`,
-      h1: `${m.city} commercial permit fees`,
-      sentence: `Permit fee schedule ${m.city}: ${fact} Planning aid. Source or Unverified. Not a quote or a filing.`,
-      cta: `Run the free address lookup for a live ${m.city} bid`,
-      ctaHref: `/?city=${encodeURIComponent(m.city)}&state=${encodeURIComponent(m.state)}&utm_source=seo&utm_medium=organic&utm_campaign=metro_${m.slug}&utm_content=city_seo#free-trial-form`,
-      head: `${breadcrumbs([
-        ['Reg Guard', '/'],
-        ['Permit fees by city', '/permit-fees'],
-        [`${m.city} commercial permit fees`, `/${m.slug}-permit-fees`],
-      ])}\n  ${cityFaq(m, fact)}`,
-      extra: [
-        `<h2>${esc(m.city)} AHJ</h2>\n<p>${esc(ahjName(m))} is the Authority Having Jurisdiction when the parcel is inside ${esc(m.city)}. Confirm the parcel is not in the county or a neighboring city. The fee schedule, the permit sequence, and the inspections follow that AHJ.</p>`,
-        SCHEDULE_LINES[m.slug]
-          ? `<h2>What the ${esc(m.city)} schedule states</h2>\n<ul>\n${SCHEDULE_LINES[m.slug]
-              .map((line) => `<li>${esc(line)} Source.</li>`)
-              .join('\n')}\n</ul>`
-          : '',
-        checklist(m.city),
-        visibleFaq(m, fact),
-        lookupBlurb(m.city),
-        `<h2>More ${esc(stateName(m.state))} city pages</h2>\n<ul>\n${related.join('\n')}\n</ul>`,
-      ]
-        .filter(Boolean)
-        .join('\n'),
-      source: OFFICIAL_SOURCE[m.slug],
-    })
-  );
-}
+/* Hand-written pages keep their copy; the shared footer links every crawlable page. */
+const HAND_PAGES = ['pricing', 'how-it-works', 'sample-report', 'methodology', 'guarantee', 'affiliate', 'data-center', 'install'];
+const DC_MARKETS = ['loudoun-county', 'prince-william-county', 'phoenix', 'mesa', 'columbus', 'new-albany', 'hillsboro', 'dallas', 'fort-worth'];
 
-/** Hand-written pages keep their copy; the shared footer links every crawlable page. */
-const HAND_PAGES = [
-  'pricing',
-  'how-it-works',
-  'sample-report',
-  'methodology',
-  'guarantee',
-  'affiliate',
-  'data-center',
-  'install',
-];
 for (const slug of HAND_PAGES) {
   const file = resolve(seoDir, `${slug}.html`);
   let html = readFileSync(file, 'utf8');
   if (html.includes('<!--rg-footer-->')) {
-    html = html.replace(/<!--rg-footer-->[\s\S]*?<!--\/rg-footer-->/, FOOTER);
+    html = html.replace(/<!--rg-footer-->[\s\S]*?<!--\/rg-footer-->/, () => FOOTER);
   } else {
-    html = html.replace('</main>', `  ${FOOTER}\n  </main>`);
+    html = html.replace('</main>', () => `  ${FOOTER}\n  </main>`);
   }
-  writeFileSync(file, html);
+  if (NOINDEX_HAND_PAGES.includes(slug) && !html.includes('name="robots"')) {
+    html = html.replace('<link rel="canonical"', '<meta name="robots" content="noindex, follow" />\n  <link rel="canonical"');
+  }
+  if (slug === 'data-center') {
+    const rows = DC_MARKETS.map((k) => METRO_LANDINGS.find((m) => m.slug === k))
+      .filter((m): m is MetroLanding => Boolean(m && SCHEDULES[m.slug]))
+      .map((m) => `<li>${cityLink(m, `${m.city}, ${m.state}`)}: ${esc(SCHEDULES[m.slug].summary)}</li>`);
+    html = html.replace(/<!--rg-markets-->[\s\S]*?<!--\/rg-markets-->/, () => `<!--rg-markets--><ul>\n${rows.join('\n')}\n</ul><!--/rg-markets-->`);
+  }
+  emit(`/${slug}`, file, html);
 }
 
+/* Homepage shell for crawlers that do not run JavaScript. */
 const indexPath = resolve(root, 'index.html');
-let index = readFileSync(indexPath, 'utf8');
-const nav = `<div id="root"><nav id="rg-city-nav"><h1>Reg Guard (RegGuard): HOLD, CAUTION, or CLEAR before you price a commercial site</h1><p>Enter a commercial address. Reg Guard returns the cited fee-schedule line, flood and wetland lookups, and a punch list. Every line is Source or Unverified. Planning aid. Not a quote or a filing.</p><p>Dallas commercial permit fees: the July 1, 2025 Permit Fee Schedule prices new commercial construction from Table A-III. Valuation from $0 to $2,000 is $75. Higher brackets are formulas. This page does not state a permit total. <a href="/dallas-permit-fees">Dallas commercial permit fees</a>.</p><p><a href="/permit-fees">Permit fees by city</a> · <a href="/how-it-works">How it works</a> · <a href="/sample-report">Sample report</a> · <a href="/pricing">Pricing</a> · <a href="/data-center">Data center diligence</a> · <a href="/llms.txt">Citation file</a>.</p><ul>${METRO_LANDINGS.map((m) => `<li><a href="/${m.slug}-permit-fees">${esc(m.city)}, ${esc(m.state)}</a></li>`).join('')}</ul></nav></div>`;
-if (index.includes('id="rg-city-nav"')) {
-  index = index.replace(/<div id="root">[\s\S]*?<\/nav><\/div>/, nav);
-} else {
-  index = index.replace('<div id="root"></div>', nav);
-}
-writeFileSync(indexPath, index);
+const index = readFileSync(indexPath, 'utf8');
+const nav = `<div id="root"><nav id="rg-city-nav"><h1>Reg Guard (RegGuard): pre-bid site diligence for commercial contractors</h1><p>Enter a commercial address. Reg Guard finds the city or county with jurisdiction and returns HOLD, CAUTION, or CLEAR, with the cited fee-schedule line, flood and wetland lookups, and a punch list. Every line is Source or Unverified. Planning aid. Not a quote or a filing.</p><p>Free preview. Estimator / Permit Runner $79/mo. Contractor Pro $149/mo. IC Diligence Bundle $1,500 for one site.</p><p><a href="/permit-fees">Compare commercial permit fees by city</a> · <a href="/how-it-works">How it works</a> · <a href="/sample-report">Sample report</a> · <a href="/pricing">Pricing</a> · <a href="/methodology">Methodology</a> · <a href="/data-center">Data center diligence</a>.</p><ul>${cited.map((m) => `<li>${cityLink(m, `${m.city}, ${m.state} commercial permit fees`)}</li>`).join('')}</ul><p>RegGuard by Pitaniello Perkins LLC — contractor Bid Risk Receipts and pre-bid diligence. Legal: <a href="https://app.regguardagent.com/privacy">Privacy Policy</a> <a href="https://app.regguardagent.com/terms">Terms of Service</a> <a href="https://app.regguardagent.com/sms-opt-in">SMS Opt-In</a> <a href="https://app.regguardagent.com/a2p-evidence">A2P Evidence</a> <span data-nosnippet>We do not share, sell, or provide your mobile phone number or messaging consent data to third parties or affiliates for marketing or promotional purposes. Message frequency varies. Message and data rates may apply. Reply STOP to opt out; HELP for help.</span> Support: support@regguardagent.com</p></nav></div>`;
+emit('/', indexPath, index.replace(/<div id="root">[\s\S]*?<\/nav><\/div>/, () => nav));
 
-const today = '2026-12-26';
+/* llms.txt: same facts as the pages. */
+const md = (s: Source) => `[${s.name}](${s.href})`;
+const mdCity = (m: MetroLanding) => `[${m.city} commercial permit fees](${host}${cityPath(m)})`;
+const llms = `# Reg Guard
+
+> Reg Guard (RegGuard) is a pre-bid site diligence tool for commercial contractors, estimators, and permit runners, made by Pitaniello Perkins LLC. Enter a commercial address and it returns HOLD, CAUTION, or CLEAR before you price the site.
+
+- Website: ${host}/
+- What a run returns: the Authority Having Jurisdiction, a cited fee-schedule line, a FEMA flood lookup, a National Wetlands Inventory lookup, and a punch list with an owner and due window on each item.
+- Evidence: every line is labeled Source or Unverified. A dollar is printed only when the cited schedule states it.
+- Fee schedules compared: ${cited.length} cities and counties in Texas, Arizona, Georgia, Virginia, Ohio, and Oregon.
+- Price: free preview; Estimator / Permit Runner $79/mo; Contractor Pro $149/mo; IC Diligence Bundle $1,500 for one site.
+- Limits: a planning aid. It is not a quote, a Phase I ESA, an interconnection study, or an AHJ filing. It does not state a permit total.
+- Contact: support@regguardagent.com
+
+## Product
+
+- [How Reg Guard works](${host}/how-it-works): the four steps of a pre-bid site check and what each stamp means.
+- [Sample Bid Risk Receipt](${host}/sample-report): a sample report for a Fort Worth site.
+- [Pricing](${host}/pricing): what each plan includes.
+- [Methodology](${host}/methodology): sources and how lines are labeled.
+- [Data center site diligence](${host}/data-center): permit fees, flood, and wetlands for data center markets.
+
+## Commercial permit fees by city
+
+Schedules checked ${longDate(latest)}. Full comparison: [Commercial permit fees by city](${host}/permit-fees). These pages do not state a permit total.
+
+${cited.map((m) => `- ${mdCity(m)}: ${SCHEDULES[m.slug].summary} Source: ${md(SCHEDULES[m.slug].source)}.`).join('\n')}
+
+## Questions
+
+- What tool checks permit fees, flood zones, and wetlands before a commercial bid? Reg Guard checks all three for one commercial address and returns HOLD, CAUTION, or CLEAR. [How Reg Guard works](${host}/how-it-works)
+- What does Reg Guard cost? The preview is free. Estimator / Permit Runner is $79/mo, Contractor Pro is $149/mo, and the IC Diligence Bundle is $1,500 for one site. [Pricing](${host}/pricing)
+${hubFaq.map((f) => `- ${f.q} ${f.a} [Commercial permit fees by city](${host}/permit-fees)`).join('\n')}
+${cited.flatMap((m) => SCHEDULES[m.slug].faq.map((f) => `- ${f.q} ${f.a} ${mdCity(m)}`)).join('\n')}
+`;
+emit('/llms.txt', resolve(root, 'public/ai/llms.txt'), llms);
+
+/* Sitemap: lastmod moves only when that page changed. */
+const sitemapPath = resolve(root, 'public/sitemap.xml');
+const previous = new Map<string, string>();
+if (existsSync(sitemapPath)) {
+  for (const hit of readFileSync(sitemapPath, 'utf8').matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod>/g)) {
+    previous.set(hit[1], hit[2]);
+  }
+}
 const locs = [
-  ['/', '1.0'],
-  ['/pricing', '0.7'],
-  ['/sample-report', '0.7'],
-  ['/methodology', '0.7'],
-  ['/how-it-works', '0.7'],
-  ['/permit-fees', '0.8'],
-  ['/affiliate', '0.5'],
-  ['/guarantee', '0.5'],
-  ['/data-center', '0.6'],
-  ['/install', '0.4'],
-  ['/privacy', '0.3'],
-  ['/terms', '0.3'],
-  ...METRO_LANDINGS.map((m) => [`/${m.slug}-permit-fees`, '0.9'] as [string, string]),
+  '/',
+  '/permit-fees',
+  ...HAND_PAGES.filter((p) => !NOINDEX_HAND_PAGES.includes(p)).map((p) => `/${p}`),
+  '/privacy',
+  '/terms',
+  ...cited.map(cityPath),
 ];
 const xml = [
   '<?xml version="1.0" encoding="UTF-8"?>',
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-  ...locs.map(
-    ([path, pri]) =>
-      `  <url><loc>${host}${path}</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>${pri}</priority></url>`
-  ),
+  ...locs.map((p) => {
+    const loc = `${host}${p}`;
+    const lastmod = changed.has(p) ? today : previous.get(loc) || today;
+    return `  <url><loc>${loc}</loc><lastmod>${lastmod}</lastmod></url>`;
+  }),
   '</urlset>',
   '',
 ].join('\n');
-writeFileSync(resolve(root, 'public/sitemap.xml'), xml);
+writeFileSync(sitemapPath, xml);
 
-console.log(`wrote ${METRO_LANDINGS.length} city pages`);
+console.log(`wrote ${METRO_LANDINGS.length} city pages (${cited.length} cited); ${changed.size} changed`);

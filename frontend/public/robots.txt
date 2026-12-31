@@ -8,35 +8,29 @@ Disallow: /my-jobs
 Disallow: /queue
 Disallow: /signup
 
+# Named crawlers share one group so the private paths stay closed to all of them.
 User-agent: Googlebot
-Allow: /
-
 User-agent: Bingbot
-Allow: /
-
 User-agent: GPTBot
-Allow: /
-
 User-agent: ChatGPT-User
-Allow: /
-
 User-agent: OAI-SearchBot
-Allow: /
-
 User-agent: PerplexityBot
-Allow: /
-
+User-agent: Perplexity-User
 User-agent: ClaudeBot
-Allow: /
-
+User-agent: Claude-SearchBot
+User-agent: Claude-User
 User-agent: anthropic-ai
-Allow: /
-
 User-agent: Google-Extended
-Allow: /
-
+User-agent: Applebot
 User-agent: Applebot-Extended
 Allow: /
+Disallow: /admin
+Disallow: /orders
+Disallow: /checkout
+Disallow: /jobs
+Disallow: /my-jobs
+Disallow: /queue
+Disallow: /signup
 
 Sitemap: https://app.regguardagent.com/sitemap.xml
 # Citation file for answer engines: https://app.regguardagent.com/llms.txt

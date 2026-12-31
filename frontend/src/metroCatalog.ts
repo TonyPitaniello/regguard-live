@@ -23,8 +23,7 @@ export const METRO_LANDINGS: MetroLanding[] = [
       'Electrical permit amounts are on the Jan 2, 2026 schedule (Ordinance 2025-11-4). $75 on that schedule is the first reinspection, not the permit total.',
       'Every line is Source or Unverified — forward only what you can defend',
     ],
-    feeNote:
-      'Ordinance 2025-11-4 states the floor-area inspection lines and the $75 first reinspection. No single electrical total is stated for a multi-building campus.',
+    feeNote: 'Plano prices a commercial building permit from valuation on Table 1 of Ordinance 2025-11-4. At $500,001 and over the fee is $5.25 per $1,000.00 of valuation, and the plan review deposit is 65% of the building permit fee. This page does not state a permit total.',
     samplePdf: true,
   },
   {
@@ -52,8 +51,7 @@ export const METRO_LANDINGS: MetroLanding[] = [
       'Source or Unverified on every punch line',
       'Next step is Estimator ($79/mo) for the Receipt the GC can keep. The $1,500 bundle is for one capital site, not this page',
     ],
-    feeNote:
-      'The FY 2026-27 commercial schedule went into effect on October 1, 2026. The commercial building plan review and permit PDF, updated October 12, 2026, states the base fees and the square-foot lines. It does not state a permit total without an official building area. Retrieved December 17, 2026.',
+    feeNote: 'Austin prices commercial new construction by floor area, with separate building, electrical, mechanical, plumbing, and energy fees. For most occupancies the building base fee is $247.77 and the plan review base fee is $3,204.30. This page does not state a permit total.',
   },
   {
     slug: 'frisco',
@@ -66,8 +64,7 @@ export const METRO_LANDINGS: MetroLanding[] = [
       'Do not copy a Plano fee line onto a Frisco bid',
       'Forward the receipt. Sharing the free page does not unlock the punch',
     ],
-    feeNote:
-      'Commercial building permit: 80% of the Table 1-A valuation fee. Non-refundable application fee: $300. Commercial reinspection: $75. That line is not the permit total.',
+    feeNote: 'Frisco prices a commercial building permit at 80% of the Table 1-A valuation fee on its October 1, 2026 schedule. The non-refundable application fee is $300.00 and commercial reinspection is $75.00. This page does not state a permit total.',
   },
   {
     slug: 'fort-worth',
@@ -80,8 +77,7 @@ export const METRO_LANDINGS: MetroLanding[] = [
       'Source or Unverified on every line',
       'Forward the receipt to your GC — planning aid, not a quote',
     ],
-    feeNote:
-      'Ordinance 26-28781 Table 1-B states the $33.08 permit application fee and the $16.87 technology fee. Table 1-C-1 states $102.00 for 0 to 30 sq. ft. in use groups A, B, E, H, I, and M. Those lines are not a permit total, and they are not added together.',
+    feeNote: 'Fort Worth prices new commercial construction by floor area on Table 1-C-1. For use groups A, B, E, H, I, and M, buildings over 18,000 sq. ft. are $8,001.00 plus $0.26 for each additional square foot. Remodels follow the Table 1-A valuation schedule. This page does not state a permit total.',
   },
   {
     slug: 'round-rock',
@@ -90,11 +86,11 @@ export const METRO_LANDINGS: MetroLanding[] = [
     title: 'Round Rock TX permit fees & pre-bid gotchas',
     headline: 'Pre-bid diligence for Round Rock sites',
     bullets: [
-      'Remodel, finish-out, and addition permits follow the valuation table in the August 2023 fees summary. Re-inspection on that summary is $75. The summary\'s example does not match its table, so no permit total is stated here.',
+      'Round Rock prices remodels, finish-outs, and additions from project value, plus a fire inspection fee. Its August 2023 summary prints no rate for new commercial construction and sends applicants to the Chief Building Official.',
       'Do not assume Austin Design Criteria',
       'Forwardable Bid Risk Receipt for the GC file',
     ],
-    feeNote: 'The permit follows the valuation bracket on the Round Rock Planning & Development Fees Summary. This page does not state a permit total.',
+    feeNote: 'Round Rock prices remodels, finish-outs, and additions from project value, plus a fire inspection fee. Its August 2023 summary prints no rate for new commercial construction and sends applicants to the Chief Building Official. This page does not state a permit total.',
   },
   {
     slug: 'arlington',
@@ -103,11 +99,11 @@ export const METRO_LANDINGS: MetroLanding[] = [
     title: 'Arlington TX permit fees & pre-bid gotchas',
     headline: 'Bid-day CYA for Arlington AHJ work',
     bullets: [
-      'Commercial building permits and plan review follow the city fee schedule. Phase 2 took effect Oct 1, 2025. This page does not state a permit total.',
+      'Arlington prices a commercial building permit from project valuation on Table 1 of its October 1, 2026 fee schedule. Valuation up to $2,000 is $325.00, and plan review is 35% of the building permit fee.',
       'Source or Unverified on every punch line',
       'Planning aid — not a sealed bid',
     ],
-    feeNote: 'This page does not state a permit total. No schedule states a contingency percent for this address.',
+    feeNote: 'Arlington prices a commercial building permit from project valuation on Table 1 of its October 1, 2026 fee schedule. Valuation up to $2,000 is $325.00, and plan review is 35% of the building permit fee. This page does not state a permit total.',
   },
   {
     slug: 'irving',
@@ -116,12 +112,11 @@ export const METRO_LANDINGS: MetroLanding[] = [
     title: 'Irving TX permit fees & pre-bid gotchas',
     headline: 'Forwardable receipt for Irving AHJ work',
     bullets: [
-      'Commercial building permit is $0.45 per square foot of the area of work, $1,200 minimum (Ordinances 2025-11146 and 2025-11165). Plan review is additional. That rate is not a permit total.',
+      'Irving prices a commercial building permit at $0.45 per square foot of the area of work, with a $1,200 minimum. Plan review is an additional 25% of the permit fee + $3 per unit.',
       'Do not copy a Dallas or Plano fee line onto an Irving bid',
       'Forward the receipt. Sharing the free page does not unlock the punch',
     ],
-    feeNote:
-      'Commercial building permit: $0.45 per square foot of the area of work, $1,200 minimum. Plan review is additional: 25% of the permit fee, plus $3 per unit for multifamily and mixed use with residential.',
+    feeNote: 'Irving prices a commercial building permit at $0.45 per square foot of the area of work, with a $1,200 minimum. Plan review is an additional 25% of the permit fee + $3 per unit. This page does not state a permit total.',
   },
   {
     slug: 'garland',
@@ -143,11 +138,11 @@ export const METRO_LANDINGS: MetroLanding[] = [
     title: 'McKinney TX permit fees & pre-bid gotchas',
     headline: 'Bid-day CYA for McKinney AHJ work',
     bullets: [
-      'Commercial permit fees are on the Permit Fees PDF linked from the city Fee Schedule page. This page does not state a permit total.',
+      'McKinney prices a commercial building permit from the cost of construction. At $1,000,001.00 and up the fee is $5,608.75 plus $3.15 for each additional $1,000.00, and commercial plan review is $200.00.',
       'Do not copy a Plano or Frisco fee line onto a McKinney bid',
       'Planning aid. Not a quote, a permit total, or a filing.',
     ],
-    feeNote: 'Open the Permit Fees PDF on the McKinney Fee Schedule page before filing. This page does not state a permit total.',
+    feeNote: 'McKinney prices a commercial building permit from the cost of construction. At $1,000,001.00 and up the fee is $5,608.75 plus $3.15 for each additional $1,000.00, and commercial plan review is $200.00. This page does not state a permit total.',
   },
   {
     slug: 'richardson',
@@ -156,12 +151,11 @@ export const METRO_LANDINGS: MetroLanding[] = [
     title: 'Richardson TX permit fees & pre-bid gotchas',
     headline: 'Forwardable Bid Risk Receipt for Richardson sites',
     bullets: [
-      'The permit fee schedule is the PDF linked from Building Inspection forms. This page does not state a permit total.',
+      'Richardson prices a new finished non-residential building by floor area. From 0 to 2,500 sq. ft. the fee is a $1,200.00 minimum; 2,501 to 10,000 sq. ft. is $200.00 + $0.40 / sq. ft.',
       'Source or Unverified on every line',
       'Forward the receipt to the GC. The punch the GC can keep stays on Estimator',
     ],
-    feeNote:
-      'New finished building, 0 to 2,500 sq. ft.: $1,200 minimum. 2,501 to 10,000 sq. ft.: $200 plus $0.40 per sq. ft. Commercial additions, alterations, repairs, and remodels: 1% of market value, $225 minimum. Re-inspection: $50.',
+    feeNote: 'Richardson prices a new finished non-residential building by floor area. From 0 to 2,500 sq. ft. the fee is a $1,200.00 minimum; 2,501 to 10,000 sq. ft. is $200.00 + $0.40 / sq. ft. This page does not state a permit total.',
   },
   {
     slug: 'carrollton',
@@ -170,11 +164,11 @@ export const METRO_LANDINGS: MetroLanding[] = [
     title: 'Carrollton TX permit fees & pre-bid gotchas',
     headline: 'Pre-bid diligence for Carrollton AHJ work',
     bullets: [
-      'New commercial work is $6 per $1,000 of value, $125 minimum, on the Building Inspection fees page. $125 is the application fee. $50 is the re-inspection, not the permit total.',
+      'Carrollton prices new commercial work, remodels, and finish-outs at $6.00 per $1,000.00 of valuation, with a $125.00 minimum. The nonrefundable application fee is $125.00.',
       'Do not use Plano or Dallas fee lines',
       'Not a quote — a Bid Risk Receipt',
     ],
-    feeNote: 'Confirm the comprehensive fee schedule. The Building Inspection fees page says it is not the full schedule.',
+    feeNote: 'Carrollton prices new commercial work, remodels, and finish-outs at $6.00 per $1,000.00 of valuation, with a $125.00 minimum. The nonrefundable application fee is $125.00. This page does not state a permit total.',
   },
   {
     slug: 'houston',
@@ -183,11 +177,11 @@ export const METRO_LANDINGS: MetroLanding[] = [
     title: 'Houston TX permit fees & pre-bid gotchas',
     headline: 'Bid-day CYA for City of Houston work',
     bullets: [
-      'Commercial building permit follows the 2026 valuation table on the Houston Permitting Center schedule. Plan review is 25% of the estimated building permit fee and is non-refundable. This page does not state a permit total.',
+      'Houston prices a structural building permit by valuation. On the fees dated January 1, 2027, the $1,000,001 to $5,000,000 bracket is $4,495.69 plus $3.74 for each additional $1,000, and the minimum permit fee is $92.53.',
       'Pasadena, Sugar Land, and The Woodlands are different schedules',
       'Next step is Estimator ($79/mo). Forwarding this page does not unlock the punch',
     ],
-    feeNote: 'City of Houston only. The permit follows the valuation bracket on the 2026 Houston Permitting Center schedule. This page does not state a permit total.',
+    feeNote: 'Houston prices a structural building permit by valuation. On the fees dated January 1, 2027, the $1,000,001 to $5,000,000 bracket is $4,495.69 plus $3.74 for each additional $1,000, and the minimum permit fee is $92.53. This page does not state a permit total.',
   },
   {
     slug: 'san-antonio',
@@ -200,7 +194,7 @@ export const METRO_LANDINGS: MetroLanding[] = [
       'Do not use the residential square-foot table on a commercial bid',
       'Next step is Estimator ($79/mo). The $1,500 bundle is for one capital site, not this page',
     ],
-    feeNote: 'The FY 2027 Development Fee Schedule, revised October 2026, prices the commercial permit by valuation bracket. The $0 to $1,000 bracket is $115.00. Higher brackets are formulas. This page does not state a permit total. SAWS fees are a separate section.',
+    feeNote: 'San Antonio prices a commercial building permit by valuation on its FY 2027 schedule. Over $75,000 the fee is $644.00 + $2.30 per $1,000 over $75,000, and two 4% surcharges apply unless noted. This page does not state a permit total.',
   },
   {
     slug: 'phoenix',
@@ -213,7 +207,7 @@ export const METRO_LANDINGS: MetroLanding[] = [
       'Re-inspection is $195 each in the cases the schedule names. Temporary certificate of occupancy is $780 per request.',
       'A Table A bracket is not the permit total.',
     ],
-    feeNote: 'The building permit follows Table A. $195 is the re-inspection. $780 is the temporary certificate of occupancy. This page does not state a permit total.',
+    feeNote: 'Phoenix prices a commercial building permit from valuation on Table A of its January 20, 2026 schedule. The $200,001 - $1,000,000 bracket is $2,053 plus $9 for each additional $1,000, and plan review over $50K is 80% of the permit fee. This page does not state a permit total.',
   },
   {
     slug: 'mesa',
@@ -226,7 +220,7 @@ export const METRO_LANDINGS: MetroLanding[] = [
       'Factory-built site review is $263 per unit. The civil engineering deposit is $390 per sheet.',
       'The four percent technology fee is not added on this page.',
     ],
-    feeNote: 'The commercial permit follows the valuation table. $263 and $390 are the stated flat lines. This page does not state a permit total.',
+    feeNote: 'Mesa prices a commercial building permit from valuation on its Commercial Rate Table. The $25,000 to $500,000 bracket is $500.00 plus $10.00 for each $1,000 over $25,000, and a 4% technology fee is added. This page does not state a permit total.',
   },
   {
     slug: 'atlanta',
@@ -239,7 +233,7 @@ export const METRO_LANDINGS: MetroLanding[] = [
       'The technology fee is $25 per permit.',
       'The rate is not printed as a permit total.',
     ],
-    feeNote: 'The building permit stays on the $7 per $1,000 row. $150 is the minimum. $25 is the technology fee. This page does not state a permit total.',
+    feeNote: 'Atlanta prices a building permit at $7 per $1,000 of cost of construction, with a $150 minimum. A $25 technology fee is charged per permit. This page does not state a permit total.',
   },
   {
     slug: 'loudoun-county',
@@ -251,7 +245,7 @@ export const METRO_LANDINGS: MetroLanding[] = [
       'The fee schedule effective July 1, 2022 prices a new building from the valuation formula.',
       'The minimum permit fee is $65. The new-building permit stays on the valuation formula.',
     ],
-    feeNote: 'The new-building permit stays on the valuation formula. $65 is the minimum permit fee.',
+    feeNote: 'Loudoun County prices a new commercial building as gross area × type of construction × a permit fee multiplier of .0062. The minimum permit fee is $65.00, and commercial alterations are 1.0 percent of total cost. This page does not state a permit total.',
   },
   {
     slug: 'prince-william-county',
@@ -263,7 +257,7 @@ export const METRO_LANDINGS: MetroLanding[] = [
       'The fee schedule effective July 1, 2026 prices new nonresidential construction per square foot.',
       'The minimum fee per structure or tenant space is $368.45, the total the table states.',
     ],
-    feeNote: 'The permit stays on the per-square-foot row. $368.45 is the stated minimum per structure or tenant space.',
+    feeNote: 'Prince William County prices new nonresidential complete buildings at $0.3019 per square foot of gross floor area, including surcharges. The minimum per structure or tenant space is $368.45. This page does not state a permit total.',
   },
   {
     slug: 'new-albany',
@@ -275,7 +269,7 @@ export const METRO_LANDINGS: MetroLanding[] = [
       'The commercial new-building structure base fee is $250. The inspection fee stays on the per-square-foot line.',
       'The inspection fee is per square foot. The 3 percent state fee is not added on this page.',
     ],
-    feeNote: 'The inspection stays on the per-square-foot line. $250 is the structure base fee. This page does not state a permit total.',
+    feeNote: 'New Albany prices a commercial new building with a $250.00 structure base fee plus a $0.05 per sq. ft. inspection fee. Plan review is $130.00 per hour, and a 3% state fee applies. This page does not state a permit total.',
   },
   {
     slug: 'columbus',
@@ -287,7 +281,7 @@ export const METRO_LANDINGS: MetroLanding[] = [
       'The 2026 schedule prices commercial new construction as a base plus an amount for each 10 gross square feet over 1,000.',
       'A single-inspection permit is $550. The new-construction permit stays on the area line.',
     ],
-    feeNote: 'The new-construction permit stays on the area line. $550 is the single-inspection permit. This page does not state a permit total.',
+    feeNote: 'Columbus prices commercial new construction on its 2026 schedule at $700 plus $7 for each 10 gross sq. ft. over 1,000 sq. ft. A new schedule takes effect January 13, 2027. This page does not state a permit total.',
   },
   {
     slug: 'hillsboro',
@@ -299,7 +293,7 @@ export const METRO_LANDINGS: MetroLanding[] = [
       'Building permits follow the valuation table.',
       'Reinspection under Section 108.8 is $64.90. The temporary certificate of occupancy is $150.',
     ],
-    feeNote: 'The building permit stays on the valuation table. $64.90 is the reinspection. $150 is the temporary certificate of occupancy.',
+    feeNote: 'Hillsboro prices a building permit from construction valuation. At $100,000 and up the fee is $630.15 plus $3.19 for each additional $1,000, and plan review is 65% of the permit fee. This page does not state a permit total.',
   },
 ];
 

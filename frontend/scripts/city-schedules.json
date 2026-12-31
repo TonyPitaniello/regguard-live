@@ -1,0 +1,1698 @@
+{
+  "arlington": {
+    "source": {
+      "href": "https://www.arlingtontx.gov/files/assets/city/v/1/planning-and-development-services/documents/permit-applications-amp-forms/planning-development-services-fee-schedule_10.1.2026_1.pdf",
+      "name": "Arlington Planning and Development Services Fee Schedule, effective October 1, 2026"
+    },
+    "extraSources": [],
+    "checked": "2026-12-31",
+    "basis": "Valuation",
+    "headline": "$1,119.50 for the first $100,000 plus $6.50 per additional $1,000, up to $500,000",
+    "summary": "Arlington prices a commercial building permit from project valuation on Table 1 of its October 1, 2026 fee schedule. Valuation up to $2,000 is $325.00, and plan review is 35% of the building permit fee.",
+    "meta": "Arlington commercial building permits follow Table 1; $0 to $2,000 valuation is $325.00 and plan review is 35% of the permit fee.",
+    "table": {
+      "caption": "Table 1: commercial building permit fee",
+      "columns": [
+        "Proposed project valuation",
+        "Fee"
+      ],
+      "rows": [
+        [
+          "$0 and up to $2,000",
+          "$325.00"
+        ],
+        [
+          "$2,001 and up to $25,000",
+          "$325.00 for the first $2,000 plus $9.00 for each additional $1,000, or fraction thereof, to and including $25,000"
+        ],
+        [
+          "$25,001 and up to $50,000",
+          "$532.00 for the first $25,000 plus $8.50 for each additional $1,000, or fraction thereof, to and including $50,000"
+        ],
+        [
+          "$50,001 and up to $100,000",
+          "$744.50 for the first $50,000 plus $7.50 for each additional $1,000, or fraction thereof, to and including $100,000"
+        ],
+        [
+          "$100,001 and up to $500,000",
+          "$1,119.50 for the first $100,000 plus $6.50 for each additional $1,000, or fraction thereof, to and including $500,000"
+        ],
+        [
+          "$500,001 and up to $1,000,000",
+          "$3,719.50 for the first $500,000 plus $5.00 for each additional $1,000, or fraction thereof, to and including $1,000,000"
+        ],
+        [
+          "$1,000,001 and up to $2,500,000",
+          "$6,219.50 for the first $1,000,000 plus $4.25 for each additional $1,000, or fraction thereof, to and including $2,500,000"
+        ],
+        [
+          "$2,500,001 and up to $5,000,000",
+          "$12,594.50 for the first $2,500,000 plus $4.00 for each additional $1,000, or fraction thereof to and including $5,000,000."
+        ],
+        [
+          "$5,000,001 and up",
+          "$22,594.50 for the first $5,000,000 plus $3.00 for each additional $1,000, or fraction thereof"
+        ]
+      ]
+    },
+    "other": [
+      "Plan review: non-refundable fee assessed at 35% of the building permit fee, due at submittal.",
+      "Additions, alterations, remodels, and repairs: based on valuation, Table 1.",
+      "Reinspection fee: $200.00.",
+      "Certificate of Occupancy, new tenant: $100.00.",
+      "Temporary CO Fee: $150.00.",
+      "Demolish, wreck, raze, or dismantle a building or structure within the City: $200.00 per building.",
+      "Penalty for Work Without a Permit (in addition to the permit fee charged): Equal to the permit fee.",
+      "Electrical, mechanical, and plumbing permits associated with a new construction building permit: $100.00 per trade.",
+      "Phased permit request for larger structures with valuation over $20M: $5,000.00."
+    ],
+    "notes": [
+      "Commercial Building permit fees, including Multi-Family, for new construction, additions, alterations, remodels and repairs are based on the declared valuation of the proposed work, including architectural, structural, electrical, plumbing, mechanical work, paving, parking, drive approach, and the contractor's profit.",
+      "A building permit application is not considered received until the plan review fee has been paid.",
+      "The Building Official may require the applicant to verify the declared value.",
+      "If applicable, a fire code inspection fee will be collected with the building inspection fee for a Certificate of Occupancy."
+    ],
+    "faq": [
+      {
+        "q": "When is Arlington's commercial plan review fee due?",
+        "a": "The non-refundable plan review fee is assessed at 35% of the building permit fee at the time of submittal. A building permit application is not considered received until the plan review fee has been paid."
+      },
+      {
+        "q": "How does Arlington price a commercial remodel or alteration?",
+        "a": "Additions, alterations, remodels, and repairs use Table 1, the same valuation table used for new commercial construction."
+      }
+    ]
+  },
+  "atlanta": {
+    "source": {
+      "href": "https://www.atlantaga.gov/government/departments/city-planning/zoning-development-permitting-services/getting-started-with-our-zd-p-services",
+      "name": "Atlanta zoning, development, and permitting fee tables"
+    },
+    "extraSources": [],
+    "checked": "2026-12-31",
+    "basis": "Valuation",
+    "headline": "$7 per $1,000 of construction cost, $150 minimum",
+    "summary": "Atlanta prices a building permit at $7 per $1,000 of cost of construction, with a $150 minimum. A $25 technology fee is charged per permit.",
+    "meta": "Atlanta building permits are $7 per $1,000 of Cost of Construction, with a $150 minimum and a $25 technology fee per permit.",
+    "table": {
+      "caption": "Building permit fees",
+      "columns": [
+        "Fee",
+        "Rate"
+      ],
+      "rows": [
+        [
+          "Building permit",
+          "$7 per $1,000 of cost of construction, $150 minimum"
+        ],
+        [
+          "Technology fee",
+          "$25 per permit"
+        ],
+        [
+          "Permit extension",
+          "$110 each"
+        ],
+        [
+          "Change of contractor or record change",
+          "$50 each"
+        ]
+      ]
+    },
+    "other": [
+      "Certificate of Occupancy, New Commercial Building 1-7 Stories: $200 per floor.",
+      "Certificate of Occupancy, New Commercial Building over 7 Stories: $300 per floor.",
+      "Certificate of Occupancy, Commercial Interior Alterations: $100 per suite.",
+      "Certificate of Completion: $100 per permit.",
+      "Demolition: Commercial Buildings: $1,860 each.",
+      "Repair work with a total valuation under $10,000.00: no permit or permit fee, provided the work is otherwise lawful.",
+      "Mechanical, electrical, and plumbing permits: $150 base fee each. Additional trade fees apply based on project scope."
+    ],
+    "notes": [
+      "The getting-started page says to use these tables as a baseline reference and to refer to Table 100 of Appendix B for more information on building valuation.",
+      "Effective Monday, September 14, 2026, credit card processing fees for Accela Automation payments that include permitting fees are charged to the customer. Personal check, eCheck, and ACH continue at no additional cost.",
+      "On landmark or historic property under Chapter 20 of the zoning ordinance, that exemption does not apply to exterior work. Repair work there is exempt only under $2,500.00."
+    ],
+    "faq": [
+      {
+        "q": "What does an Atlanta certificate of occupancy cost for a new commercial building?",
+        "a": "Atlanta lists $200 per floor for a new commercial building of 1-7 stories and $300 per floor for one over 7 stories. Commercial interior alterations are $100 per suite."
+      },
+      {
+        "q": "When is Atlanta repair work exempt from a permit fee?",
+        "a": "No permit or permit fee is required for any repair work to a non-residential structure with a total valuation of less than $10,000.00, provided the work is otherwise lawful. On Chapter 20 historic or landmark property, that exemption does not apply to exterior work; repair work there is exempt only when total valuation is less than $2,500.00."
+      }
+    ]
+  },
+  "austin": {
+    "source": {
+      "href": "https://austin.widen.net/s/jwhpzhhrnp/fees_commercial",
+      "name": "Austin commercial building plan review and permit fees, effective October 1, 2026"
+    },
+    "extraSources": [],
+    "checked": "2026-12-31",
+    "basis": "Floor area",
+    "headline": "$247.77 building base fee for most occupancies, plus trade fees",
+    "summary": "Austin prices commercial new construction by floor area, with separate building, electrical, mechanical, plumbing, and energy fees. For most occupancies the building base fee is $247.77 and the plan review base fee is $3,204.30.",
+    "meta": "Austin commercial permit fees effective October 1, 2026: $247.77 building base fee and $3,204.30 plan review base fee for most occupancies.",
+    "table": {
+      "caption": "Commercial new construction permit fees, occupancy groups A, B, E, F, H, I, M, S, U",
+      "columns": [
+        "Floor area",
+        "Building",
+        "Electrical",
+        "Mechanical",
+        "Plumbing",
+        "Energy"
+      ],
+      "rows": [
+        [
+          "Base Fee",
+          "$247.77",
+          "$339.52",
+          "$276.16",
+          "$378.11",
+          "$70.98"
+        ],
+        [
+          "1,001-5,000 sq. ft.",
+          "$318.74",
+          "$410.50",
+          "$347.14",
+          "$449.09",
+          "$70.98"
+        ],
+        [
+          "Per additional sq. ft. over 1,000",
+          "$0.03265",
+          "$0.03549",
+          "$0.03123",
+          "$0.03549",
+          "$0.00177"
+        ],
+        [
+          "5,001-10,000 sq. ft.",
+          "$449.34",
+          "$552.45",
+          "$474.89",
+          "$591.04",
+          "$78.07"
+        ],
+        [
+          "Per additional sq. ft. over 5,000",
+          "$0.05678",
+          "$0.05678",
+          "$0.03691",
+          "$0.05678",
+          "$0.00142"
+        ],
+        [
+          "10,001-25,000 sq. ft.",
+          "$733.24",
+          "$836.35",
+          "$659.43",
+          "$874.94",
+          "$85.17"
+        ],
+        [
+          "Per additional sq. ft. over 10,000",
+          "$0.00468",
+          "$0.00937",
+          "$0.01420",
+          "$0.0092",
+          "$0.0005"
+        ],
+        [
+          "25,001-50,000 sq. ft.",
+          "$804.21",
+          "$978.30",
+          "$883.71",
+          "$1,016.89",
+          "$92.27"
+        ],
+        [
+          "Per additional sq. ft. over 25,000",
+          "$0.008518",
+          "$0.011356",
+          "$0.002840",
+          "$0.011356",
+          "$0.00028"
+        ],
+        [
+          "50,001 sq. ft. and above",
+          "$1,017.14",
+          "$1,262.20",
+          "$954.69",
+          "$1,300.79",
+          "$99.37"
+        ],
+        [
+          "Per additional sq. ft. over 50,000",
+          "$0.002413",
+          "$0.007381",
+          "$0.005962",
+          "$0.004542",
+          "$0.000095"
+        ],
+        [
+          "Per Additional Floor",
+          "$12.35",
+          "$12.35",
+          "$12.35",
+          "$12.35",
+          "$12.35"
+        ]
+      ]
+    },
+    "other": [
+      "Plan review application processing fee: $145.89.",
+      "Plan review, initial submittal, occupancies A, B, E, F, I, M, R, S, or U: $3,204.30 base fee. 1,501-5,000 sq. ft.: $3,421.52 + $0.1870 per sq. ft. over 1,500. 10,001-25,000 sq. ft.: $4,762.80 + $0.05917 per sq. ft. over 10,000.",
+      "Plan resubmittal: $445.85 minor (one discipline), $934.59 major (two or more disciplines).",
+      "New warehouse space and parking garages, building base fee: $176.79.",
+      "Shell buildings, building base fee: $307.39.",
+      "Remodel, repair, and alterations, building base fee: $236.41.",
+      "Temporary building permit (foundation only): $847.06.",
+      "Reinspection: $70.98 per inspection. Permit fees include one inspection per required inspection type.",
+      "Temporary certificate of occupancy (expires after 90 days), building, mechanical, electrical, plumbing: $98.46.",
+      "Fire final (certificate of occupancy) inspection: $370.00.",
+      "Demolition permit: $139.55. Pre-demolition inspection: $169.88 each."
+    ],
+    "notes": [
+      "The permit fee is payable at the time of permit issuance for building and trade permits.",
+      "The new construction table for occupancy groups A, B, E, F, H, I, M, S, U covers all buildings except apartments, motels, hotels, warehouses, parking garages, and residences.",
+      "The review fee is payable at the time of submittal and is non-refundable unless the fee is collected in error by the City of Austin."
+    ],
+    "faq": [
+      {
+        "q": "When are Austin commercial plan review and permit fees due?",
+        "a": "The review fee is payable at submittal and is non-refundable unless the city collected it in error. The permit fee is payable when the building and trade permits are issued."
+      },
+      {
+        "q": "Does Austin use the same permit table for warehouses?",
+        "a": "No. New warehouse space and parking garages have their own table, with a building base fee of $176.79. Shell buildings also have a separate table, with a building base fee of $307.39."
+      }
+    ]
+  },
+  "carrollton": {
+    "source": {
+      "href": "https://ecode360.com/45829496",
+      "name": "Carrollton Code of Ordinances, Chapter 31 Comprehensive Fee Schedule"
+    },
+    "extraSources": [
+      {
+        "href": "https://www.cityofcarrollton.com/departments/departments-a-f/building-inspection/fees",
+        "name": "Carrollton Building Inspection fees page"
+      }
+    ],
+    "checked": "2026-12-31",
+    "basis": "Valuation",
+    "headline": "$6.00 per $1,000.00 of valuation, $125.00 minimum",
+    "summary": "Carrollton prices new commercial work, remodels, and finish-outs at $6.00 per $1,000.00 of valuation, with a $125.00 minimum. The nonrefundable application fee is $125.00.",
+    "meta": "Carrollton commercial permits are $6.00 per $1,000.00 valuation with a $125.00 minimum; the application fee is $125.00.",
+    "table": {
+      "caption": "Carrollton commercial building permit lines",
+      "columns": [
+        "Permit or service",
+        "Fee"
+      ],
+      "rows": [
+        [
+          "Application fee, nonrefundable",
+          "$125.00"
+        ],
+        [
+          "New commercial, apartments, accessory, additions, remodels, and finish-outs",
+          "$6.00 per $1,000.00 of valuation, $125.00 minimum"
+        ],
+        [
+          "Certificate of occupancy",
+          "$100.00"
+        ],
+        [
+          "Demolition",
+          "$125.00"
+        ],
+        [
+          "Re-inspection",
+          "$50.00"
+        ],
+        [
+          "Temporary buildings and trailers",
+          "$75.00"
+        ],
+        [
+          "Commercial permit utility release processing fee",
+          "$50.00"
+        ],
+        [
+          "Commercial permit storm water pollution protection plan inspection fee",
+          "$50.00"
+        ]
+      ]
+    },
+    "other": [
+      "Temporary certificate of occupancy: $100 (Building Inspection fees page).",
+      "Investigation fee for work started before the permit is issued: equal to the permit fee (Building Inspection fees page).",
+      "Special inspection: $50.00.",
+      "Single trade electrical, mechanical, plumbing, irrigation, fire sprinkler, or fire alarm: $4.00 per $1,000.00 valuation (minimum $75.00)."
+    ],
+    "notes": [
+      "Chapter 31 says project permits include plumbing, electrical, and mechanical permits and certificate of occupancy fees.",
+      "The Building Inspection fees page states that the application processing fee is paid at the time of application and the balance of fees must be paid prior to issuance of the permit.",
+      "The fees page states that total fees will be rounded up to the nearest whole dollar, and that the page is not necessarily comprehensive.",
+      "Construction fees, including building permit fees, are waived for property in a Neighborhood Empowerment Zone, subject to the printed exceptions."
+    ],
+    "faq": [
+      {
+        "q": "What is Carrollton's commercial remodel and finish-out permit rate?",
+        "a": "Chapter 31 lists new commercial, apartments, accessory, additions, remodels and finish-outs at $6.00 per $1,000.00 valuation, with a minimum of $125.00."
+      },
+      {
+        "q": "When is Carrollton's application fee paid?",
+        "a": "The Building Inspection fees page states that the application processing fee is to be paid at the time of application, and the balance of fees must be paid prior to issuance of the permit. Chapter 31 lists the application fee as nonrefundable at $125.00."
+      }
+    ]
+  },
+  "columbus": {
+    "source": {
+      "href": "https://www.columbus.gov/files/sharedassets/city/v/14/bzs/fee-schedule/2026-combined-development-related-fee-schedule.pdf",
+      "name": "Columbus 2026 Combined Development Related Fee Schedule"
+    },
+    "extraSources": [
+      {
+        "href": "https://www.columbus.gov/files/sharedassets/city/v/2/bzs/fee-schedule/2027-fee-schedule.pdf",
+        "name": "Columbus 2027 Fee Schedule, effective January 13, 2027"
+      }
+    ],
+    "checked": "2026-12-31",
+    "basis": "Floor area",
+    "headline": "$700 plus $7 per 10 gross sq. ft. over 1,000 (2026 schedule)",
+    "summary": "Columbus prices commercial new construction on its 2026 schedule at $700 plus $7 for each 10 gross sq. ft. over 1,000 sq. ft. A new schedule takes effect January 13, 2027.",
+    "meta": "Columbus 2026 commercial permit fees: $700 plus $7 per 10 gross sq. ft. over 1,000. The 2027 schedule raises that to $8 on January 13, 2027.",
+    "table": {
+      "caption": "2026 commercial and mixed-use building permit fees",
+      "columns": [
+        "Fee Description",
+        "Fee Amount"
+      ],
+      "rows": [
+        [
+          "New Construction, Additions, Alterations, and Accessory Structures, including Swimming Pools (includes 2 inspections)",
+          "$700 plus $7 for each 10 gross sq. ft. or portion thereof over 1,000 sq. ft. (not to exceed $500,000)"
+        ],
+        [
+          "Foundation (includes 2 inspections)",
+          "$700 plus $7 for each 10 gross sq. ft. or portion thereof over 1,000 sq ft (not to exceed $50,000)"
+        ],
+        [
+          "Single Inspection Permit (requires Building section approval)",
+          "$550"
+        ],
+        [
+          "Mechanical, Electrical, and Plumbing — Permit with 1 inspection",
+          "$550"
+        ],
+        [
+          "Mechanical, Electrical, and Plumbing — Permit with 2 inspections",
+          "$700"
+        ],
+        [
+          "Phased Construction - three or more phase projects (includes two inspections)",
+          "$650 (each phase) plus $4 for each 10 gross sq. ft. over 1,000 sq. ft. or portion thereof for each phase (not to exceed $500,000)"
+        ],
+        [
+          "Temporary Structures (tents, stages, etc.) (includes 1 inspection)",
+          "$500"
+        ],
+        [
+          "Demolition (includes 1 inspection)",
+          "$200 plus $80 per 1,000 sq. ft. or portion thereof (not to exceed $3,000)"
+        ]
+      ]
+    },
+    "other": [
+      "Commercial and Multi-Family Plan Revisions, Plan Review, and Preliminary Plan Review: First Hour $500; each additional hour or portion thereof $225.",
+      "Additional Inspection Trip: $225.",
+      "Certificate of Occupancy for an existing building not associated with a building permit - Commercial/Multi-Family (4 or more dwelling units): $700.",
+      "Partial Occupancy, Commercial & Multi-Family: $450. Time-Limited Occupancy: $650.",
+      "Working Without a Permit: Level 1 $200; Level 2 $750; Level 3 $1750; Level 4 $4000.",
+      "Permit Extensions (OBC 105.3): $100 per permit.",
+      "Advance Construction Start: $225.",
+      "After-Hours Inspection: fee for first 2 hours $650; each additional hour $225."
+    ],
+    "notes": [
+      "When applicable, base fees are per structure. All fees are due and payable at the time of submission. Fees that are based upon square footage refer to the gross square footage of all areas of construction as specified in C.C. 4113.43.",
+      "All fees are non-refundable except as expressly identified in Section 4113.17 of the Columbus City Code.",
+      "For new construction, additions, alterations, and accessory structures, there is no sq. ft. charge beyond the first permit for multiple permits with the same design submitted at the same time for the same parcel.",
+      "Phased construction for three or more phase projects must be pre-approved by the Chief Building Official."
+    ],
+    "faq": [
+      {
+        "q": "How does the 2026 Columbus schedule price commercial alterations?",
+        "a": "Commercial/ Mixed Use alterations use the same line as new construction: $700 plus $7 for each 10 gross sq. ft. or portion thereof over 1,000 sq. ft., not to exceed $500,000, and the permit includes 2 inspections."
+      },
+      {
+        "q": "When do Columbus permit fees change?",
+        "a": "Columbus has published a 2027 fee schedule effective January 13, 2027. On that schedule, commercial new construction is $700 plus $8 for each 10 gross sq. ft. over 1,000 sq. ft., and a single inspection permit is $600."
+      }
+    ],
+    "upcoming": "Columbus has published a 2027 fee schedule effective January 13, 2027. On that schedule, commercial new construction is $700 plus $8 for each 10 gross sq. ft. over 1,000 sq. ft., and a single inspection permit is $600."
+  },
+  "dallas": {
+    "source": {
+      "href": "https://dallascityhall.com/departments/sustainabledevelopment/buildinginspection/DCH%20documents/DSDFees%20%281%29.pdf",
+      "name": "Dallas Permit Fee Schedule, effective July 1, 2025"
+    },
+    "extraSources": [],
+    "checked": "2026-12-31",
+    "basis": "Valuation",
+    "headline": "valuation × 0.006325 + $400 for $200,001 – $900,000",
+    "summary": "The July 1, 2025 Permit Fee Schedule prices new commercial construction in Dallas from Table A-III. Valuation from $0 to $2,000 is $75. Higher brackets are formulas.",
+    "meta": "Dallas commercial permit fee schedule: Table A-III formulas for new construction and plan review at $0.046 per sq. ft. or $577, whichever is greater.",
+    "table": {
+      "caption": "Table A-III: new commercial construction permit fee",
+      "columns": [
+        "Value of proposed work",
+        "Permit fee"
+      ],
+      "rows": [
+        [
+          "$0 – 2,000",
+          "$75"
+        ],
+        [
+          "$2,000 – 25,000",
+          "valuation × 0.0095 + $100"
+        ],
+        [
+          "$25,001 – 60,000",
+          "valuation × 0.0075 + $100"
+        ],
+        [
+          "$60,001 – 200,000",
+          "valuation × 0.027665 + $350"
+        ],
+        [
+          "$200,001 – 900,000",
+          "valuation × 0.006325 + $400"
+        ],
+        [
+          "$900,001 – 1,500,000",
+          "valuation × 0.003895 + $500"
+        ],
+        [
+          "$1,500,001 – 2,500,000",
+          "valuation × 0.003862 + $700"
+        ],
+        [
+          "$2,500,001 – 5,000,000",
+          "valuation × 0.003630 + $850"
+        ],
+        [
+          "$5,000,000 – 10,000,000",
+          "valuation × 0.005095 + $1,100"
+        ],
+        [
+          "$10,000,000 or more",
+          "valuation × 0.002527 + $1,300"
+        ]
+      ]
+    },
+    "other": [
+      "Table A-III minimum inspection, 1 trade: $125.",
+      "Table A-III minimum inspection, 9 or more trades: $1,125.",
+      "Commercial plan review: $0.046 per sq. ft. or $577, whichever is greater.",
+      "Additional Inspection Service Fee: $125 per trade inspection.",
+      "Table B-I alterations or repairs, including standalone trade permits: $175 minimum.",
+      "Technology Permit Fee: $15 per document submitted.",
+      "Certificate of Occupancy - General Permit Fee: $375. Certificate of Occupancy - Temporary: $500.",
+      "Demolition: $205 + $0.21 for each square foot of floor area.",
+      "Reinspection: $75.",
+      "Fire sprinkler plan review: $0.015 per sq. ft. or $278, whichever is greater.",
+      "Work without a permit investigation: $100 per hour per trade."
+    ],
+    "notes": [
+      "Dallas calculates final permit fees at submittal from the specifics of each project. See Chapter 52 and Ordinance 33080.",
+      "A surcharge for planned development, specific-use permit, and deed-restricted areas is 10% of the total permit fee."
+    ],
+    "faq": [
+      {
+        "q": "How much does a commercial permit cost in Dallas?",
+        "a": "Table A-III prices new commercial construction from valuation. Valuation from $0 to $2,000 is $75, and $2,000 to $25,000 is valuation × 0.0095 + $100. Plan review is a separate line. This page does not state a permit total."
+      },
+      {
+        "q": "What is the Dallas commercial plan review fee?",
+        "a": "The Commercial Plan Review Fee is $0.046 per sq. ft. or $577, whichever is greater."
+      }
+    ]
+  },
+  "fort-worth": {
+    "source": {
+      "href": "https://www.fortworthtexas.gov/files/assets/public/v/11/development-services/documents/resources-applications-forms-videos/f/fee-schedule-oct-2026.pdf",
+      "name": "Fort Worth fee schedule, Ordinance 26-28781, effective October 1, 2026"
+    },
+    "extraSources": [],
+    "checked": "2026-12-31",
+    "basis": "Floor area",
+    "headline": "$8,001.00 for the first 18,000 sq. ft. plus $0.26 per additional sq. ft.",
+    "summary": "Fort Worth prices new commercial construction by floor area on Table 1-C-1. For use groups A, B, E, H, I, and M, buildings over 18,000 sq. ft. are $8,001.00 plus $0.26 for each additional square foot. Remodels follow the Table 1-A valuation schedule.",
+    "meta": "Fort Worth commercial permit fees effective October 1, 2026: Table 1-C-1 floor-area brackets, a $33.08 application fee, and a $16.87 technology fee.",
+    "table": {
+      "caption": "Table 1-C-1: new construction or addition, use groups A, B, E, H, I, and M",
+      "columns": [
+        "New square footage",
+        "Permit fee"
+      ],
+      "rows": [
+        [
+          "0 to 30",
+          "$102.00"
+        ],
+        [
+          ">30 to 400",
+          "$102.00 for first 30 square feet plus $1.25 for each additional square foot, to and including 400"
+        ],
+        [
+          ">400 to 790",
+          "$570.00 for first 400 square feet plus $0.94 for each additional square foot, to and including 790"
+        ],
+        [
+          ">790 to 1365",
+          "$937.00 for first 790 square feet plus $0.89 for each additional square foot, to and including 1365"
+        ],
+        [
+          ">1365 to 5850",
+          "$1,446.00 for first 1365 square feet plus $0.71 for each additional square foot, to and including 5850"
+        ],
+        [
+          ">5850 to 18,000",
+          "$4,610.00 for the first 5850 square feet plus $0.28 for each additional square foot, to and including 18,000"
+        ],
+        [
+          ">18,000",
+          "$8,001.00 for the first 18,000 square feet plus $0.26 for each additional square foot"
+        ]
+      ]
+    },
+    "other": [
+      "Permit application fee, applicable to all permit types excluding signs: $33.08.",
+      "Technology fee applicable to all applications/permits: $16.87.",
+      "Plan review deposit, those requiring circulation: $291.00. Those without circulation: $113.00.",
+      "Reinspection fee: $66.15.",
+      "Change of occupancy permit fee: $94.50.",
+      "Temporary or limited certificate of occupancy: $397.00.",
+      "Non-residential remodel, total valuation $0 to $2,000.00: $102.00.",
+      "Demolition and moving, 0 to 1,000 sq. ft.: $88.59."
+    ],
+    "notes": [
+      "Table 1-A covers non-residential remodel and accessory building permit fees, and includes fees for new construction with no square footage.",
+      "For commercial projects where a third party performs plan review and field inspections, the permit fee is multiplied by 25% (0.25)."
+    ],
+    "faq": [
+      {
+        "q": "Does Fort Worth price commercial remodels the same way as new construction?",
+        "a": "No. New construction and additions follow the floor-area brackets in Table 1-C-1. Non-residential remodels follow the valuation brackets in Table 1-A, where valuation up to $2,000.00 is $102.00."
+      },
+      {
+        "q": "Does Fort Worth list a technology fee on every building permit application?",
+        "a": "Table 1-B lists a technology fee of $16.87 applicable to all applications/permits, and a $33.08 permit application fee for all permit types excluding signs."
+      }
+    ]
+  },
+  "frisco": {
+    "source": {
+      "href": "https://www.friscotexas.gov/DocumentCenter/View/864/Permit-Fee-Schedule-PDF",
+      "name": "City of Frisco permit fee schedule, effective October 1, 2026"
+    },
+    "extraSources": [],
+    "checked": "2026-12-31",
+    "basis": "Valuation",
+    "headline": "80% of the Table 1-A fee",
+    "summary": "Frisco prices a commercial building permit at 80% of the Table 1-A valuation fee on its October 1, 2026 schedule. The non-refundable application fee is $300.00 and commercial reinspection is $75.00.",
+    "meta": "Frisco commercial permit fees effective October 1, 2026: 80% of the Table 1-A valuation fee, a $300.00 application fee, and $75.00 reinspection.",
+    "table": {
+      "caption": "Table 1-A (the commercial building permit is 80% of these values)",
+      "columns": [
+        "Total Valuation",
+        "Fee"
+      ],
+      "rows": [
+        [
+          "$1 to $500.00",
+          "$23.50"
+        ],
+        [
+          "$500.01 to $2,000.00",
+          "$23.50 for the first $500 plus $3.05 for each additional $100, or fraction thereof, to and including $2,000."
+        ],
+        [
+          "$2,000.01 to $25,000.00",
+          "$69.25 for the first $2,000 plus $14.00 for each additional $1,000.00, or fraction thereof, to and including $25,000."
+        ],
+        [
+          "$25,000.01 to $50,000.00",
+          "$391.25 for the first $25,000 plus $10.10 for each additional $1,000, or fraction thereof, to and including $50,000."
+        ],
+        [
+          "$50,000.01 to $100,000.00",
+          "$643.75 for the first $50,000 plus $7.00 for each additional $1,000, or fraction thereof, to and including $100,000."
+        ],
+        [
+          "$100,000.01 to $500,000.00",
+          "$993.75 for the first $100,000 plus $5.00 for each additional $1,000, or fraction thereof, to and including $500,000."
+        ],
+        [
+          "$500,000.01 to $1,000,000.00",
+          "$3233.75 for the first $500,000 plus $4.75 for each additional $1,000, or fraction thereof, to and including $1,000,000."
+        ],
+        [
+          "$1,000,000.01 and above",
+          "$5,608.75 for the first $1,000,000 plus $3.15 for each additional $1,000 or fraction thereof."
+        ]
+      ]
+    },
+    "other": [
+      "Non-Refundable Application Fee: $300.00.",
+      "Reinspection Fee (Commercial): $75.00.",
+      "Inspection outside of normal business hours: $150.00.",
+      "Certificate of Occupancy (Change of business name, ownership or use): $100.00.",
+      "Temporary Certificate of Occupancy: $500.00.",
+      "Temporary Certificate of Occupancy (Without Final Acceptance): $1,500.00.",
+      "Demolition Permit: $50.00.",
+      "Work Commencing without a Permit (Non-Emergency): Double Permit Fee."
+    ],
+    "notes": [
+      "The commercial building permit is 80% of the Table 1-A value. The table shows the values as printed.",
+      "Each plan revision review is $50.00 per hour."
+    ],
+    "faq": [
+      {
+        "q": "Does Frisco charge the full Table 1-A amount as the commercial building permit?",
+        "a": "No. TABLE 1-A states that the Commercial Building Permit is 80% of Table Value."
+      },
+      {
+        "q": "What does a temporary certificate of occupancy cost in Frisco?",
+        "a": "A temporary certificate of occupancy is $500.00. Without final acceptance it is $1,500.00."
+      }
+    ]
+  },
+  "hillsboro": {
+    "source": {
+      "href": "https://www.hillsboro-oregon.gov/home/showpublisheddocument/10640/639229164552200000",
+      "name": "Hillsboro Citywide Fees & Charges Schedule, last updated July 1, 2026"
+    },
+    "extraSources": [
+      {
+        "href": "https://www.hillsboro-oregon.gov/services/permitting-center/rates-fees",
+        "name": "Hillsboro Permitting Center rates and fees"
+      }
+    ],
+    "checked": "2026-12-31",
+    "basis": "Valuation",
+    "headline": "$630.15 for the first $100,000 plus $3.19 per additional $1,000",
+    "summary": "Hillsboro prices a building permit from construction valuation. At $100,000 and up the fee is $630.15 plus $3.19 for each additional $1,000, and plan review is 65% of the permit fee.",
+    "meta": "Hillsboro, Oregon commercial permit fees: valuation brackets, plan review at 65% of the permit fee, and a 12% state surcharge.",
+    "table": {
+      "caption": "Building permit by total valuation of construction",
+      "columns": [
+        "Total Valuation",
+        "Fee"
+      ],
+      "rows": [
+        [
+          "$1.00 to $500",
+          "$17.70"
+        ],
+        [
+          "$501 to $2,000",
+          "$17.70 for the first $500 plus $2.16 for each additional $100, or fraction thereof, to and including $2,000"
+        ],
+        [
+          "$2,001 to $25,000",
+          "$50.10 for the first $2,000 plus $8.85 for each additional $1,000, or fraction thereof, to and including $25,000"
+        ],
+        [
+          "$25,001 to $50,000",
+          "$253.65 for the first $25,000 plus $6.20 for each additional $1,000, or fraction thereof, to and including $50,000"
+        ],
+        [
+          "$50,001 to $100,000",
+          "$408.65 for the first $50,000 plus $4.43 for each additional $1,000, or fraction thereof, to and including $100,000"
+        ],
+        [
+          "$100,000 and up",
+          "$630.15 for the first $100,000 plus $3.19 for each additional $1,000, or fraction thereof"
+        ]
+      ]
+    },
+    "other": [
+      "Plan review: 65% of the permit fee.",
+      "Fire & Life Safety Plan Review Fee: 40% of Permit Fee.",
+      "Phased Project Fee (for each phase after phase I): $250 + 10% of total project building permit fee (not to exceed $1,500/phase).",
+      "Deferred Submittals: $250 + 10% of the permit fee for each deferred submittal (minimum fee of $300).",
+      "Demolition Permit Fee: $64.90.",
+      "Re-inspection fees assessed under provisions of Section 108.8: $64.90.",
+      "Temporary Certificate of Occupancy Fee: $150.00.",
+      "Investigation Fee: $55.00. Additional plan review required by changes, additions or revisions to approved plan: $55.00/hour (minimum charge - one hour)."
+    ],
+    "notes": [
+      "A state surcharge of 12% applies to all permit and inspection fees.",
+      "The citywide schedule says fees adopted outside it may not be reflected, and points to the department website for the most current rates."
+    ],
+    "faq": [
+      {
+        "q": "What plan-review percentages does Hillsboro apply to a commercial building permit?",
+        "a": "The citywide Building Fees table lists Plan Review at 65% of Permit Fee and Fire & Life Safety Plan Review Fee at 40% of Permit Fee."
+      },
+      {
+        "q": "What does Hillsboro charge for a Section 108.8 reinspection and a temporary certificate of occupancy?",
+        "a": "Re-inspection fees assessed under provisions of Section 108.8 are $64.90. The Temporary Certificate of Occupancy Fee is $150.00."
+      }
+    ]
+  },
+  "houston": {
+    "source": {
+      "href": "https://cohweb.houstontx.gov/FIN_FeeSchedule/default.aspx",
+      "name": "City of Houston City-Wide Fee Schedule, fees as of January 1, 2027"
+    },
+    "extraSources": [],
+    "checked": "2026-12-31",
+    "basis": "Valuation",
+    "headline": "$4,495.69 for the first $1,000,000 plus $3.74 per additional $1,000, up to $5,000,000",
+    "summary": "Houston prices a structural building permit by valuation. On the fees dated January 1, 2027, the $1,000,001 to $5,000,000 bracket is $4,495.69 plus $3.74 for each additional $1,000, and the minimum permit fee is $92.53.",
+    "meta": "Houston commercial building permit fees as of January 1, 2027: valuation brackets, a $92.53 minimum permit fee, and $95.52 reinspection.",
+    "table": {
+      "caption": "Structural building permit fees as of January 1, 2027",
+      "columns": [
+        "Valuation",
+        "Permit fee"
+      ],
+      "rows": [
+        [
+          "$0.01 to $7,000",
+          "$47.76"
+        ],
+        [
+          "$7,001 to $150,000",
+          "$47.76 for first $7,000 plus $5.45 for each additional $1,000 valuation or fraction thereof above $7,000 valuation"
+        ],
+        [
+          "$150,001 to $200,000",
+          "$828.31 for first $150,000 plus $5.12 for each additional $1,000 valuation or fraction thereof above $150,000"
+        ],
+        [
+          "$200,001 to $300,000",
+          "$1,084.18 for first $200,000 plus $4.77 for each additional $1,000 valuation or fraction thereof above $200,000"
+        ],
+        [
+          "$300,001 to $500,000",
+          "$1,561.78 for first $300,000 plus $4.43 for each additional $1,000 valuation or fraction thereof above $300,000"
+        ],
+        [
+          "$500,001 to $1,000,000",
+          "$2,448.78 for first $500,000 plus $4.08 for each additional $1,000 valuation or fraction thereof above $500,000"
+        ],
+        [
+          "$1,000,001 to $5,000,000",
+          "$4,495.69 for first $1,000,000 plus $3.74 for each additional $1,000 valuation or fraction thereof above $1,000,000"
+        ],
+        [
+          "$5,000,001 to $50,000,000",
+          "$19,506.33 for first $5,000,000 plus $2.04 for each additional $1,000 valuation or fraction thereof above $5,000,000"
+        ],
+        [
+          "$50,000,001 and up",
+          "$111,617.13 for first $50,000,000 plus $1.36 for each additional $1,000 valuation or fraction thereof above $50,000,000"
+        ]
+      ]
+    },
+    "other": [
+      "Minimum permit fee for all permits except plumbing: $92.53.",
+      "Permit or license administrative fee: $34.11.",
+      "Re-inspection: $95.52.",
+      "Temporary certificate of occupancy (maximum 30 calendar days): $95.52.",
+      "Certificate of occupancy inspection for an existing building: $545.84 for the first story plus $136.46 for each additional story.",
+      "Building demolition: $95.52 for the first story plus $47.76 for each additional story.",
+      "Minimum investigation fee for work started before the permit is issued: $338.83."
+    ],
+    "notes": [
+      "The city says fees on this schedule may be subject to an administrative fee under Code Section 1-14.",
+      "A building code refund is not more than 90% of the permit fee paid in excess of the minimum fee."
+    ],
+    "faq": [
+      {
+        "q": "What is the minimum building permit fee in Houston?",
+        "a": "The minimum permit fee for all permits except plumbing is $92.53 on the fees dated January 1, 2027."
+      },
+      {
+        "q": "What does Houston charge to inspect an existing building for a certificate of occupancy?",
+        "a": "The fee is $545.84 for the first story plus $136.46 for each additional story."
+      }
+    ]
+  },
+  "irving": {
+    "source": {
+      "href": "https://irvingtx.gov/gov-rates-fees",
+      "name": "City of Irving rates and fees, Building Inspection fees"
+    },
+    "extraSources": [],
+    "checked": "2026-12-31",
+    "basis": "Floor area",
+    "headline": "$0.45 per square foot, $1,200 minimum",
+    "summary": "Irving prices a commercial building permit at $0.45 per square foot of the area of work, with a $1,200 minimum. Plan review is an additional 25% of the permit fee + $3 per unit.",
+    "meta": "Irving commercial building permit: $0.45 per square foot of the area of work, $1,200 minimum. Plan review is 25% of the permit fee.",
+    "table": {
+      "caption": "Commercial building permit fees",
+      "columns": [
+        "Line",
+        "Fee"
+      ],
+      "rows": [
+        [
+          "Commercial building permit (Item 4)",
+          "$0.45 per square foot of the area of work, $1,200 minimum"
+        ],
+        [
+          "Shell building, including parking garages and modular buildings",
+          "50% of the Item 4 permit fee"
+        ],
+        [
+          "Interior finish, repairs, or remodel",
+          "80% of the Item 4 permit fee"
+        ],
+        [
+          "Plan review: multifamily and commercial, new, additions, and interior finish",
+          "25% of the permit fee + $3 per unit"
+        ]
+      ]
+    },
+    "other": [
+      "Additional plan review for changes, revisions, or additions: $55 per hour, one hour minimum.",
+      "Reinspections: $75.",
+      "Certificate of occupancy, all other occupancy types: $105. Restaurant: $190.",
+      "Temporary certificate of occupancy: $250 for initial issuance (30 days) + $250 for each subsequent extension of 30 days.",
+      "Investigation fee for work begun without a permit: 100% of the regular fee, in addition to the regular fee.",
+      "Building single trade permit, which covers work such as demolitions, construction trailers, and flatwork: $65.",
+      "Re-roofing and roofing overlay, commercial: $150. The fee is per structure or building."
+    ],
+    "notes": [
+      "The commercial building line includes a letter of compliance or certificate of occupancy.",
+      "The $0.45 rate is marked as updated effective February 13, 2026. The $3 per unit plan review charge is marked as updated effective October 1, 2026."
+    ],
+    "faq": [
+      {
+        "q": "Is Irving commercial plan review included in the $0.45 per square foot permit rate?",
+        "a": "No. The commercial building line says plan review is additional and points to Item 7, which is 25% of the permit fee + $3 per unit."
+      },
+      {
+        "q": "How does Irving price a commercial shell building versus an interior finish?",
+        "a": "A shell building, including parking garages and modular buildings, is 50% of the Item 4 permit fee. Interior finish, repairs, or remodel is 80% of the Item 4 permit fee."
+      }
+    ]
+  },
+  "loudoun-county": {
+    "source": {
+      "href": "https://www.loudoun.gov/DocumentCenter/View/170206/Fee-Schedule_2022-Update",
+      "name": "Loudoun County Building and Development fee schedule, effective July 1, 2022"
+    },
+    "extraSources": [],
+    "checked": "2026-12-31",
+    "basis": "Floor area and construction type",
+    "headline": "Gross area × type of construction × .0062",
+    "summary": "Loudoun County prices a new commercial building as gross area × type of construction × a permit fee multiplier of .0062. The minimum permit fee is $65.00, and commercial alterations are 1.0 percent of total cost.",
+    "meta": "Loudoun County commercial building permit fees: the .0062 multiplier, a $65.00 minimum, alterations at 1.0 percent of cost, and plan review fees.",
+    "table": {
+      "caption": "New construction and commercial additions",
+      "columns": [
+        "Item",
+        "Fee"
+      ],
+      "rows": [
+        [
+          "Building permit formula",
+          "Building gross area × type of construction × permit fee multiplier"
+        ],
+        [
+          "Permit fee multiplier, all occupancies other than R2 through R5",
+          ".0062"
+        ],
+        [
+          "Minimum fee for any permit",
+          "$65.00"
+        ],
+        [
+          "Commercial plan review, 0-50,999 sq. ft.",
+          "$425 per review"
+        ],
+        [
+          "Commercial plan review, 51,000 to 250,999 sq. ft.",
+          "$580 per review"
+        ],
+        [
+          "Commercial plan review, 251,000 to 350,000 sq. ft.",
+          "$820 per review"
+        ],
+        [
+          "Commercial plan review, over 350,000 sq. ft.",
+          "$1,220 per review"
+        ]
+      ]
+    },
+    "other": [
+      "Commercial / Residential Alterations: one (1.0) percent of the total cost, when there is no addition or enlargement. A copy of the contract is required upon request.",
+      "Re-inspection: $65.",
+      "Commercial Occupancy permit: $70.",
+      "Temporary Occupancy permit: $70.",
+      "Demolition of a building or structure: $70.",
+      "Individual Trade Review for new, alterations and additions: $65.",
+      "Plan review fees for miscellaneous building permits: $130."
+    ],
+    "notes": [
+      "The fee is based on the Building Valuation Data Report published by the International Code Council, updated July 1 each year.",
+      "For new buildings and commercial additions, the fee includes all associated trade permit fees.",
+      "The plan review fee includes two revisions.",
+      "R-1 occupancies are charged at the commercial rate."
+    ],
+    "faq": [
+      {
+        "q": "Does a new Loudoun County commercial building permit include trade permits?",
+        "a": "Yes. For new buildings and commercial additions, the schedule says the fee includes all associated trade permit fees."
+      },
+      {
+        "q": "How does Loudoun County price commercial alterations?",
+        "a": "Alterations with no addition or enlargement are one (1.0) percent of the total cost. A copy of the contract is required on request."
+      }
+    ]
+  },
+  "mckinney": {
+    "source": {
+      "href": "https://www.mckinneytexas.org/DocumentCenter/View/358/Fee-Schedule",
+      "name": "McKinney Permit Fee Schedule for New Construction, Remodels, and Repairs"
+    },
+    "extraSources": [],
+    "checked": "2026-12-31",
+    "basis": "Valuation",
+    "headline": "$993.75 for the first $100,000.00 plus $5.60 per additional $1,000.00, up to $500,000.00",
+    "summary": "McKinney prices a commercial building permit from the cost of construction. At $1,000,001.00 and up the fee is $5,608.75 plus $3.15 for each additional $1,000.00, and commercial plan review is $200.00.",
+    "meta": "McKinney commercial permit fees: the valuation table, $200.00 commercial plan review, and a $100.00 certificate of occupancy.",
+    "table": {
+      "caption": "Commercial permit fees based on the cost/value of construction",
+      "columns": [
+        "Total valuation",
+        "Fee"
+      ],
+      "rows": [
+        [
+          "$1.00 to $500.00",
+          "$23.50"
+        ],
+        [
+          "$501.00 to $2,000.00",
+          "$23.50 for the first $500.00 plus $3.05 for each additional $100.00, or fraction thereof, to and including $2,000.00"
+        ],
+        [
+          "$2,001.00 to $25,000.00",
+          "$69.25 for the first $2,000.00 plus $14.00 for each additional $1,000.00, or fraction thereof, to and including $25,000.00"
+        ],
+        [
+          "$25,001.00 to $50,000.00",
+          "$391.25 for the first $25,000.00 plus $10.10 for each additional $1,000.00, or fraction thereof, to and including $50,000.00"
+        ],
+        [
+          "$50,001.00 to $100,000.00",
+          "$643.75 for the first $50,000.00 plus $7.00 for each additional $1,000.00, or fraction thereof, to and including $100,000.00"
+        ],
+        [
+          "$100,001.00 to $500,000.00",
+          "$993.75 for the first $100,000.00 plus $5.60 for each additional $1,000.00, or fraction thereof, to and including $500,000.00"
+        ],
+        [
+          "$500,001.00 to $1,000,000.00",
+          "$3,233.75 for the first $500,000.00 plus $4.75 for each additional $1,000.00, or fraction thereof, to and including $1,000,000.00"
+        ],
+        [
+          "$1,000,001.00 and up",
+          "$5,608.75 for the first $1,000,000.00 plus $3.15 for each additional $1,000.00, or fraction thereof"
+        ]
+      ]
+    },
+    "other": [
+      "Plan Review Fee – Commercial: $200.00.",
+      "Certificate of Occupancy: $100.00.",
+      "Temporary Certificate of Occupancy: $50.00.",
+      "Demolition Permits: $40.00.",
+      "Reinspection fees per hour: 1st Reinspection $50.00; 2nd Reinspection $75.00; 3rd Reinspection or more $100.00.",
+      "Health Plan Review Fee: $200.00.",
+      "Multi-Family permit fees: $520.00 per unit + mechanical, electrical, and plumbing fees."
+    ],
+    "notes": [
+      "The schedule of fees shall be paid to the city before any permit is issued.",
+      "The PDF states that fees shall be as specified in appendix A of the Code of Ordinances, which may be amended from time to time by ordinance.",
+      "Hourly inspection fees are the listed amount or the total hourly cost to the jurisdiction, whichever is greater."
+    ],
+    "faq": [
+      {
+        "q": "What is McKinney's commercial plan review fee on the Permit Fees PDF?",
+        "a": "The Permit Fees PDF lists Plan Review Fee – Commercial as $200.00."
+      },
+      {
+        "q": "How does McKinney price a multi-family building permit?",
+        "a": "The PDF states that Multi-Family permit fees are calculated based on $520.00 per unit + mechanical, electrical, and plumbing fees."
+      }
+    ]
+  },
+  "mesa": {
+    "source": {
+      "href": "https://www.mesaaz.gov/files/assets/public/v/7/government/omb/fees-charges/development-services-fees.pdf",
+      "name": "Mesa Development Services Schedule of Fees and Charges, updated July 2026"
+    },
+    "extraSources": [],
+    "checked": "2026-12-31",
+    "basis": "Valuation",
+    "headline": "$500.00 plus $10.00 per $1,000 over $25,000, up to $500,000",
+    "summary": "Mesa prices a commercial building permit from valuation on its Commercial Rate Table. The $25,000 to $500,000 bracket is $500.00 plus $10.00 for each $1,000 over $25,000, and a 4% technology fee is added.",
+    "meta": "Mesa commercial permit fees, July 2026: the Commercial Rate Table by valuation and a 4% technology fee capped at $800.00.",
+    "table": {
+      "caption": "Commercial Rate Table — Building Permit Fee (BPF)",
+      "columns": [
+        "Valuation",
+        "Building Permit Fee (BPF)"
+      ],
+      "rows": [
+        [
+          "$0 to $8,333",
+          "$220.00"
+        ],
+        [
+          "$8,334 to $16,667",
+          "$330.00"
+        ],
+        [
+          "$16,668 to $24,999",
+          "$440.00"
+        ],
+        [
+          "$25,000 to $500,000",
+          "$500.00 plus $10.00/each $1,000 or portion thereof OVER $25,000"
+        ],
+        [
+          "$500,000.01 to $1,000,000",
+          "$5,250.00 plus $5.00/each $1,000 or portion thereof OVER $500,000"
+        ],
+        [
+          "$1,000,000.01 to $5,000,000",
+          "$7,750.00 plus $4.00/each $1,000 or portion thereof OVER $1,000,000"
+        ],
+        [
+          "$5,000,000.01 to $10,000,000",
+          "$23,750.00 plus $2.00/each $1,000 or portion thereof OVER $5,000,000"
+        ],
+        [
+          "OVER $10,000,000.00",
+          "$33,750.00 plus $1.00/each $1,000 or portion thereof OVER $10,000,000"
+        ]
+      ]
+    },
+    "other": [
+      "Renovations, remodeling, tenant completions, and accessory buildings: apply the total valuation to the Commercial Rate Table.",
+      "Change of occupancy or change of use: calculated the same as a Renovation Permit Fee, except the minimum Building Permit Fee is $500.00.",
+      "Commercial factory-built building site review (zoning clearance): $263.00 per unit.",
+      "Commercial permit deposit for civil engineering fees: $390.00 per sheet.",
+      "Re-inspections: $120.00 per inspection trip.",
+      "Demolition (no fee required for condemnation): $120.00 Each.",
+      "Temporary Certificate of Occupancy, initial issuance (valid for not more than 30 days): No Charge. Next three (3) months or portion thereof: $500.00 /Extension for up to 30 days or $20.00 Per day/extension, whichever is less.",
+      "Unauthorized construction: 100% of the appropriate building or civil engineering permit fee."
+    ],
+    "notes": [
+      "New multi-family residential, commercial, and industrial projects and additions: Valuation = Building Area times the current building valuation data square foot Construction Cost (without adjustments) as published in the Building Safety Journal of the International Code Council (ICC). The Building Permit Fee is calculated by applying the Total Valuation to the Commercial Rate Table.",
+      "The Commercial Rate Table fees include plumbing, mechanical, electrical and all other work included in the valuation of construction. They do not include applicable Use Fees, Miscellaneous Fees, Impact Fees or other applicable Building Safety/Engineering Fees.",
+      "Each and every permit fee and service fee of all types is assessed an additional technology improvement fee equal to four percent (4%) of the permit and/or service fee total, limited to a maximum of eight hundred dollars ($800.00) on each permit or service fee transaction.",
+      "A non-refundable commercial permit deposit is collected at application and credited toward the associated permit fees at issuance. Fourth and subsequent re-submittals are $120.00 per staff hour, with a minimum of two hours."
+    ],
+    "faq": [
+      {
+        "q": "Does Mesa add a technology fee on top of the commercial building permit?",
+        "a": "Yes. Each permit fee and service fee is assessed an additional technology improvement fee equal to four percent (4%) of the permit and/or service fee total, limited to a maximum of eight hundred dollars ($800.00) on each permit or service fee transaction."
+      },
+      {
+        "q": "What is the Mesa minimum commercial permit fee for a change of occupancy?",
+        "a": "A change of occupancy or change of use requires a new Building Permit. The fee is calculated the same as a Renovation Permit Fee, except the minimum Building Permit Fee for a Change of Occupancy is $500.00."
+      }
+    ]
+  },
+  "new-albany": {
+    "source": {
+      "href": "https://newalbanyohio.org/wp-content/uploads/2026/10/Commercial-Fees-Schedule.pdf",
+      "name": "New Albany Commercial Fees Schedule"
+    },
+    "extraSources": [],
+    "checked": "2026-12-31",
+    "basis": "Floor area",
+    "headline": "$250.00 base fee plus $0.05 per sq. ft.",
+    "summary": "New Albany prices a commercial new building with a $250.00 structure base fee plus a $0.05 per sq. ft. inspection fee. Plan review is $130.00 per hour, and a 3% state fee applies.",
+    "meta": "New Albany, Ohio commercial permit fees: $250.00 structure base fee, $0.05 per sq. ft. inspection fee, and $130.00 per hour plan review.",
+    "table": {
+      "caption": "Commercial New Building",
+      "columns": [
+        "Line",
+        "Fee"
+      ],
+      "rows": [
+        [
+          "Structure Base fee",
+          "$250.00"
+        ],
+        [
+          "Structure Inspection fee",
+          "$0.05 per sq. ft."
+        ],
+        [
+          "Occupancy fee",
+          "$75.00"
+        ],
+        [
+          "State fee",
+          "3% of the fees above"
+        ],
+        [
+          "Zoning fee",
+          "$30.00"
+        ],
+        [
+          "Certificate of Appropriateness",
+          "$250.00"
+        ],
+        [
+          "Plan Review Fees",
+          "$130.00/hour"
+        ]
+      ]
+    },
+    "other": [
+      "Commercial Addition Base fee: $250.00. Addition Inspection fee: $0.05 per sq. ft..",
+      "Commercial Alterations and/or Restorations Structure Base fee: $200.00. Inspection fee: $0.05 per sq. ft..",
+      "Accessory Structure Base fee: $200.00.",
+      "Electric Base fee: $100.00. Inspection fee (maximum fee $4,000): $0.03 per sq. ft..",
+      "Mechanical Base fee: $100.00. Inspection fee (maximum fee $4,000): $0.03 per sq. ft..",
+      "Plumbing Base fee + 1st fixture: $200.00. Inspection fee: $20.00 / fixture.",
+      "Change of Use: $250.00. Change of Occupant: $75.00.",
+      "Certificate of Appropriateness (minor change per C.O. section $1157.07): $50.00. Major change: $250.00."
+    ],
+    "notes": [
+      "Plan review fees are due at pickup.",
+      "The 3% state fee is listed under each trade as well as the structure.",
+      "Water and sewer fees come from engineering staff."
+    ],
+    "faq": [
+      {
+        "q": "Are New Albany trade inspection fees capped?",
+        "a": "Electric and mechanical inspection fees are each $0.03 per sq. ft. with a maximum fee of $4,000."
+      },
+      {
+        "q": "When are New Albany commercial plan review fees due?",
+        "a": "Plan review is $130.00 per hour and is due at pickup."
+      }
+    ]
+  },
+  "phoenix": {
+    "source": {
+      "href": "https://www.phoenix.gov/content/dam/phoenix/pddsite/documents/impact-fees/fee-schedule.pdf",
+      "name": "Phoenix PDD fee schedule, Ordinance G-7465, effective January 20, 2026"
+    },
+    "extraSources": [],
+    "checked": "2026-12-31",
+    "basis": "Valuation",
+    "headline": "$2,053 on the first $200,000 plus $9 per additional $1,000, up to $1,000,000",
+    "summary": "Phoenix prices a commercial building permit from valuation on Table A of its January 20, 2026 schedule. The $200,001 - $1,000,000 bracket is $2,053 plus $9 for each additional $1,000, and plan review over $50K is 80% of the permit fee.",
+    "meta": "Phoenix commercial permit fees effective January 20, 2026: Table A valuation brackets, plan review percentages, and $195 re-inspection.",
+    "table": {
+      "caption": "Table A: new commercial construction, additions, and remodels",
+      "columns": [
+        "Project Valuation",
+        "Permit Fee"
+      ],
+      "rows": [
+        [
+          "$1 - $1,000",
+          "$195 base fee"
+        ],
+        [
+          "$1,001 - $10,000",
+          "$195 on first $1,000, plus $12 for each additional $1,000, or fraction thereof, to and including $10,000"
+        ],
+        [
+          "$10,001 - $50,000",
+          "$303 on first $10,000 plus $10 for each additional $1,000, or fraction thereof, to and including $50,000"
+        ],
+        [
+          "$50,001 - $200,000",
+          "$703 on first $50,000 plus $9 for each additional $1,000, or fraction thereof, to and including $200,000"
+        ],
+        [
+          "$200,001 - $1,000,000",
+          "$2,053 on first $200,000 plus $9 for each additional $1,000, or fraction thereof, to and including $1,000,000"
+        ],
+        [
+          "$1,000,001 - $10,000,000",
+          "$9,253 on first $1,000,000 plus $5 for each additional $1,000, or fraction thereof, to and including $10,000,000"
+        ],
+        [
+          "Over $10,000,000",
+          "$54,253 on first $10,000,000 plus $5 for each additional $1,000, or fraction thereof, on the total amount of the project valuation"
+        ]
+      ]
+    },
+    "other": [
+      "Commercial plan review, project valuations of $50K or less: 100% of the permit fee, minimum $195 (1-hour).",
+      "Commercial plan review, project valuations of over $50K: 80% of the permit fee, minimum $195 (1-hour).",
+      "Re-inspection: $195 each when an inspection is called before work is ready, when there is no access, or for second and subsequent re-inspections for failure to correct deficiencies. The first re-inspection to verify corrections is included with the permit fee.",
+      "Temporary Certificate of Occupancy: $780 per request, for up to 180-days, not to exceed the expiration date of the permit. No renewals or extension allowed.",
+      "Partial Certificate of Occupancy: $780 per request.",
+      "Demolition and move-off, all structures other than single-family: $390 plus $6 per 1,000 sq. ft. or fraction thereof.",
+      "Phased, partial, and deferred submittal permits: 200% of permit fee based on valuation of permitted work.",
+      "Work without a permit, investigation fee: $250 or the permit fee, whichever is greater, but not to exceed $2,500 for every day or portion of a day from the time unpermitted work began until a permit is obtained. Permit fee under Section 114: 2-times the permit fee per Table A, except for Residential Demolition permits."
+    ],
+    "notes": [
+      "Permit fees for new construction and additions are based on the valuation of the project. Project valuation is the higher of the minimum project valuation as calculated by Planning & Development, or the project valuation as provided by the applicant.",
+      "Building square footage is the total area of all floors under roof and enclosed within the outer surface of the outside enclosing walls or columns. The fees for each separate building are separately calculated.",
+      "Plan review applies to permits where valuation exceeds $5,000 and a plan review is required. Project valuation less than $5,000 with counter review of 15 minutes or less: no plan review fee.",
+      "A Certificate of Occupancy issued at the conclusion of all code-required construction has no additional charge and is included with the permit fee."
+    ],
+    "faq": [
+      {
+        "q": "How does Phoenix set commercial plan review on a Table A permit?",
+        "a": "Commercial plan review is 100% of the permit fee when project valuation is $50K or less, and 80% of the permit fee when project valuation is over $50K, with a minimum of $195 (1-hour). That applies where valuation exceeds $5,000 and a plan review is required."
+      },
+      {
+        "q": "When does Phoenix charge $195 for a building re-inspection?",
+        "a": "The first re-inspection to verify corrections is included with the permit fee. A $195 re-inspection fee is charged when an inspection is called before the work is ready, when the inspection cannot be made due to no access, or for second and subsequent re-inspections for failure to correct deficiencies. Fees must be paid before re-inspections will be made."
+      }
+    ]
+  },
+  "plano": {
+    "source": {
+      "href": "https://content.civicplus.com/api/assets/465fd3b7-2f75-4bb6-9044-6a62da9fd3ba",
+      "name": "Plano Ordinance 2025-11-4, Building Inspections Department Fee Schedule, effective January 2, 2026"
+    },
+    "extraSources": [],
+    "checked": "2026-12-31",
+    "basis": "Valuation",
+    "headline": "$5.25 per $1,000.00 of valuation at $500,001 and over",
+    "summary": "Plano prices a commercial building permit from valuation on Table 1 of Ordinance 2025-11-4. At $500,001 and over the fee is $5.25 per $1,000.00 of valuation, and the plan review deposit is 65% of the building permit fee.",
+    "meta": "Plano commercial permit fees under Ordinance 2025-11-4: $5.25 per $1,000.00 of valuation at $500,001 and over, plus a 65% plan review deposit.",
+    "table": {
+      "caption": "Table 1: fees based on valuation",
+      "columns": [
+        "Valuation",
+        "Fee"
+      ],
+      "rows": [
+        [
+          "$1 to $500",
+          "$24"
+        ],
+        [
+          "$501 to $2000",
+          "$24 for the first $500.00 plus $3.00 per each additional $100.00 or fraction thereof, up to and including $2,000.00"
+        ],
+        [
+          "$2,001 to $25,000",
+          "$130 for the first $2,000.00 plus $9.99 per each additional $1,000.00 or fraction thereof, up to and including $25,000.00"
+        ],
+        [
+          "$25,001 to $50,000",
+          "$360 for the first $25,000.00 plus $8.13 per each additional $1,000.00 or fraction thereof, up to and including $50,000.00"
+        ],
+        [
+          "$50,001 to $100,000",
+          "$563 for the first $50,000.00 plus $4.54 per each additional $1,000.00 or fraction thereof, up to and including $100,000.00"
+        ],
+        [
+          "$100,001 to $500,000",
+          "$790 for the first $100,000 plus $3.43 per each additional $1,000.00 or fraction thereof, up to and including $500,000.00"
+        ],
+        [
+          "$500,001 and over",
+          "$5.25 per $1,000.00 valuation"
+        ]
+      ]
+    },
+    "other": [
+      "Commercial building permit (new, addition, alteration, remodel, or interior finish): valuation per Table 1.",
+      "Foundation Only Permit: An additional 25% of building permit fee, maximum $2500.00. All permit fees must be paid prior to issuing foundation only permit.",
+      "Plan Review Deposit: 65% of building permit fee. Fee is applied to the total permit fee and is non-refundable.",
+      "Building (Electrical) Commercial Inspections, new installations and full remodel/alterations, 0-3000 sq. ft.: $70.00; over 100,000 sq. ft.: $130.00.",
+      "Building (Mechanical and/or Plumbing) Commercial Inspections, 0-3000 sq. ft.: $70.00; over 100,000 sq. ft.: $130.00.",
+      "Certificate of Occupancy: $140.00, fee assessed only in cases of reoccupancy without construction. Temporary C.O.: $100.00 plus additional $100.00 for each trade.",
+      "First Re-inspection Fee: $75.00. Must be paid before scheduling any final inspections.",
+      "Addendum or Plan Redraw: $40.00/hr. (1 hr. minimum). After Hours Inspections/Saturdays: $200.00."
+    ],
+    "notes": [
+      "Separate permit fees are required for fire, mechanical, electrical, plumbing, and water meters.",
+      "The schedule says to round the multiplier to the nearest dollar."
+    ],
+    "faq": [
+      {
+        "q": "Is the Plano plan review deposit added on top of the permit fee?",
+        "a": "The deposit is 65% of the building permit fee. It is applied to the total permit fee and is non-refundable."
+      },
+      {
+        "q": "When does Plano charge for a certificate of occupancy?",
+        "a": "The $140.00 certificate of occupancy fee is assessed only for reoccupancy without construction."
+      }
+    ]
+  },
+  "prince-william-county": {
+    "source": {
+      "href": "https://www.pwcva.gov/assets/2021-04/12288.pdf",
+      "name": "Prince William County Building Development fee schedule, effective July 1, 2026"
+    },
+    "extraSources": [],
+    "checked": "2026-12-31",
+    "basis": "Floor area",
+    "headline": "$0.3019 per square foot, $368.45 minimum",
+    "summary": "Prince William County prices new nonresidential complete buildings at $0.3019 per square foot of gross floor area, including surcharges. The minimum per structure or tenant space is $368.45.",
+    "meta": "Prince William County new nonresidential complete buildings are $0.3019 per square foot; the minimum fee per structure or tenant space is $368.45.",
+    "table": {
+      "caption": "New construction and additions, nonresidential structures",
+      "columns": [
+        "Line",
+        "Base Fee",
+        "Surcharges",
+        "Total Fee"
+      ],
+      "rows": [
+        [
+          "Fee per square foot of gross floor area - for complete buildings only",
+          "$0.2413",
+          "$0.0606",
+          "$0.3019"
+        ],
+        [
+          "Minimum fee per structure or tenant space",
+          "$294.48",
+          "$73.97",
+          "$368.45"
+        ],
+        [
+          "Fee per square foot of gross floor area for footing/foundation/slab",
+          "$0.1235",
+          "$0.0310",
+          "$0.1545"
+        ],
+        [
+          "Fee per square foot of gross floor area for shell buildings, to include foundations",
+          "$0.2179",
+          "$0.0548",
+          "$0.2727"
+        ],
+        [
+          "Fee per square foot for tenant floor area of leased and/or occupied tenant space, or a minimum fee",
+          "$0.0824",
+          "$0.0207",
+          "$0.1031"
+        ],
+        [
+          "Fee per square foot of gross floor area (without footing/foundation/shell), base building with tenant improvements",
+          "$0.1766",
+          "$0.0444",
+          "$0.2210"
+        ]
+      ]
+    },
+    "other": [
+      "Nonresidential, including multifamily plan review filing fee: 35% of Building Permit Fee.",
+      "Nonresidential repairs and alterations: a $0.0135 multiplier, including surcharges, applied to construction value, or the minimum fee. The maximum declared construction value used is $5,000,000.",
+      "Certificate of use and occupancy, per building: $183.20.",
+      "Temporary certificate, per building, first issuance: $183.20.",
+      "Building Demolition: $183.20.",
+      "Reinspection Fee, work not ready for inspection: $164.15.",
+      "Nonresidential plan resubmission minimum fee: $244.90.",
+      "Framing and Rough-in Permit: $368.45."
+    ],
+    "notes": [
+      "The total fee column includes a 2% fee levy, a 14% technology surcharge, and a 10% indirect costs surcharge. Other lines on this page show that total.",
+      "All permits necessary under the Virginia Uniform Statewide Building Code shall be procured and paid for before initiation of the work covered by such permits.",
+      "The fee amount charged will be based on the approved Building Development Fee Schedule in effect on the date of permit issuance.",
+      "As a result of the administrative costs for processing a permit with a minimum fee, there shall be no refunds on minimum fee permits."
+    ],
+    "faq": [
+      {
+        "q": "Which Prince William County fee schedule applies to my permit?",
+        "a": "The fee is based on the approved Building Development Fee Schedule in effect on the date the permit is issued."
+      },
+      {
+        "q": "How does Prince William County set the nonresidential plan review filing fee?",
+        "a": "The plan review filing fee for nonresidential, including multifamily, is 35% of Building Permit Fee."
+      }
+    ]
+  },
+  "richardson": {
+    "source": {
+      "href": "https://library.municode.com/tx/richardson/codes/code_of_ordinances?nodeId=PTIICOOR_APXBMAFESC",
+      "name": "Richardson Code of Ordinances, Appendix B Master Fee Schedule"
+    },
+    "extraSources": [
+      {
+        "href": "https://www.cor.net/home/showpublisheddocument/47063/639261931007770000",
+        "name": "Richardson Building Inspection Department Building Permit Fee Schedule, effective 10/01/2026"
+      }
+    ],
+    "checked": "2026-12-31",
+    "basis": "Floor area",
+    "headline": "$400.00 + $0.37 per sq. ft. for 10,001 to 50,000 sq. ft.",
+    "summary": "Richardson prices a new finished non-residential building by floor area. From 0 to 2,500 sq. ft. the fee is a $1,200.00 minimum; 2,501 to 10,000 sq. ft. is $200.00 + $0.40 / sq. ft.",
+    "meta": "Richardson new finished commercial buildings: $1,200.00 minimum for 0 to 2,500 sq. ft.; 2,501 to 10,000 sq. ft. is $200.00 + $0.40 / sq. ft.",
+    "table": {
+      "caption": "New finished non-residential buildings not listed separately on the schedule",
+      "columns": [
+        "Building area (sq. ft.)",
+        "Permit fee"
+      ],
+      "rows": [
+        [
+          "0 to 2,500",
+          "$1,200.00 Minimum Fee"
+        ],
+        [
+          "2,501 to 10,000",
+          "$200.00 + $0.40 / sq. ft."
+        ],
+        [
+          "10,001 to 50,000",
+          "$400.00 + $0.37 / sq. ft."
+        ],
+        [
+          "50,001 to 100,000",
+          "$1,400.00 + $0.35 / sq. ft."
+        ],
+        [
+          "100,001 to 300,000",
+          "$2,400.00 + $0.34 / sq. ft."
+        ],
+        [
+          "300,001 and up",
+          "$8,400.00 + $0.32 / sq. ft."
+        ]
+      ]
+    },
+    "other": [
+      "Commercial additions, alterations, repairs, remodeling, fire damage: One Percent (1.00%) of actual total market value, $225.00 minimum. Not to exceed the permit fee for new complete structures.",
+      "New shell buildings, 0 to 2,500 sq. ft.: $950.00 minimum fee.",
+      "Interior finish of shell buildings, 0 to 2,500: $500.00. 2,501 and up: $500.00 + $0.12/sq. ft.",
+      "Reinspection fee: $50.00.",
+      "Certificate of occupancy when no building permit has been issued: $100.00. No fee with the completion of work under a building permit.",
+      "Demolition permit: $50.00.",
+      "Miscellaneous permit (Commercial) for work not included in a building permit: $150.00."
+    ],
+    "notes": [
+      "The valuation estimate is not used to determine the permit fee for new construction (building area is used), but it is used for remodeling, additions and alterations.",
+      "A new building permit fee includes all fees for the building, electrical, plumbing, mechanical, and concrete work included on the plans submitted and performed during the new construction.",
+      "When work for a permit is required and such work is started prior to obtaining said permit, the fees specified herein may be doubled."
+    ],
+    "faq": [
+      {
+        "q": "Does Richardson use market value to price a new finished commercial building?",
+        "a": "No. The schedule states the valuation estimate is not used to determine the permit fee for new construction; building area is used. Market value is used for remodeling, additions and alterations."
+      },
+      {
+        "q": "What does Richardson charge for commercial alterations or remodels?",
+        "a": "Commercial additions, alterations, repairs, remodeling, and fire damage are One Percent (1.00%) of actual total market value, with a $225.00 minimum, and not to exceed the permit fee for new complete structures."
+      }
+    ]
+  },
+  "round-rock": {
+    "source": {
+      "href": "https://www.roundrocktexas.gov/wp-content/uploads/2025/11/pds-fees-summary.pdf",
+      "name": "Round Rock Planning & Development Fees Summary, updated August 2023"
+    },
+    "extraSources": [],
+    "checked": "2026-12-31",
+    "basis": "Valuation (remodels)",
+    "headline": "Remodels: $675 for the first $100,000 plus $3 per additional $1,000, up to $500,000",
+    "summary": "Round Rock prices remodels, finish-outs, and additions from project value, plus a fire inspection fee. Its August 2023 summary prints no rate for new commercial construction and sends applicants to the Chief Building Official.",
+    "meta": "Round Rock commercial permit fees: the remodel and finish-out valuation table, fire inspection fees, and a $75 re-inspection fee.",
+    "table": {
+      "caption": "Remodels, finish-outs, and additions",
+      "columns": [
+        "Project value",
+        "Portion",
+        "Permit Fee",
+        "Fire Inspection Fee"
+      ],
+      "rows": [
+        [
+          "Up to $2,000",
+          "All",
+          "$50",
+          "$15"
+        ],
+        [
+          "$2,001 - $15,000",
+          "First $2,000",
+          "$50",
+          "$25"
+        ],
+        [
+          "$2,001 - $15,000",
+          "Per additional $1000 (pro-rated)",
+          "$10",
+          "$1.50"
+        ],
+        [
+          "$15,001 - $50,000",
+          "First $15,000",
+          "$180",
+          "$50"
+        ],
+        [
+          "$15,001 - $50,000",
+          "Per additional $1000 (pro-rated)",
+          "$7",
+          "$1.25"
+        ],
+        [
+          "$50,001 - $100,000",
+          "First $50,000",
+          "$425",
+          "$100"
+        ],
+        [
+          "$50,001 - $100,000",
+          "Per additional $1000 (pro-rated)",
+          "$5",
+          "$1"
+        ],
+        [
+          "$100,001 - $500,000",
+          "First $100,000",
+          "$675",
+          "$150"
+        ],
+        [
+          "$100,001 - $500,000",
+          "Per additional $1000 (pro-rated)",
+          "$3",
+          "$0.65"
+        ],
+        [
+          "$500,001 and over",
+          "First $500,000",
+          "$1875",
+          "$500"
+        ],
+        [
+          "$500,001 and over",
+          "Per additional $1000 (pro-rated)",
+          "$2",
+          "$0.35"
+        ]
+      ]
+    },
+    "other": [
+      "New commercial construction: contact the Chief Building Official with the project name, square footage of all floors, acreage, and the size and number of water meters.",
+      "The remodel table also covers plumbing-only, electrical-only, and mechanical-only permits.",
+      "Tenant change permit: $35.",
+      "Demolition permit (commercial): based on valuation.",
+      "Work started before the permit is issued: double fee.",
+      "Re-inspection: $75.",
+      "Structural moving permit: $50.",
+      "Full site plan review (including phased site plans); includes three reviews: $2,000 (sites up to one acre) + $200 per additional acre (partial acres pro-rated)."
+    ],
+    "notes": [
+      "New commercial construction fees are calculated after you contact the Chief Building Official.",
+      "The worked example printed under the remodel table uses $35 and $7, which do not match the $50 and $10 in the table. Confirm the amount with the city."
+    ],
+    "faq": [
+      {
+        "q": "Does the Round Rock August 2023 fees summary print a new commercial construction permit rate?",
+        "a": "No. The new commercial construction section tells the applicant to contact the Chief Building Official with project details for fee calculations and does not print a rate table."
+      },
+      {
+        "q": "What does a Round Rock site plan review cost?",
+        "a": "Full site plan review, including three reviews, is $2,000 for sites up to one acre + $200 per additional acre."
+      }
+    ]
+  },
+  "san-antonio": {
+    "source": {
+      "href": "https://docsonline.sanantonio.gov/DSDUploads/CurrentFeeSchedule.pdf",
+      "name": "City of San Antonio FY 2027 Development Fee Schedule, revised October 2026"
+    },
+    "extraSources": [],
+    "checked": "2026-12-31",
+    "basis": "Valuation",
+    "headline": "$644.00 + $2.30 per $1,000 over $75,000",
+    "summary": "San Antonio prices a commercial building permit by valuation on its FY 2027 schedule. Over $75,000 the fee is $644.00 + $2.30 per $1,000 over $75,000, and two 4% surcharges apply unless noted.",
+    "meta": "San Antonio FY 2027 commercial permit fees: valuation brackets, plan review fees, and two 4% surcharges.",
+    "table": {
+      "caption": "Permit Fees – Commercial",
+      "columns": [
+        "Valuation",
+        "Fee"
+      ],
+      "rows": [
+        [
+          "$0-$1,000",
+          "$115.00"
+        ],
+        [
+          "$1,001 - $25,000",
+          "$115.00 + $8.40/$1,000, or fraction thereof, over $1,000"
+        ],
+        [
+          "$25,001 - $75,000",
+          "$316.20 + $6.60/$1,000, or fraction thereof, over $25,000"
+        ],
+        [
+          "Over $75,000",
+          "$644.00 + $2.30/$1,000, or fraction thereof, over $75,000"
+        ]
+      ]
+    },
+    "other": [
+      "Commercial plan review, valuation $0 - $1,000: $115.00.",
+      "Plan Review Commercial Fees, Valuation $1,001 - $200,000: $115.00+$1.90/$1,000, or fraction thereof, over $1,000.",
+      "Commercial Conditional Permit Fees (plus the Building Permit Fee): $230.00.",
+      "Re-inspection Fee: $57.50.",
+      "Temporary Commercial Certificate of Occupancy: $575.00.",
+      "Commercial Certificate of Occupancy - No Construction Fee: $230.00.",
+      "Commercial - Demolition Permit - Single-story: $115.00.",
+      "Working Without A Permit Penalty Fee: Double Permitting Fees."
+    ],
+    "notes": [
+      "Unless noted, all fees are subject to a 4% Technological Improvement and a 4% Development Services surcharge.",
+      "For new commercial construction, the building plan review fee includes reviews of Building, Fire, Electrical, Mechanical, Plumbing, Street, Traffic, Drainage, Aviation, and Historic Preservation."
+    ],
+    "faq": [
+      {
+        "q": "What does San Antonio commercial plan review include?",
+        "a": "For new commercial construction, the building plan review fee includes building, fire, electrical, mechanical, plumbing, street, traffic, drainage, aviation, and historic preservation reviews."
+      },
+      {
+        "q": "Are San Antonio commercial permit fees subject to surcharges?",
+        "a": "The schedule states that unless noted, all fees are subject to a 4% Technological Improvement and a 4% Development Services surcharge."
+      }
+    ]
+  }
+}

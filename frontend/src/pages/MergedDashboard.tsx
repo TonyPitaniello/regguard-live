@@ -48,7 +48,7 @@ export function PlatformDashboard() {
       {/* Desktop/tablet header only — mobile uses PlatformLayout green Download (one bar, one tap). */}
       <header className="hidden md:block bg-slate-900/80 backdrop-blur border-b border-purple-500/20 sticky top-0 z-50">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
-          <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight">{BRAND_LOCKUP}</h1>
+          <p className="text-2xl sm:text-3xl font-black text-white tracking-tight">{BRAND_LOCKUP}</p>
           <div className="flex items-center gap-3 sm:gap-4">
             <button
               type="button"
@@ -57,26 +57,24 @@ export function PlatformDashboard() {
             >
               Download
             </button>
-            <Link
-              to="/permit-fees"
+            <a
+              href="/permit-fees"
               className="hidden md:inline text-gray-300 hover:text-white transition text-sm font-semibold"
             >
               Cities
-            </Link>
-            <button
-              type="button"
-              onClick={() => navigate('/how-it-works')}
+            </a>
+            <Link
+              to="/how-it-works"
               className="hidden sm:inline text-gray-300 hover:text-white transition text-sm font-semibold"
             >
               How it works
-            </button>
-            <button
-              type="button"
-              onClick={() => navigate('/pricing')}
-              className="text-gray-300 hover:text-white transition text-sm font-semibold min-h-[44px] px-2"
+            </Link>
+            <Link
+              to="/pricing"
+              className="text-gray-300 hover:text-white transition text-sm font-semibold min-h-[44px] px-2 inline-flex items-center"
             >
               Pricing
-            </button>
+            </Link>
             <button
               type="button"
               onClick={scrollToFreeTrial}
@@ -94,9 +92,11 @@ export function PlatformDashboard() {
           <p className="hidden sm:block text-5xl sm:text-6xl md:text-7xl font-black text-white mb-4 tracking-tight">
             {BRAND_LOCKUP}
           </p>
-          <h2 className="text-xl sm:text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 to-green-400 mb-2 sm:mb-3">
+          {/* The h1 lives here because the header is hidden on phones, where Google indexes. */}
+          <h1 className="text-xl sm:text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 to-green-400 mb-2 sm:mb-3">
+            <span className="sr-only">Reg Guard pre-bid site diligence for commercial contractors: </span>
             {paidReturn ? 'Type the site address' : PRODUCT_COPY.heroHeadline}
-          </h2>
+          </h1>
           <p className="sm:hidden text-sm text-gray-300">
             {paidReturn
               ? 'Your plan is active. Use the same email as checkout, then run this address.'
@@ -151,13 +151,12 @@ export function PlatformDashboard() {
         </div>
         <p className="text-center text-gray-500 text-sm mt-6">{PRODUCT_COPY.homePriceStrip.icAlso}</p>
         <div className="text-center mt-6">
-          <button
-            type="button"
-            onClick={() => navigate('/pricing')}
-            className="text-purple-300 hover:text-white font-semibold transition min-h-[44px]"
-          >
+          <Link
+              to="/pricing"
+              className="text-purple-300 hover:text-white font-semibold transition min-h-[44px] inline-flex items-center"
+            >
             Full pricing →
-          </button>
+          </Link>
         </div>
       </section>
 
@@ -187,28 +186,29 @@ export function PlatformDashboard() {
         <div className="max-w-3xl mx-auto">
           <h2 className="text-2xl font-black text-white mb-3">Commercial permit fees by city</h2>
           <p className="text-gray-300 mb-4">
-            <Link to="/how-it-works" className="text-emerald-300 underline">
-              Site checklist before bid
-            </Link>{' '}
-            starts with the city page. A dollar appears only when that city&apos;s schedule states it.
-            Planning aid. Source or Unverified.
+            Pre-bid site diligence starts with the local fee schedule. Each city page quotes the
+            commercial rates printed on that government&apos;s official schedule and links the source.{' '}
+            <a href="/how-it-works" className="text-emerald-300 underline">
+              See how a site check works
+            </a>
+            .
           </p>
           <ul className="grid sm:grid-cols-2 gap-2 text-sm">
             {METRO_LANDINGS.map((m) => (
               <li key={m.slug}>
-                <Link
-                  to={`/${m.slug}-permit-fees`}
+                <a
+                  href={`/${m.slug}-permit-fees`}
                   className="text-emerald-300 underline hover:text-white"
                 >
                   {m.city} commercial permit fees
-                </Link>
+                </a>
               </li>
             ))}
           </ul>
           <p className="mt-4">
-            <Link to="/permit-fees" className="text-purple-300 underline">
-              Permit fees by city
-            </Link>
+            <a href="/permit-fees" className="text-purple-300 underline">
+              Compare permit fees by city
+            </a>
           </p>
         </div>
       </section>
@@ -216,33 +216,36 @@ export function PlatformDashboard() {
       <footer className="px-4 py-10 sm:px-6 lg:px-8 bg-slate-900/50 border-t border-purple-500/10 text-center text-gray-400 text-sm">
         <div className="max-w-6xl mx-auto space-y-3">
           <div className="flex justify-center gap-6 flex-wrap">
-            <Link
-              to="/permit-fees"
+            <a
+              href="/permit-fees"
               className="text-purple-400 hover:text-purple-300 transition min-h-[44px] inline-flex items-center"
             >
               City permit pages
-            </Link>
-            <button
-              type="button"
-              onClick={() => navigate('/how-it-works')}
-              className="text-purple-400 hover:text-purple-300 transition min-h-[44px]"
+            </a>
+            <Link
+              to="/how-it-works"
+              className="text-purple-400 hover:text-purple-300 transition min-h-[44px] inline-flex items-center"
             >
               How it works
-            </button>
-            <button
-              type="button"
-              onClick={() => navigate('/pricing')}
-              className="text-purple-400 hover:text-purple-300 transition min-h-[44px]"
+            </Link>
+            <Link
+              to="/pricing"
+              className="text-purple-400 hover:text-purple-300 transition min-h-[44px] inline-flex items-center"
             >
               Pricing
-            </button>
-            <button
-              type="button"
-              onClick={() => navigate('/sample-report')}
-              className="text-purple-400 hover:text-purple-300 transition min-h-[44px]"
+            </Link>
+            <Link
+              to="/sample-report"
+              className="text-purple-400 hover:text-purple-300 transition min-h-[44px] inline-flex items-center"
             >
               Sample results
-            </button>
+            </Link>
+            <a
+              href="/data-center"
+              className="text-purple-400 hover:text-purple-300 transition min-h-[44px] inline-flex items-center"
+            >
+              Data centers
+            </a>
             <button
               type="button"
               onClick={() => navigate('/bid-day')}

@@ -55,6 +55,9 @@ def urls_from_paths(paths: list[str]) -> list[str]:
             else:
                 out.append(f"{BASE}/{name[:-5]}")
             continue
+        if s.endswith("frontend/index.html"):
+            out.append(f"{BASE}/")
+            continue
         if s.endswith("frontend/public/privacy/index.html"):
             out.append(f"{BASE}/privacy")
             continue
@@ -98,6 +101,42 @@ def confirm_key_live(key_url: str, key: str) -> None:
             raise SystemExit(f"Live key check failed: HTTP {resp.status} body={body[:80]!r}")
 
 
+def wait_for_deploy(paths: list[str], timeout: int = 300) -> None:
+    """Hold the ping until Vercel serves the new files, so crawlers fetch fresh copy."""
+    import time
+
+    checks: list[tuple[str, str]] = []
+    for p in paths:
+        local = ROOT / p
+        if not local.is_file():
+            continue
+        text = local.read_text(encoding="utf-8")
+        if p.endswith("frontend/index.html"):
+            build = re.search(r"var BUILD = '([^']+)'", text)
+            if build:
+                checks.append((f"{BASE}/", build.group(1)))
+        elif "frontend/public/seo/" in p or p.endswith("ai/llms.txt") or p.endswith("sitemap.xml"):
+            checks.append((urls_from_paths([p])[0], text.strip()))
+    checks = checks[:3]
+    deadline = time.time() + timeout
+    while checks and time.time() < deadline:
+        pending = []
+        for url, want in checks:
+            try:
+                req = urllib.request.Request(url, headers={"User-Agent": "regguard-indexnow"})
+                with urllib.request.urlopen(req, timeout=20) as resp:
+                    if want in resp.read().decode("utf-8", errors="replace"):
+                        continue
+            except Exception:
+                pass
+            pending.append((url, want))
+        checks = pending
+        if checks:
+            time.sleep(10)
+    if checks:
+        print(f"Deploy not confirmed for {[u for u, _ in checks]}; notifying anyway.", file=sys.stderr)
+
+
 def post_indexnow(key: str, key_location: str, urls: list[str]) -> int:
     payload = {
         "host": HOST,
@@ -128,6 +167,7 @@ def main() -> None:
     ap.add_argument("--urls", nargs="*", default=[])
     ap.add_argument("--from-git-diff", nargs=2, metavar=("BASE", "HEAD"))
     ap.add_argument("--skip-live-check", action="store_true")
+    ap.add_argument("--wait-for-deploy", action="store_true")
     args = ap.parse_args()
 
     paths = list(args.paths)
@@ -140,6 +180,7 @@ def main() -> None:
         if (
             "frontend/public/seo/" in norm
             or norm.endswith("frontend/public/sitemap.xml")
+            or norm.endswith("frontend/index.html")
             or norm.endswith("frontend/public/privacy/index.html")
             or norm.endswith("frontend/public/terms/index.html")
             or norm.endswith("frontend/public/ai/llms.txt")
@@ -160,6 +201,9 @@ def main() -> None:
     if not args.skip_live_check:
         confirm_key_live(key_location, key)
         print(f"Live key OK: {key_location}")
+
+    if args.wait_for_deploy:
+        wait_for_deploy(interesting)
 
     print("Notifying:")
     for u in urls:
