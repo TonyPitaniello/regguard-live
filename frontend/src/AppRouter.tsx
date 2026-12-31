@@ -216,11 +216,32 @@ export function AppRouter() {
           <Route path="/dashboard" element={<Navigate to="/" replace />} />
           <Route path="/auth/success" element={<Navigate to="/" replace />} />
 
-          {/* Fallback */}
-          <Route path="*" element={<Navigate to="/" replace />} />
+          {/* Unknown paths stay on this URL so crawlers and people see a real miss. */}
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </PlatformLayout>
     </Router>
+  );
+}
+
+function NotFoundPage() {
+  return (
+    <div className="min-h-screen bg-slate-950 text-gray-100 px-4 py-16">
+      <SeoHead
+        title="Page not found | Reg Guard"
+        description="This address is not a Reg Guard page."
+        robots="noindex, follow"
+      />
+      <main className="max-w-xl mx-auto">
+        <h1 className="text-3xl font-bold mb-3">Page not found</h1>
+        <p className="text-gray-300 mb-6">This address is not a Reg Guard page.</p>
+        <p>
+          <a className="text-emerald-300 underline" href="/">Reg Guard home</a>
+          {' · '}
+          <a className="text-emerald-300 underline" href="/permit-fees">Permit fees by city</a>
+        </p>
+      </main>
+    </div>
   );
 }
 

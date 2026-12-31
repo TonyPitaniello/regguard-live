@@ -35,9 +35,7 @@ const SCHEDULES: Record<string, Schedule> = JSON.parse(
 );
 
 /** Cities whose schedule could not be opened. The page stays reachable but out of search. */
-const UNVERIFIED_SOURCE: Record<string, Source> = {
-  garland: { href: 'https://www.garlandtx.gov/2152/Building-Permit', name: 'City of Garland Building Permit page' },
-};
+const UNVERIFIED_SOURCE: Record<string, Source> = {};
 
 /** Hand-written pages with nothing for a searcher yet. */
 const NOINDEX_HAND_PAGES = ['affiliate'];

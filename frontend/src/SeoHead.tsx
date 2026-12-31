@@ -5,10 +5,12 @@ export function SeoHead({
   title,
   description,
   canonical,
+  robots,
 }: {
   title: string;
   description: string;
   canonical?: string;
+  robots?: string;
 }) {
   useEffect(() => {
     document.title = title;
@@ -24,6 +26,7 @@ export function SeoHead({
       el.setAttribute('content', value);
     };
     ensure('name', 'description', description);
+    if (robots) ensure('name', 'robots', robots);
     ensure('property', 'og:title', title, true);
     ensure('property', 'og:description', description, true);
     if (canonical) {
@@ -36,6 +39,6 @@ export function SeoHead({
       }
       link.href = canonical;
     }
-  }, [title, description, canonical]);
+  }, [title, description, canonical, robots]);
   return null;
 }

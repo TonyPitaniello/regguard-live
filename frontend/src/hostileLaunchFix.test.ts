@@ -69,7 +69,7 @@ function read(rel: string) {
 
 {
   const main = read('main.tsx');
-    assert(main.includes('launch-20261231-fee-tables'), 'BUILD bumped for search and answer-engine citation');
+    assert(main.includes('launch-20261231-garland-404'), 'BUILD bumped for Garland citation and real 404s');
   const orders = read('pages/OrdersPage.tsx');
   assert(
     orders.includes('Estimator / Permit Runner is active on this email.'),
@@ -204,13 +204,20 @@ function read(rel: string) {
   }
   const home = readFileSync(join(here, '../index.html'), 'utf8');
   assert(home.includes('HOLD, CAUTION, or CLEAR before you price the site'), 'homepage noscript leads with the product stamp');
-  assert(home.includes('launch-20261231-fee-tables'), 'homepage BUILD matches the citation ship');
+  assert(home.includes('launch-20261231-garland-404'), 'homepage BUILD matches the citation ship');
+  assert(sitemap.includes('/garland-permit-fees<'), 'Garland is in the sitemap');
+  const notFound = readFileSync(join(here, '../public/404.html'), 'utf8');
+  assert(notFound.includes('noindex'), 'static 404 page stays out of search');
+  assert(!notFound.includes('rel="canonical" href="https://app.regguardagent.com/"'), '404 page does not claim to be the homepage');
   const copy = read('productCopy.ts');
   assert(copy.includes("seoTitle: 'Reg Guard: Pre-Bid Site Diligence for Commercial Contractors'"), 'JS homepage title matches the crawlable title');
   assert(home.includes('<title>Reg Guard: Pre-Bid Site Diligence for Commercial Contractors</title>'), 'static and JS titles agree');
   assert(!home.includes('-9999px'), 'no offscreen hidden text on the homepage');
   const vercel = readFileSync(join(here, '../../vercel.json'), 'utf8');
   assert(vercel.includes('"/llms.txt"'), 'llms.txt is served at the site root');
+  assert(!vercel.includes('(?!assets/'), 'unknown paths are not rewritten to the homepage');
+  assert(vercel.includes('"/checkout/:tier"'), 'checkout still loads the app');
+  assert(vercel.includes('"/r/:id"'), 'shared reports still load the app');
 }
 
 console.log('hostileLaunchFix.test.ts: ok');

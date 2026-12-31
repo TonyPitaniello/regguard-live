@@ -109,8 +109,8 @@ Do not state a permit total. The pricing page says it does not state one.
 
 ## Linkable asset
 
-Google Search Console showed 0 external links on December 31, 2026. The comparison at https://app.regguardagent.com/permit-fees is the page most likely to earn one. It shows how 21 jurisdictions price a commercial building permit: 12 by valuation and 7 by floor area.
+Google Search Console showed 0 external links on December 31, 2026. The comparison at https://app.regguardagent.com/permit-fees is the page most likely to earn one. It shows how 22 jurisdictions price a commercial building permit: 13 by valuation and 7 by floor area.
 
-Pitch angle, not sent: "Neighboring cities price the same commercial permit in different ways. Irving charges $0.45 per square foot, Carrollton $6.00 per $1,000.00 of valuation, and Plano $5.25 per $1,000.00 of valuation at $500,001 and over. We compared 21 official schedules side by side."
+Pitch angle, not sent: "Neighboring cities price the same commercial permit in different ways. Irving charges $0.45 per square foot, Carrollton $6.00 per $1,000.00 of valuation, and Plano $5.25 per $1,000.00 of valuation at $500,001 and over. We compared 22 official schedules side by side."
 
 Where a person can share it: the company's own LinkedIn page, a Crunchbase profile, and local construction newsletters or estimating blogs that cover Dallas-Fort Worth.

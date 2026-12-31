@@ -125,11 +125,11 @@ export const METRO_LANDINGS: MetroLanding[] = [
     title: 'Garland TX permit fees & pre-bid gotchas',
     headline: 'Pre-bid punch list for Garland sites',
     bullets: [
-      'Commercial permit fee is a percent of valuation on the Building Permit page. Plan review is 40% of the permit fee, due at submittal, and Building Inspections permits carry a 4.5% technology surcharge. This page does not state a permit total.',
+      'Ordinance No. 7695 prices a new commercial building permit at 0.70% of valuation from $0 to $5,000,000, with a $1,000.00 minimum. Plan review is 40% of the building permit fee.',
       'Source or Unverified labels',
       'Forward to GC before you submit the number',
     ],
-    feeNote: 'The permit follows the valuation bracket on the City of Garland Building Permit page. This page does not state a permit total.',
+    feeNote: 'Garland Ordinance No. 7695 prices a new commercial building permit at 0.70% of valuation from $0 to $5,000,000, with a $1,000.00 minimum. Plan review is 40% of the building permit fee. This page does not state a permit total.',
   },
   {
     slug: 'mckinney',

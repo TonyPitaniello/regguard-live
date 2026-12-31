@@ -1694,5 +1694,79 @@
         "a": "The schedule states that unless noted, all fees are subject to a 4% Technological Improvement and a 4% Development Services surcharge."
       }
     ]
+  },
+  "garland": {
+    "source": {
+      "href": "https://garlandtx.gov/DocumentCenter/View/24639/Ordinance-No-7695-an-Ordinance-Adopting-the-FY-2026-27-Fee-and-Rate-Schedule",
+      "name": "Garland Ordinance No. 7695, FY 2026-27 Fee and Rate Schedule, effective October 1, 2026"
+    },
+    "extraSources": [
+      {
+        "href": "https://www.garlandtx.gov/2152/Building-Permit",
+        "name": "City of Garland Building Permit page"
+      }
+    ],
+    "checked": "2026-12-31",
+    "basis": "Valuation",
+    "headline": "0.70% of valuation, $1,000.00 minimum, up to $5,000,000",
+    "summary": "Garland prices a new commercial building permit as a percent of valuation. From $0 to $5,000,000 the fee is 0.70% of valuation, with a $1,000.00 minimum. Plan review is 40% of the building permit fee.",
+    "meta": "Garland commercial permit fees: 0.70% of valuation up to $5,000,000, $1,000.00 minimum, and plan review at 40% of the permit fee.",
+    "table": {
+      "caption": "Commercial and multi-family building permit",
+      "columns": [
+        "Valuation",
+        "New construction",
+        "Additions / remodels"
+      ],
+      "rows": [
+        [
+          "$0 to $5,000,000",
+          "0.70% of Valuation (Minimum $1,000.00)",
+          "0.70% of Valuation (Minimum $150.00)"
+        ],
+        [
+          "$5,000,001 to $10,000,000",
+          "0.65% of Valuation (Minimum $1,000.00)",
+          "0.65% of Valuation (Minimum $150.00)"
+        ],
+        [
+          "$10,000,001 to $20,000,000",
+          "0.60% of Valuation (Minimum $1,000.00)",
+          "0.60% of Valuation (Minimum $150.00)"
+        ],
+        [
+          "$20,000,001+",
+          "0.58% of Valuation (Minimum $1,000.00)",
+          "0.58% of Valuation (Minimum $150.00)"
+        ]
+      ]
+    },
+    "other": [
+      "Plan review: 40% of Building Permit Fee (Non-Refundable).",
+      "4th and subsequent reviews: 15% of Plan Review Fee per review.",
+      "Commercial trade permit (electric, mechanical, plumbing), valuation of $0 to $5,000,000: 0.70% of Valuation (Minimum $150.00).",
+      "Certificate of occupancy, change of use, owner, or new: $150.00.",
+      "Temporary certificate of occupancy (30 days): $350.00.",
+      "Commercial demolition: $550.00.",
+      "Reinspection fee (3rd request): $150.00.",
+      "Work commenced without a permit: 2 x Permit Fee.",
+      "Technology/Equipment Surcharge: 4.5% on all Permits (Non-Refundable)."
+    ],
+    "notes": [
+      "Construction valuation shall include all costs of constructing the actual structure including all mechanical, electrical, plumbing, fire sprinkler and interior and exterior finishes.",
+      "If the stated construction valuation is less than what is reflected in the most current square footage construction cost table from building valuation data published by the International Code Council, the city may recalculate the construction valuation using that table.",
+      "All fees will be rounded to the closest dollar amount. The permit fees listed may be doubled if work is started prior to the permit being issued.",
+      "The Building Permit page states that a non-refundable plan review fee equal to 40% of the permit fee is due at the time of permit submittal."
+    ],
+    "faq": [
+      {
+        "q": "How does Garland price a new commercial building permit?",
+        "a": "Ordinance No. 7695 sets the new-construction fee at 0.70% of valuation from $0 to $5,000,000, with a $1,000.00 minimum. Higher brackets are 0.65%, 0.60%, and 0.58%."
+      },
+      {
+        "q": "When is Garland commercial plan review due?",
+        "a": "The Building Permit page states that a non-refundable plan review fee equal to 40% of the permit fee is due at the time of permit submittal."
+      }
+    ]
   }
 }

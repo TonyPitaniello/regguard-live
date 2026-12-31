@@ -27,6 +27,7 @@ Rotation, two cities a week: Dallas, Plano, Austin, Round Rock, Fort Worth, Fris
 - Dallas: https://dallascityhall.com/departments/sustainabledevelopment/buildinginspection/DCH%20documents/DSDFees%20%281%29.pdf
 - Fort Worth: https://www.fortworthtexas.gov/files/assets/public/v/11/development-services/documents/resources-applications-forms-videos/f/fee-schedule-oct-2026.pdf
 - Frisco: https://www.friscotexas.gov/DocumentCenter/View/864/Permit-Fee-Schedule-PDF
+- Garland: https://garlandtx.gov/DocumentCenter/View/24639/Ordinance-No-7695-an-Ordinance-Adopting-the-FY-2026-27-Fee-and-Rate-Schedule
 - Hillsboro: https://www.hillsboro-oregon.gov/home/showpublisheddocument/10640/639229164552200000
 - Houston: https://cohweb.houstontx.gov/FIN_FeeSchedule/default.aspx
 - Irving: https://irvingtx.gov/gov-rates-fees
@@ -44,7 +45,6 @@ Rotation, two cities a week: Dallas, Plano, Austin, Round Rock, Fort Worth, Fris
 Due soon:
 
 - Columbus: the 2027 schedule takes effect January 13, 2027. Replace the 2026 lines then: https://www.columbus.gov/files/sharedassets/city/v/2/bzs/fee-schedule/2027-fee-schedule.pdf
-- Garland: https://www.garlandtx.gov/2152/Building-Permit did not open on December 31, 2026. The page is noindex until an entry is added to `city-schedules.json`.
 
 ## Refusals
 
