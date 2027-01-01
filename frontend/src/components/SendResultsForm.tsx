@@ -492,7 +492,7 @@ export default function SendResultsForm({
             aria-label="SMS consent for the mobile number entered above"
           />
           <span>
-            I agree to receive transactional SMS from RegGuard / Pitaniello Perkins LLC at the mobile
+            I agree to receive transactional SMS from Reg Guard at the mobile
             phone number I enter above about this research request, Bid Risk Receipt or share links,
             and related order/PDF notices (and ZIP-watch alerts if I enable them). Message frequency
             varies. Message and data rates may apply. Reply STOP to opt out; HELP for help. Consent is

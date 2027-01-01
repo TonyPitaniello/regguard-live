@@ -256,7 +256,7 @@ export const ShareResultsModal: React.FC<ShareResultsModalProps> = ({
                   onChange={(e) => setSmsConsent(e.target.checked)}
                 />
                 <span>
-                  Optional: I agree to receive transactional SMS from RegGuard / Pitaniello Perkins LLC
+                  Optional: I agree to receive transactional SMS from Reg Guard
                   about this research request. Message frequency varies. Message and data rates may apply.
                   Reply STOP to opt out; HELP for help. Consent is not required to use RegGuard — switch to
                   Email above to continue without texts. We do not share mobile numbers for marketing.{' '}

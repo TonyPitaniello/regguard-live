@@ -81,7 +81,7 @@ const FOOTER_LINKS: [string, string][] = [
 
 const FOOTER = `<!--rg-footer--><nav aria-label="Reg Guard pages"><p>${FOOTER_LINKS.map(
   ([href, label]) => `<a href="${href}">${esc(label)}</a>`
-).join(' · ')}</p><p>Reg Guard (RegGuard) is a planning aid from Pitaniello Perkins LLC. Every line is labeled Source or Unverified. Not a quote, a filing, or legal advice. Corrections: <a href="mailto:support@regguardagent.com">support@regguardagent.com</a>.</p></nav><!--/rg-footer-->`;
+).join(' · ')}</p><p>Reg Guard (RegGuard) is a planning aid. Every line is labeled Source or Unverified. Not a quote, a filing, or legal advice. Corrections: <a href="mailto:support@regguardagent.com">support@regguardagent.com</a>.</p></nav><!--/rg-footer-->`;
 
 const ld = (data: object) =>
   `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', ...data }).replace(/</g, '\\u003c')}</script>`;
@@ -279,7 +279,7 @@ function cityPage(m: MetroLanding): string {
         url: `${host}${path}`,
         dateModified: s.checked,
         lastReviewed: s.checked,
-        publisher: { '@type': 'Organization', name: 'Pitaniello Perkins LLC', url: `${host}/` },
+        publisher: { '@type': 'Organization', name: 'Reg Guard', url: `${host}/` },
         citation: sources.map((x) => ({ '@type': 'CreativeWork', name: x.name, url: x.href })),
       }),
       faqLd(s.faq),
@@ -388,7 +388,7 @@ for (const slug of HAND_PAGES) {
 /* Homepage shell for crawlers that do not run JavaScript. */
 const indexPath = resolve(root, 'index.html');
 const index = readFileSync(indexPath, 'utf8');
-const nav = `<div id="root"><nav id="rg-city-nav"><h1>Reg Guard (RegGuard): pre-bid site diligence for commercial contractors</h1><p>Enter a commercial address. Reg Guard finds the city or county with jurisdiction and returns HOLD, CAUTION, or CLEAR, with the cited fee-schedule line, flood and wetland lookups, and a punch list. Every line is Source or Unverified. Planning aid. Not a quote or a filing.</p><p>Free preview. Estimator / Permit Runner $79/mo. Contractor Pro $149/mo. IC Diligence Bundle $1,500 for one site.</p><p><a href="/permit-fees">Compare commercial permit fees by city</a> · <a href="/how-it-works">How it works</a> · <a href="/sample-report">Sample report</a> · <a href="/pricing">Pricing</a> · <a href="/methodology">Methodology</a> · <a href="/data-center">Data center diligence</a>.</p><ul>${cited.map((m) => `<li>${cityLink(m, `${m.city}, ${m.state} commercial permit fees`)}</li>`).join('')}</ul><p>RegGuard by Pitaniello Perkins LLC — contractor Bid Risk Receipts and pre-bid diligence. Legal: <a href="https://app.regguardagent.com/privacy">Privacy Policy</a> <a href="https://app.regguardagent.com/terms">Terms of Service</a> <a href="https://app.regguardagent.com/sms-opt-in">SMS Opt-In</a> <a href="https://app.regguardagent.com/a2p-evidence">A2P Evidence</a> <span data-nosnippet>We do not share, sell, or provide your mobile phone number or messaging consent data to third parties or affiliates for marketing or promotional purposes. Message frequency varies. Message and data rates may apply. Reply STOP to opt out; HELP for help.</span> Support: support@regguardagent.com</p></nav></div>`;
+const nav = `<div id="root"><nav id="rg-city-nav"><h1>Reg Guard (RegGuard): pre-bid site diligence for commercial contractors</h1><p>Enter a commercial address. Reg Guard finds the city or county with jurisdiction and returns HOLD, CAUTION, or CLEAR, with the cited fee-schedule line, flood and wetland lookups, and a punch list. Every line is Source or Unverified. Planning aid. Not a quote or a filing.</p><p>Free preview. Estimator / Permit Runner $79/mo. Contractor Pro $149/mo. IC Diligence Bundle $1,500 for one site.</p><p><a href="/permit-fees">Compare commercial permit fees by city</a> · <a href="/how-it-works">How it works</a> · <a href="/sample-report">Sample report</a> · <a href="/pricing">Pricing</a> · <a href="/methodology">Methodology</a> · <a href="/data-center">Data center diligence</a>.</p><ul>${cited.map((m) => `<li>${cityLink(m, `${m.city}, ${m.state} commercial permit fees`)}</li>`).join('')}</ul><p>RegGuard — contractor Bid Risk Receipts and pre-bid diligence. Legal: <a href="https://app.regguardagent.com/privacy">Privacy Policy</a> <a href="https://app.regguardagent.com/terms">Terms of Service</a> <a href="https://app.regguardagent.com/sms-opt-in">SMS Opt-In</a> <a href="https://app.regguardagent.com/a2p-evidence">A2P Evidence</a> <span data-nosnippet>We do not share, sell, or provide your mobile phone number or messaging consent data to third parties or affiliates for marketing or promotional purposes. Message frequency varies. Message and data rates may apply. Reply STOP to opt out; HELP for help.</span> Support: support@regguardagent.com</p></nav></div>`;
 emit('/', indexPath, index.replace(/<div id="root">[\s\S]*?<\/nav><\/div>/, () => nav));
 
 /* llms.txt: same facts as the pages. */
@@ -396,7 +396,7 @@ const md = (s: Source) => `[${s.name}](${s.href})`;
 const mdCity = (m: MetroLanding) => `[${m.city} commercial permit fees](${host}${cityPath(m)})`;
 const llms = `# Reg Guard
 
-> Reg Guard (RegGuard) is a pre-bid site diligence tool for commercial contractors, estimators, and permit runners, made by Pitaniello Perkins LLC. Enter a commercial address and it returns HOLD, CAUTION, or CLEAR before you price the site.
+> Reg Guard (RegGuard) is a pre-bid site diligence tool for commercial contractors, estimators, and permit runners. Enter a commercial address and it returns HOLD, CAUTION, or CLEAR before you price the site.
 
 - Website: ${host}/
 - What a run returns: the Authority Having Jurisdiction, a cited fee-schedule line, a FEMA flood lookup, a National Wetlands Inventory lookup, and a punch list with an owner and due window on each item.

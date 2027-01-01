@@ -12,17 +12,17 @@ export const A2P_SMS_OPT_IN = 'https://app.regguardagent.com/sms-opt-in';
 export const A2P_EVIDENCE = 'https://app.regguardagent.com/a2p-evidence';
 
 export const A2P_CAMPAIGN_DESCRIPTION =
-  'Optional transactional SMS from RegGuard / Pitaniello Perkins LLC: Bid Risk Receipt links, diligence summaries, order/PDF notices, and ZIP-watch alerts. Users can run lookups and get email results without ever opting into SMS. Website opt-in only. Not marketing.';
+  'Optional transactional SMS from Reg Guard: Bid Risk Receipt links, diligence summaries, order/PDF notices, and ZIP-watch alerts. Users can run lookups and get email results without ever opting into SMS. Website opt-in only. Not marketing.';
 
 /** Paste into Twilio Campaign → message_flow (website opt-in only). */
 export const A2P_MESSAGE_FLOW = `Opt-in method: WEBSITE ONLY. RegGuard does not use keyword text-in, verbal, paper, QR, or shared/third-party consent.
 
-Who opts in: US contractors / users of RegGuard (Pitaniello Perkins LLC) who choose optional SMS after a site lookup.
+Who opts in: US contractors / users of Reg Guard who choose optional SMS after a site lookup.
 
 Where opt-in happens (phone number + SMS consent checkbox are on the SAME form):
 (1) User visits https://app.regguardagent.com/ and completes a free site lookup with EMAIL ONLY (phone is not collected on the home form). Email-only proof: https://app.regguardagent.com/signup-without-sms
 (2) After Results load, the user may open “Text results (SMS)” OR skip SMS and use Email me / the web report.
-(3) To opt in they enter a US mobile number and check a SEPARATE unchecked-by-default consent checkbox on that SAME form naming RegGuard / Pitaniello Perkins LLC (consent text says texts go to the mobile number entered above), then tap Text me. Leaving the box unchecked does not block the service.
+(3) To opt in they enter a US mobile number and check a SEPARATE unchecked-by-default consent checkbox on that SAME form naming Reg Guard (consent text says texts go to the mobile number entered above), then tap Text me. Leaving the box unchecked does not block the service.
 (4) Public screenshotable SMS opt-in form (phone field + consent checkbox together): https://app.regguardagent.com/sms-opt-in
 (5) Full evidence packet: https://app.regguardagent.com/a2p-evidence
 

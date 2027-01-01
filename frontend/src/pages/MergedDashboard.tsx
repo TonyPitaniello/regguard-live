@@ -280,7 +280,7 @@ export function PlatformDashboard() {
             </a>
           </div>
           <p className="text-xs">
-            {BRAND_PROSE} © 2026 · Pitaniello Perkins LLC ·{' '}
+            {BRAND_PROSE} © 2026 ·{' '}
             <a href="https://app.regguardagent.com/privacy" className="text-purple-400 hover:text-purple-300">
               Privacy Policy
             </a>

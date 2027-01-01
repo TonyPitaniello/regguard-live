@@ -35,7 +35,7 @@ export default function PrivacyPolicyPage() {
           </div>
 
           <p>
-            Reg Guard (&quot;we,&quot; &quot;us,&quot; or &quot;our&quot;), operated by Pitaniello Perkins LLC, provides
+            Reg Guard (&quot;we,&quot; &quot;us,&quot; or &quot;our&quot;) provides
             citeable pre-bid / pre-LOI site diligence for DFW–Austin commercial–industrial and DC-adjacent
             work at{' '}
             <a className="text-purple-300 underline" href="https://app.regguardagent.com">
@@ -104,7 +104,7 @@ export default function PrivacyPolicyPage() {
                 app.regguardagent.com/sms-opt-in
               </a>
               ), you consent to
-              receive transactional text messages from RegGuard / Pitaniello Perkins LLC about that
+              receive transactional text messages from Reg Guard about that
               research request, Bid Risk Receipt or shareable report links, related order or PDF-ready
               notices, and (if you enable them) Saved Job / ZIP-watch alerts.
             </p>

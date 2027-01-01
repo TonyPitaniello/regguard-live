@@ -173,7 +173,7 @@ export default function GeoPermitLandingPage() {
     about: `${data.city} ${data.state} building and electrical permit diligence for contractors`,
     publisher: {
       '@type': 'Organization',
-      name: 'Reg Guard · Pitaniello Perkins LLC',
+      name: 'Reg Guard',
       url: 'https://app.regguardagent.com/',
     },
   };

@@ -1,6 +1,6 @@
 # Reg Guard
 
-> Reg Guard (RegGuard) is a pre-bid site diligence tool for commercial contractors, estimators, and permit runners, made by Pitaniello Perkins LLC. Enter a commercial address and it returns HOLD, CAUTION, or CLEAR before you price the site.
+> Reg Guard (RegGuard) is a pre-bid site diligence tool for commercial contractors, estimators, and permit runners. Enter a commercial address and it returns HOLD, CAUTION, or CLEAR before you price the site.
 
 - Website: https://app.regguardagent.com/
 - What a run returns: the Authority Having Jurisdiction, a cited fee-schedule line, a FEMA flood lookup, a National Wetlands Inventory lookup, and a punch list with an owner and due window on each item.

@@ -69,7 +69,7 @@ function read(rel: string) {
 
 {
   const main = read('main.tsx');
-    assert(main.includes('launch-20261231-garland-404'), 'BUILD bumped for Garland citation and real 404s');
+    assert(main.includes('launch-20270101-brand-only'), 'BUILD bumped so personal and LLC names leave the public pages');
   const orders = read('pages/OrdersPage.tsx');
   assert(
     orders.includes('Estimator / Permit Runner is active on this email.'),
@@ -204,7 +204,9 @@ function read(rel: string) {
   }
   const home = readFileSync(join(here, '../index.html'), 'utf8');
   assert(home.includes('HOLD, CAUTION, or CLEAR before you price the site'), 'homepage noscript leads with the product stamp');
-  assert(home.includes('launch-20261231-garland-404'), 'homepage BUILD matches the citation ship');
+  assert(home.includes('launch-20270101-brand-only'), 'homepage BUILD matches the brand-only ship');
+  assert(!home.includes('Pitaniello'), 'homepage does not name the founder or LLC');
+  assert(!llms.includes('Pitaniello'), 'llms.txt does not name the founder or LLC');
   assert(sitemap.includes('/garland-permit-fees<'), 'Garland is in the sitemap');
   const notFound = readFileSync(join(here, '../public/404.html'), 'utf8');
   assert(notFound.includes('noindex'), 'static 404 page stays out of search');

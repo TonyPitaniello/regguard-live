@@ -11,7 +11,7 @@ Optional SMS is a SEPARATE step after Results:
 (3) If they want texts, they enter a mobile number, check a SEPARATE unchecked-by-default SMS consent checkbox, and tap Text me. Leaving the box unchecked does not block the service.
 (4) Same optional UI: https://app.regguardagent.com/sms-opt-in · full packet: https://app.regguardagent.com/a2p-evidence
 
-Opted-in users get transactional SMS from RegGuard / Pitaniello Perkins LLC (receipts, order/PDF notices, ZIP-watch if enabled). Message frequency varies. Message and data rates may apply. STOP / HELP. We do not share mobile numbers or messaging consent for marketing.
+Opted-in users get transactional SMS from Reg Guard (receipts, order/PDF notices, ZIP-watch if enabled). Message frequency varies. Message and data rates may apply. STOP / HELP. We do not share mobile numbers or messaging consent for marketing.
 
 Privacy: https://app.regguardagent.com/privacy
 Terms: https://app.regguardagent.com/terms

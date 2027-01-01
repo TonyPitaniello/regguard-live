@@ -65,7 +65,7 @@ export default function TermsOfServicePage() {
             <p>
               By submitting your mobile phone number, checking the unchecked-by-default SMS consent box,
               and requesting text delivery in the RegGuard app (or the public opt-in evidence page), you
-              consent to receive transactional SMS from RegGuard / Pitaniello Perkins LLC about your
+              consent to receive transactional SMS from Reg Guard about your
               research request, Bid Risk Receipt or share links, related order/PDF status updates, and
               (if you enable them) Saved Job / ZIP-watch alerts. Message frequency varies. Message and
               data rates may apply. Reply{' '}

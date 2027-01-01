@@ -27,7 +27,7 @@ export default function SmsOptInPage() {
       return;
     }
     setNote(
-      'Demo only for reviewers: in the live app this submits from Results after a site lookup and sends transactional SMS from RegGuard / Pitaniello Perkins LLC. No message is sent from this evidence page.'
+      'Demo only for reviewers: in the live app this submits from Results after a site lookup and sends transactional SMS from Reg Guard. No message is sent from this evidence page.'
     );
   };
 
@@ -46,7 +46,7 @@ export default function SmsOptInPage() {
         <div>
           <h1 className="text-3xl font-black tracking-tight">SMS opt-in (public evidence)</h1>
           <p className="text-gray-400 text-sm mt-2">
-            Brand: <strong className="text-white">RegGuard / Pitaniello Perkins LLC</strong>. Use case:
+            Brand: <strong className="text-white">Reg Guard</strong>. Use case:
             transactional account notifications (research results, Bid Risk Receipt / share links,
             order or PDF-ready notices, and optional ZIP-watch / Saved Job alerts the user enables).
             Opt-in method: <strong className="text-white">website only</strong> (no keyword text-in).
@@ -98,7 +98,7 @@ export default function SmsOptInPage() {
                 aria-label="SMS consent for the mobile number entered above"
               />
               <span>
-                I agree to receive transactional text messages from RegGuard / Pitaniello Perkins LLC
+                I agree to receive transactional text messages from Reg Guard
                 at the mobile phone number I enter above about my research request, Bid Risk Receipt
                 or shareable report links, related order or PDF-ready notices, and (if I enable them)
                 Saved Job / ZIP-watch alerts. Message frequency varies. Message and data rates may
