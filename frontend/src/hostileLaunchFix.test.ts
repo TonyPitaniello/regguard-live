@@ -69,7 +69,7 @@ function read(rel: string) {
 
 {
   const main = read('main.tsx');
-    assert(main.includes('launch-20270101-brand-only'), 'BUILD bumped so personal and LLC names leave the public pages');
+    assert(main.includes('launch-20270102-month-pass'), 'BUILD bumped so the 1-month pay-once buttons defeat stale caches');
   const orders = read('pages/OrdersPage.tsx');
   assert(
     orders.includes('Estimator / Permit Runner is active on this email.'),
@@ -92,8 +92,14 @@ function read(rel: string) {
   assert(pricing.includes("cardCheckout === 'test'"), 'pricing test copy is gated on explicit test health');
   const staticPricing = readFileSync(join(here, '../public/seo/pricing.html'), 'utf8');
   assert(staticPricing.includes('/checkout/partner'), 'static pricing starts Estimator checkout');
+  assert(staticPricing.includes('/checkout/partner_once'), 'static pricing starts the 1-month Estimator pass');
   assert(staticPricing.includes('/checkout/contractor_pro'), 'static pricing starts Pro checkout');
+  assert(staticPricing.includes('/checkout/contractor_pro_once'), 'static pricing starts the 1-month Pro pass');
   assert(staticPricing.includes('/checkout/ic_project'), 'static pricing starts the IC bundle');
+  assert(staticPricing.includes('Try the level for 1 month'), 'static pricing has the 1-month button');
+  assert(pricing.includes('Try the level for 1 month'), 'pricing page has the 1-month button');
+  assert(checkout.includes('partner_once'), 'checkout sells the 1-month Estimator pass');
+  assert(checkout.includes('contractor_pro_once'), 'checkout sells the 1-month Pro pass');
   assert(staticPricing.includes('free-trial-form'), 'static pricing starts the free lookup');
 }
 
@@ -204,7 +210,7 @@ function read(rel: string) {
   }
   const home = readFileSync(join(here, '../index.html'), 'utf8');
   assert(home.includes('HOLD, CAUTION, or CLEAR before you price the site'), 'homepage noscript leads with the product stamp');
-  assert(home.includes('launch-20270101-brand-only'), 'homepage BUILD matches the brand-only ship');
+  assert(home.includes('launch-20270102-month-pass'), 'homepage BUILD matches the 1-month pay-once ship');
   assert(!home.includes('Pitaniello'), 'homepage does not name the founder or LLC');
   assert(!llms.includes('Pitaniello'), 'llms.txt does not name the founder or LLC');
   assert(sitemap.includes('/garland-permit-fees<'), 'Garland is in the sitemap');

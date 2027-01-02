@@ -196,11 +196,20 @@ export default function PricingPage() {
                   className={
                     tier.key === 'free'
                       ? 'order-2 sm:order-3 mb-4 sm:mb-0 w-full px-6 py-3 min-h-[48px] font-bold rounded-lg transition cursor-pointer border border-emerald-400/50 text-emerald-50 hover:bg-emerald-500/10'
-                      : 'order-2 sm:order-3 mb-4 sm:mb-0 w-full px-6 py-3 min-h-[48px] font-bold rounded-lg transition cursor-pointer bg-emerald-600 hover:bg-emerald-500 text-white'
+                      : 'order-2 sm:order-3 mb-3 sm:mb-3 w-full px-6 py-3 min-h-[48px] font-bold rounded-lg transition cursor-pointer bg-emerald-600 hover:bg-emerald-500 text-white'
                   }
                 >
                   {tier.cta}
                 </button>
+                {tier.key === 'partner' || tier.key === 'contractor_pro' ? (
+                  <button
+                    type="button"
+                    onClick={() => handleCta(`${tier.key}_once`)}
+                    className="order-2 sm:order-3 mb-4 sm:mb-0 w-full px-6 py-3 min-h-[48px] font-bold rounded-lg transition cursor-pointer border border-emerald-400/50 text-emerald-50 hover:bg-emerald-500/10"
+                  >
+                    Try the level for 1 month
+                  </button>
+                ) : null}
               </div>
             ))}
           </div>
@@ -225,6 +234,13 @@ export default function PricingPage() {
               className="px-8 py-3.5 min-h-[48px] bg-emerald-600 hover:bg-emerald-500 text-white font-black rounded-xl transition shadow-lg shadow-emerald-500/20"
             >
               {IC_BUNDLE.ctaBuy}
+            </button>
+            <button
+              type="button"
+              onClick={() => handleCta('ic_project')}
+              className="px-8 py-3.5 min-h-[48px] border border-emerald-400/50 text-emerald-50 font-black rounded-xl hover:bg-emerald-500/10"
+            >
+              Try the level for 1 month
             </button>
             <button
               type="button"
@@ -270,6 +286,20 @@ export default function PricingPage() {
               >
                 {tier.cta}
               </button>
+              {tier.key === 'ic_project' ? (
+                <button
+                  type="button"
+                  onClick={() => handleCta('ic_project')}
+                  className="mt-3 w-full px-6 py-3 min-h-[48px] font-bold rounded-lg transition cursor-pointer border border-emerald-400/50 text-emerald-50 hover:bg-emerald-500/10"
+                >
+                  Try the level for 1 month
+                </button>
+              ) : null}
+              {tier.key === 'ic_annual' ? (
+                <p className="mt-3 text-sm text-gray-400">
+                  IC Annual is $15,000 per year. There is no listed 1-month IC Annual price.
+                </p>
+              ) : null}
             </div>
           ))}
         </div>
@@ -397,7 +427,8 @@ export default function PricingPage() {
             <h3 className="text-lg font-bold text-white mb-2">Do you offer refunds?</h3>
             <p className="text-gray-400">
               Monthly plans cancel any time from My Orders → Manage billing; access runs to the end
-              of the period already paid. A lookup or IC Diligence Bundle is non-refundable once the
+              of the period already paid. A 1-month pay-once purchase does not auto-renew and ends
+              after 31 days. A lookup or IC Diligence Bundle is non-refundable once the
               results are delivered, except where the law requires otherwise. If a line we labeled
               Source is wrong against the official schedule on that date, email
               support@regguardagent.com with the receipt and we review it. Full terms:{' '}

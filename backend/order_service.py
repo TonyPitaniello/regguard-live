@@ -30,7 +30,9 @@ _STRIPE_RECOVERY_GAP_SEC = 45.0
 # DB CHECK in 008_orders_table uses ic_consultant; app tiers use ic_project / ic_annual
 _TIER_DB_MAP = {
     "partner": "partner",
+    "partner_once": "partner",
     "contractor_pro": "contractor_pro",
+    "contractor_pro_once": "contractor_pro",
     "ic_project": "ic_consultant",
     "ic_annual": "ic_consultant",
     "sponsor": "sponsor",
@@ -38,9 +40,18 @@ _TIER_DB_MAP = {
     "ic_consultant": "ic_consultant",
 }
 
+ONCE_CHECKOUT_TIERS = {
+    "partner_once": "partner",
+    "contractor_pro_once": "contractor_pro",
+}
+MONTH_PASS_DAYS = 31
+MONTH_PASS_PDF_STATUS = "once"
+
 _TIER_AMOUNTS = {
     "partner": 7900,
+    "partner_once": 7900,
     "contractor_pro": 14900,
+    "contractor_pro_once": 14900,
     "ic_project": 150000,
     "ic_annual": 1500000,
     "sponsor": 150000,
@@ -55,12 +66,67 @@ ENDED_STATUSES = {"failed", "refunded", "canceled", "cancelled", "past_due", "un
 SUBSCRIPTION_TIERS = {"partner", "contractor_pro", "ic_annual", "sponsor"}
 
 
+def access_tier_for_checkout(tier: str) -> str:
+    """Pay-once 1-month SKUs grant the matching monthly plan for 31 days."""
+    t = (tier or "").strip().lower()
+    return ONCE_CHECKOUT_TIERS.get(t, t)
+
+
+def is_month_pass(order: Optional[Dict[str, Any]]) -> bool:
+    """True for a pay-once 1-month Estimator or Contractor Pro seat."""
+    if not isinstance(order, dict):
+        return False
+    billing = str(order.get("billing") or "").strip().lower()
+    pdf_status = str(order.get("pdf_status") or "").strip().lower()
+    tier = str(order.get("tier") or "").strip().lower()
+    checkout = str(order.get("checkout_tier") or "").strip().lower()
+    if billing == "once" or pdf_status == MONTH_PASS_PDF_STATUS:
+        return access_tier_for_checkout(tier) in ("partner", "contractor_pro") or checkout in ONCE_CHECKOUT_TIERS
+    if tier in ONCE_CHECKOUT_TIERS or checkout in ONCE_CHECKOUT_TIERS:
+        return True
+    return False
+
+
+def month_pass_expires_at(order: Optional[Dict[str, Any]]) -> Optional[datetime]:
+    if not isinstance(order, dict):
+        return None
+    raw = order.get("expires_at")
+    if raw:
+        try:
+            return datetime.fromisoformat(str(raw).replace("Z", "+00:00"))
+        except Exception:
+            pass
+    created = order.get("created_at") or ""
+    try:
+        created_dt = datetime.fromisoformat(str(created).replace("Z", "+00:00"))
+    except Exception:
+        return None
+    if created_dt.tzinfo is None:
+        created_dt = created_dt.replace(tzinfo=timezone.utc)
+    return created_dt + timedelta(days=MONTH_PASS_DAYS)
+
+
+def month_pass_expired(order: Optional[Dict[str, Any]]) -> bool:
+    if not is_month_pass(order):
+        return False
+    expires = month_pass_expires_at(order)
+    if expires is None:
+        return False
+    if expires.tzinfo is None:
+        expires = expires.replace(tzinfo=timezone.utc)
+    return datetime.now(timezone.utc) >= expires
+
+
 def order_grants_access(order: Optional[Dict[str, Any]]) -> bool:
-    """True when this order is still a paid seat. Ended, failed, and refunded are not."""
+    """True when this order is still a paid seat. Ended, failed, refunded, and expired month passes are not."""
     if not isinstance(order, dict):
         return False
     status = str(order.get("status") or "").strip().lower()
-    return status in ACCESS_STATUSES
+    if status not in ACCESS_STATUSES:
+        return False
+    if month_pass_expired(order):
+        return False
+    return True
 
 
 def billing_state_for(order: Optional[Dict[str, Any]]) -> str:
@@ -77,6 +143,8 @@ def billing_state_for(order: Optional[Dict[str, Any]]) -> str:
         return "past_due"
     if status in ("canceled", "cancelled"):
         return "canceled"
+    if month_pass_expired(order):
+        return "expired"
     if status in ACCESS_STATUSES:
         return "active"
     return "pending"
@@ -92,6 +160,7 @@ def email_to_user_uuid(email: str) -> str:
 
 def normalize_tier(tier: str) -> str:
     t = (tier or "").strip().lower()
+    t = access_tier_for_checkout(t)
     return t if t in _TIER_DB_MAP or t in _TIER_AMOUNTS else t
 
 
@@ -213,9 +282,14 @@ def order_to_frontend(order: Dict[str, Any]) -> Dict[str, Any]:
         period_days = 365
     else:
         period_days = 365
-    expires = order.get("expires_at") or (
-        created_dt + timedelta(days=period_days)
-    ).isoformat().replace("+00:00", "Z")
+    if is_month_pass(order):
+        expires_dt = month_pass_expires_at(order) or (created_dt + timedelta(days=MONTH_PASS_DAYS))
+        expires = expires_dt.isoformat().replace("+00:00", "Z")
+        period_days = MONTH_PASS_DAYS
+    else:
+        expires = order.get("expires_at") or (
+            created_dt + timedelta(days=period_days)
+        ).isoformat().replace("+00:00", "Z")
     amount = order.get("amount")
     if amount is None:
         amount = _TIER_AMOUNTS.get(normalize_tier(tier), 0)
@@ -243,6 +317,7 @@ def order_to_frontend(order: Dict[str, Any]) -> Dict[str, Any]:
         "download_token": order.get("download_token") or "",
         "pdf_status": order.get("pdf_status")
         or ("ready" if order.get("analysis_json") else "preparing"),
+        "billing": "once" if is_month_pass(order) else (order.get("billing") or ""),
         "coverage_note": order.get("coverage_note") or "",
         "address": order.get("address") or order.get("site_label") or "",
         "site_address": order.get("site_address") or "",
@@ -331,6 +406,9 @@ def _mirror_order_disk(order: Dict[str, Any]) -> None:
                 "stripe_subscription_id",
                 "download_token",
                 "pdf_status",
+                "billing",
+                "expires_at",
+                "checkout_tier",
                 "address",
                 "site_address",
                 "site_city",
@@ -446,6 +524,8 @@ def persist_order_supabase(order: Dict[str, Any]) -> bool:
         extras["download_token"] = order["download_token"]
     if order.get("pdf_status"):
         extras["pdf_status"] = order["pdf_status"]
+    # pdf_status "once" is the durable month-pass marker; billing/expires_at
+    # persist when those columns exist.
     for key in ("site_address", "site_city", "site_state", "site_zip", "site_label"):
         if order.get(key):
             extras[key] = order[key]
@@ -551,6 +631,7 @@ def recover_paid_checkouts_for_email(email: str) -> int:
         if get_order_by_session(sid):
             mem = _ORDERS_BY_SESSION.get(sid)
             if mem:
+                apply_month_pass_from_session(mem, raw)
                 from billing_lifecycle import reconcile_order_with_checkout
 
                 if reconcile_order_with_checkout(mem, raw):
@@ -680,6 +761,8 @@ def _order_from_billing_row(row: Dict[str, Any]) -> Dict[str, Any]:
         "address": row.get("address") or "",
         "download_token": row.get("download_token") or "",
         "pdf_status": row.get("pdf_status"),
+        "billing": row.get("billing") or ("once" if str(row.get("pdf_status") or "") == MONTH_PASS_PDF_STATUS else ""),
+        "expires_at": row.get("expires_at"),
     }
 
 
@@ -767,12 +850,20 @@ def list_orders_for_email(email: str) -> List[Dict[str, Any]]:
                 "analysis_json": row.get("analysis_json"),
                 "download_token": row.get("download_token"),
                 "pdf_status": row.get("pdf_status"),
+                "billing": row.get("billing") or ("once" if str(row.get("pdf_status") or "") == MONTH_PASS_PDF_STATUS else ""),
+                "expires_at": row.get("expires_at"),
                 "stripe_subscription_id": row.get("stripe_subscription_id") or "",
                 "stripe_payment_intent_id": row.get("stripe_payment_intent_id") or "",
             }
             mem = _ORDERS_BY_SESSION.get(row.get("stripe_session_id") or "")
             if mem and mem.get("tier"):
                 mapped["tier"] = mem["tier"]
+            if mem and mem.get("billing"):
+                mapped["billing"] = mem["billing"]
+            if mem and mem.get("expires_at"):
+                mapped["expires_at"] = mem["expires_at"]
+            if mem and mem.get("pdf_status"):
+                mapped["pdf_status"] = mem["pdf_status"]
             if mem and billing_state_for(mem) in ("canceled", "refunded", "past_due"):
                 if billing_state_for(mapped) == "active":
                     mapped["status"] = mem.get("status")
@@ -838,6 +929,8 @@ def get_order_by_session(session_id: str) -> Optional[Dict[str, Any]]:
             "analysis_json": row.get("analysis_json"),
             "download_token": row.get("download_token"),
             "pdf_status": row.get("pdf_status"),
+            "billing": row.get("billing") or ("once" if str(row.get("pdf_status") or "") == MONTH_PASS_PDF_STATUS else ""),
+            "expires_at": row.get("expires_at"),
             "_supabase_persisted": True,
         }
         _apply_saved_site(hydrated, row)
@@ -1119,13 +1212,51 @@ def _persist_order_artifacts_supabase(order: Dict[str, Any]) -> bool:
     return ok_core
 
 
+def apply_month_pass_from_session(order: Dict[str, Any], session: Dict[str, Any]) -> None:
+    """Stamp a recovered order as a 1-month pay-once seat from Checkout metadata."""
+    metadata = session.get("metadata") if isinstance(session.get("metadata"), dict) else {}
+    checkout_tier = str(metadata.get("checkout_tier") or "").strip().lower()
+    billing = str(metadata.get("billing") or "").strip().lower()
+    if checkout_tier not in ONCE_CHECKOUT_TIERS and not (
+        billing == "once"
+        and normalize_tier(str(order.get("tier") or metadata.get("tier") or ""))
+        in ("partner", "contractor_pro")
+    ):
+        return
+    if checkout_tier in ONCE_CHECKOUT_TIERS:
+        order["tier"] = ONCE_CHECKOUT_TIERS[checkout_tier]
+        order["checkout_tier"] = checkout_tier
+    order["billing"] = "once"
+    order["pdf_status"] = MONTH_PASS_PDF_STATUS
+    if not order.get("expires_at"):
+        created = order.get("created_at") or _now_iso()
+        try:
+            created_dt = datetime.fromisoformat(str(created).replace("Z", "+00:00"))
+        except Exception:
+            created_dt = datetime.now(timezone.utc)
+        if created_dt.tzinfo is None:
+            created_dt = created_dt.replace(tzinfo=timezone.utc)
+        days = MONTH_PASS_DAYS
+        try:
+            days = int(metadata.get("access_days") or MONTH_PASS_DAYS)
+        except Exception:
+            days = MONTH_PASS_DAYS
+        order["expires_at"] = (created_dt + timedelta(days=days)).isoformat().replace("+00:00", "Z")
+
+
 def build_order_from_checkout_session(session: Dict[str, Any]) -> Dict[str, Any]:
     """Build the in-memory order dict from a Stripe Checkout Session (no side effects)."""
     session_id = session.get("id") or ""
     metadata = session.get("metadata") or {}
     if not isinstance(metadata, dict):
         metadata = {}
-    tier = normalize_tier(metadata.get("tier") or "")
+    checkout_tier = str(metadata.get("checkout_tier") or metadata.get("tier") or "").strip().lower()
+    billing = str(metadata.get("billing") or "").strip().lower()
+    if checkout_tier in ONCE_CHECKOUT_TIERS:
+        billing = "once"
+    tier = normalize_tier(metadata.get("tier") or checkout_tier)
+    if checkout_tier in ONCE_CHECKOUT_TIERS:
+        tier = ONCE_CHECKOUT_TIERS[checkout_tier]
     subtotal = session.get("amount_subtotal")
     total = session.get("amount_total")
     plan_cents = subtotal if isinstance(subtotal, int) else total if isinstance(total, int) else None
@@ -1164,9 +1295,11 @@ def build_order_from_checkout_session(session: Dict[str, Any]) -> Dict[str, Any]
         "stripe_subscription_id": stripe_object_id(session.get("subscription")) or None,
         "name": metadata.get("name") or "",
         "download_token": uuid.uuid4().hex,
+        "checkout_tier": checkout_tier or tier,
+        "billing": "once" if billing == "once" else (billing or ""),
         "pdf_status": "preparing"
         if normalize_tier(tier) in ("ic_project", "ic_annual", "ic_consultant")
-        else "n/a",
+        else (MONTH_PASS_PDF_STATUS if billing == "once" else "n/a"),
         "coverage_note": (
             "Strongest citeable coverage today: Dallas / Plano / Austin / Fort Worth / San Antonio / Phoenix / Mesa / Atlanta / Loudoun County / Prince William County / New Albany / Columbus / Hillsboro. "
             "Outside those AHJs, a fee line stays blank until that city's schedule states the dollar."
@@ -1202,6 +1335,18 @@ def build_order_from_checkout_session(session: Dict[str, Any]) -> Dict[str, Any]
     if site_label:
         order["site_label"] = site_label
         order["address"] = site_label
+    if checkout_tier in ONCE_CHECKOUT_TIERS or (
+        billing == "once" and normalize_tier(tier) in ("partner", "contractor_pro")
+    ):
+        days = MONTH_PASS_DAYS
+        try:
+            days = int(metadata.get("access_days") or MONTH_PASS_DAYS)
+        except Exception:
+            days = MONTH_PASS_DAYS
+        created_dt = datetime.now(timezone.utc)
+        order["billing"] = "once"
+        order["pdf_status"] = MONTH_PASS_PDF_STATUS
+        order["expires_at"] = (created_dt + timedelta(days=days)).isoformat().replace("+00:00", "Z")
     return order
 
 
@@ -1221,8 +1366,12 @@ async def fulfill_checkout_session(session: Dict[str, Any]) -> Dict[str, Any]:
     prior = get_order_by_session(session_id) if session_id else None
     if prior:
         mem = _ORDERS_BY_SESSION.get(session_id)
-        if mem and not mem.get("_supabase_persisted"):
-            mem["_supabase_persisted"] = True
+        if mem:
+            apply_month_pass_from_session(mem, session)
+            if not mem.get("_supabase_persisted"):
+                mem["_supabase_persisted"] = True
+            persist_order_supabase(mem)
+            return order_to_frontend(mem)
         return prior
 
     order = build_order_from_checkout_session(session)

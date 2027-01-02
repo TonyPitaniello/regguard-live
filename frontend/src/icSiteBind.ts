@@ -202,14 +202,24 @@ export function readCheckoutTier(): string {
   try {
     const fromUrl = new URLSearchParams(window.location.search).get('tier') || '';
     const stored = sessionStorage.getItem('regguardCheckoutTier') || '';
-    return (fromUrl || stored).trim().toLowerCase();
+    const raw = (fromUrl || stored).trim().toLowerCase();
+    if (raw === 'partner_once') return 'partner';
+    if (raw === 'contractor_pro_once') return 'contractor_pro';
+    return raw;
   } catch {
     return '';
   }
 }
 
-export function rememberCheckoutTier(tier: string): void {
+export function accessTierFromCheckout(tier: string): string {
   const t = (tier || '').trim().toLowerCase();
+  if (t === 'partner_once') return 'partner';
+  if (t === 'contractor_pro_once') return 'contractor_pro';
+  return t;
+}
+
+export function rememberCheckoutTier(tier: string): void {
+  const t = accessTierFromCheckout(tier);
   if (!t) return;
   try {
     sessionStorage.setItem('regguardCheckoutTier', t);

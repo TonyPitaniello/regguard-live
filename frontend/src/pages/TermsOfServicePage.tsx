@@ -89,8 +89,10 @@ export default function TermsOfServicePage() {
             <h2 className="text-2xl font-bold text-white">Fees and payments</h2>
             <p>
               Paid plans and one-time purchases are described at checkout or on the pricing page. Plan
-              names are Free Lookups, Estimator / Permit Runner ($79/mo), Contractor Pro ($149/mo), IC
+              names are Free Lookups, Estimator / Permit Runner ($79/mo or $79 for 1 month, pay once),
+              Contractor Pro ($149/mo or $149 for 1 month, pay once), IC
               Diligence Bundle ($1,500/site), and IC Annual ($15,000/yr after one Diligence Bundle).
+              A 1-month pay-once purchase does not auto-renew.
               Payments are processed by <strong className="text-white">Stripe</strong> (Stripe Checkout
               or Stripe Elements). Reg Guard does not store card numbers. Except where required by law
               or expressly stated otherwise, payments are non-refundable once research delivery has begun

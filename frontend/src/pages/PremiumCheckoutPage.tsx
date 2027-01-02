@@ -29,6 +29,17 @@ const TIERS = {
     delivery_time: 'Instant access',
     color: 'from-teal-600 to-emerald-600',
   },
+  partner_once: {
+    name: HABIT_TIERS.partner.name,
+    segment: 'Estimator / Permit Runner',
+    price: '$79 for 1 month',
+    price_cents: 7900,
+    mode: 'payment' as const,
+    description: 'Pay once for 1 month of Estimator / Permit Runner. No auto-renew. Access ends after 31 days.',
+    features: [...HABIT_TIERS.partner.features],
+    delivery_time: 'Instant access for 31 days',
+    color: 'from-teal-600 to-emerald-600',
+  },
   contractor_pro: {
     name: HABIT_TIERS.contractor_pro.name,
     segment: 'Contractor',
@@ -38,6 +49,17 @@ const TIERS = {
     description: HABIT_TIERS.contractor_pro.oneLiner,
     features: [...HABIT_TIERS.contractor_pro.features],
     delivery_time: 'Instant access',
+    color: 'from-emerald-600 to-green-600',
+  },
+  contractor_pro_once: {
+    name: HABIT_TIERS.contractor_pro.name,
+    segment: 'Contractor',
+    price: '$149 for 1 month',
+    price_cents: 14900,
+    mode: 'payment' as const,
+    description: 'Pay once for 1 month of Contractor Pro. No auto-renew. Access ends after 31 days.',
+    features: [...HABIT_TIERS.contractor_pro.features],
+    delivery_time: 'Instant access for 31 days',
     color: 'from-emerald-600 to-green-600',
   },
   ic_project: {
@@ -65,7 +87,14 @@ const TIERS = {
 };
 
 /** Public checkout cards — Sponsor is sales-only (mailto), not self-serve. */
-const PUBLIC_TIER_KEYS = ['partner', 'contractor_pro', 'ic_project', 'ic_annual'] as const;
+const PUBLIC_TIER_KEYS = [
+  'partner',
+  'partner_once',
+  'contractor_pro',
+  'contractor_pro_once',
+  'ic_project',
+  'ic_annual',
+] as const;
 
 type TierKey = keyof typeof TIERS;
 
@@ -275,7 +304,9 @@ function TierSelectionStep({ onSelect }: { onSelect: (tier: string) => void }) {
                 onClick={() => onSelect(key)}
                 className={`w-full px-6 py-3 bg-gradient-to-r ${tier.color} text-white font-bold rounded-lg hover:shadow-lg transition`}
               >
-                Select {tier.name}
+                {key === 'partner_once' || key === 'contractor_pro_once' || key === 'ic_project'
+                  ? 'Try the level for 1 month'
+                  : `Select ${tier.name}`}
               </button>
             </div>
           </div>
@@ -328,7 +359,10 @@ function CheckoutFormStep({
               </div>
             </div>
             <div className="bg-purple-500/10 border border-purple-500/20 rounded-lg p-4 text-sm text-purple-200">
-              <p>✓ {tierInfo.mode === 'payment' ? 'One-time payment' : 'Recurring billing'}</p>
+              <p>✓ {tierInfo.mode === 'payment' ? 'One-time payment. No auto-renew.' : 'Recurring billing'}</p>
+              {tier === 'partner_once' || tier === 'contractor_pro_once' ? (
+                <p>✓ Access for 31 days, then it ends</p>
+              ) : null}
               <p>✓ {tierInfo.delivery_time}</p>
               {(tier === 'ic_project' || tier === 'ic_annual') && (
                 <p className="mt-2 text-purple-100/90">{IC_BUNDLE.deliveryHint}</p>
@@ -648,10 +682,14 @@ function SuccessStep({ tier }: { tier: TierKey }) {
       <p className="text-gray-300 mb-8 max-w-2xl mx-auto">
         {tier === 'ic_project' || tier === 'ic_annual'
           ? IC_BUNDLE.successBody
-          : tier === 'contractor_pro'
-            ? 'Contractor Pro is active on this email. Re-run the site for the city pack, fee CSV, and bid packet. If Estimator is also on this email, that $79/month stays until you cancel it in Stripe. Buying Pro does not replace it.'
-            : tier === 'partner'
-              ? 'Estimator is active. Re-run this site with the same email for the punch with an owner, a due window, and Source. Fee dollars stay on Contractor Pro.'
+          : tier === 'contractor_pro' || tier === 'contractor_pro_once'
+            ? tier === 'contractor_pro_once'
+              ? 'Contractor Pro is active on this email for 31 days. This purchase does not auto-renew. Re-run the site for the city pack, fee CSV, and bid packet.'
+              : 'Contractor Pro is active on this email. Re-run the site for the city pack, fee CSV, and bid packet. If Estimator is also on this email, that $79/month stays until you cancel it in Stripe. Buying Pro does not replace it.'
+            : tier === 'partner' || tier === 'partner_once'
+              ? tier === 'partner_once'
+                ? 'Estimator is active on this email for 31 days. This purchase does not auto-renew. Re-run this site with the same email for the punch with an owner, a due window, and Source. Fee dollars stay on Contractor Pro.'
+                : 'Estimator is active. Re-run this site with the same email for the punch with an owner, a due window, and Source. Fee dollars stay on Contractor Pro.'
               : `Thank you. Your ${tierInfo.name} purchase is processed. Re-run this site with the same email to open the results you paid for.`}
       </p>
       {(tier === 'ic_project' || tier === 'ic_annual') && (
@@ -670,9 +708,9 @@ function SuccessStep({ tier }: { tier: TierKey }) {
         >
           {tier === 'ic_project' || tier === 'ic_annual'
             ? 'Open the Diligence Bundle'
-            : tier === 'contractor_pro'
+            : tier === 'contractor_pro' || tier === 'contractor_pro_once'
               ? 'Open Contractor Pro results'
-              : tier === 'partner'
+              : tier === 'partner' || tier === 'partner_once'
                 ? 'Open the Estimator receipt'
                 : 'Open results'}
         </button>

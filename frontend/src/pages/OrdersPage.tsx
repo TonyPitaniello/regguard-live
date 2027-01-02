@@ -80,6 +80,7 @@ interface Order {
   research_id?: string;
   share_url?: string;
   billing_state?: string;
+  billing?: string;
 }
 
 function tierLabel(tier: string): string {
@@ -131,6 +132,7 @@ function pdfIsPreparing(pdf: PDF): boolean {
 
 function accessState(order: { status?: string; billing_state?: string }): { label: string; open: boolean } {
   const state = (order.billing_state || '').toLowerCase();
+  if (state === 'expired') return { label: 'Ended', open: false };
   if (state === 'canceled' || state === 'cancelled') return { label: 'Ended', open: false };
   if (state === 'past_due') return { label: 'Payment failed', open: false };
   if (state === 'refunded') return { label: 'Refunded', open: false };
@@ -859,7 +861,9 @@ function OrderCard({
               {access.open ? (
               <div>
                 <dt className="text-sm text-gray-500">
-                  {order.tier === 'partner' || order.tier === 'contractor_pro'
+                  {order.billing === 'once' || order.pdf_status === 'once'
+                    ? '1-month access ends'
+                    : order.tier === 'partner' || order.tier === 'contractor_pro'
                     ? 'Current period ends'
                     : 'Access expires'}
                 </dt>

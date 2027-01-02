@@ -237,13 +237,15 @@ async def test_every_paid_tier_requests_a_numbered_invoice(monkeypatch):
         if config["mode"] == "subscription":
             assert captured["mode"] == "subscription"
             assert captured["subscription_data"]["description"] == config["name"]
-            assert captured["subscription_data"]["metadata"]["tier"] == tier
+            assert captured["subscription_data"]["metadata"]["tier"] == config.get("access_tier", tier)
+            assert captured["subscription_data"]["metadata"]["checkout_tier"] == tier
             assert "invoice_creation" not in captured
         else:
             assert captured["mode"] == "payment"
             assert captured["invoice_creation"]["enabled"] is True
             assert captured["invoice_creation"]["invoice_data"]["description"] == config["name"]
-            assert captured["invoice_creation"]["invoice_data"]["metadata"]["tier"] == tier
+            assert captured["invoice_creation"]["invoice_data"]["metadata"]["tier"] == config.get("access_tier", tier)
+            assert captured["invoice_creation"]["invoice_data"]["metadata"]["checkout_tier"] == tier
 
 
 def test_legacy_signup_module_has_no_password():

@@ -32,6 +32,16 @@ TIER_PRICING = {
         "interval": "month",
         "price_id": os.getenv("STRIPE_PRICE_PARTNER"),
     },
+    "partner_once": {
+        "name": "Estimator / Permit Runner — 1 month",
+        "description": "One month of Estimator / Permit Runner. Pay once. No auto-renew. $79",
+        "amount_cents": 7900,
+        "mode": "payment",
+        "access_tier": "partner",
+        "access_days": 31,
+        "billing": "once",
+        "price_id": os.getenv("STRIPE_PRICE_PARTNER_ONCE"),
+    },
     "contractor_pro": {
         "name": "Contractor Pro",
         "description": "City Pack, fee CSV, and bid packet on top of Estimator — $149/month",
@@ -39,6 +49,16 @@ TIER_PRICING = {
         "mode": "subscription",
         "interval": "month",
         "price_id": os.getenv("STRIPE_PRICE_CONTRACTOR_PRO"),
+    },
+    "contractor_pro_once": {
+        "name": "Contractor Pro — 1 month",
+        "description": "One month of Contractor Pro. Pay once. No auto-renew. $149",
+        "amount_cents": 14900,
+        "mode": "payment",
+        "access_tier": "contractor_pro",
+        "access_days": 31,
+        "billing": "once",
+        "price_id": os.getenv("STRIPE_PRICE_CONTRACTOR_PRO_ONCE"),
     },
     "ic_project": {
         "name": "IC Diligence Bundle",
@@ -231,10 +251,19 @@ async def create_checkout_session(
             ]
             mode = "payment"
 
+        access_tier = str(tier_config.get("access_tier") or tier)
+        billing = str(
+            tier_config.get("billing")
+            or ("once" if tier in ("partner_once", "contractor_pro_once") else ("one_time" if mode == "payment" else "subscription"))
+        )
         metadata = {
             "user_id": user_id,
-            "tier": tier,
+            "tier": access_tier,
+            "checkout_tier": tier,
+            "billing": billing,
         }
+        if tier_config.get("access_days"):
+            metadata["access_days"] = str(int(tier_config["access_days"]))
         if credit_applied_usd:
             metadata["credit_applied_usd"] = str(credit_applied_usd)
         if email_clean:
@@ -266,7 +295,7 @@ async def create_checkout_session(
 
         billing_meta = {
             key: metadata[key]
-            for key in ("tier", "email", "user_id")
+            for key in ("tier", "checkout_tier", "billing", "access_days", "email", "user_id")
             if metadata.get(key)
         }
 

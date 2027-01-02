@@ -35,10 +35,11 @@ def _order_tiers_for_email(email_l: str) -> list[str]:
     try:
         from order_service import list_orders_for_email
 
+        from order_service import order_grants_access
+
         for order in list_orders_for_email(email_l):
             tier = (order.get("tier") or "").strip().lower()
-            status = (order.get("status") or "").strip().lower()
-            if tier in PAID_TIERS and status in ("completed", "active", "paid", ""):
+            if tier in PAID_TIERS and order_grants_access(order):
                 if tier not in tiers:
                     tiers.append(tier)
     except Exception as e:
@@ -73,10 +74,37 @@ def _stripe_paid_for_email(email_l: str) -> bool:
                     continue
                 if _checkout_charge_refunded(sess):
                     continue
+                if _month_pass_session_expired(sess):
+                    continue
                 return True
     except Exception as e:
         logger.warning("Stripe entitlement fallback failed for %s: %s", email_l, e)
     return False
+
+
+def _month_pass_session_expired(session: Any) -> bool:
+    """Pay-once 1-month Estimator / Pro seats end after 31 days."""
+    import time
+
+    metadata = getattr(session, "metadata", None) or {}
+    if not isinstance(metadata, dict):
+        try:
+            metadata = dict(metadata)
+        except Exception:
+            metadata = {}
+    checkout_tier = str(metadata.get("checkout_tier") or metadata.get("tier") or "").strip().lower()
+    billing = str(metadata.get("billing") or "").strip().lower()
+    month_pass = billing == "once" or checkout_tier in ("partner_once", "contractor_pro_once")
+    if not month_pass:
+        return False
+    created = int(getattr(session, "created", 0) or 0)
+    if created <= 0:
+        return False
+    try:
+        days = int(metadata.get("access_days") or 31)
+    except Exception:
+        days = 31
+    return time.time() >= created + (days * 86400)
 
 
 def _checkout_charge_refunded(session: Any) -> bool:
